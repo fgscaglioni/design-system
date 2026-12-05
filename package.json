@@ -1,0 +1,35 @@
+{
+  "name": "@fgscaglioni/design",
+  "version": "2.1.0",
+  "description": "Sistema de design pessoal: identidade acromática com uma cor funcional. CSS e JS sem dependência, mobile first.",
+  "type": "module",
+  "private": true,
+  "files": [
+    "css",
+    "js",
+    "docs",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./css/componentes.css",
+    "./css/tokens": "./css/tokens.css",
+    "./css/base": "./css/base.css",
+    "./css/componentes": "./css/componentes.css",
+    "./css": "./css/componentes.css",
+    "./js/mascaras": "./js/mascaras.js"
+  },
+  "sideEffects": [
+    "*.css",
+    "./js/mascaras.js"
+  ],
+  "keywords": [
+    "design-system",
+    "css",
+    "tokens",
+    "identidade",
+    "mobile-first"
+  ],
+  "author": "Fabrício Scaglioni",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="tinta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fgscaglioni · sistema 2.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/componentes.css">
+<style>
+/* apenas a apresentação desta especificação. Não faz parte do sistema. */
+.code{
+  font-family:var(--font-mono);font-size:.75rem;line-height:1.7;color:var(--text-2);
+  background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--sp-4);overflow-x:auto;margin:0 0 var(--sp-4);
+}
+.code b{color:var(--text);font-weight:500}
+.sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
+@media(min-width:900px){.sw-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.swatch{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.swatch__chip{height:56px;border-bottom:1px solid var(--line)}
+.swatch__meta{display:flex;justify-content:space-between;gap:6px;padding:6px var(--sp-2);
+  font-family:var(--font-mono);font-size:.625rem;letter-spacing:.04em;color:var(--text-3)}
+.swatch__meta b{color:var(--text);font-weight:500}
+.spec-row{border-top:1px solid var(--line);padding:var(--sp-4) 0;
+  display:grid;grid-template-columns:1fr;gap:var(--sp-2)}
+@media(min-width:640px){.spec-row{grid-template-columns:9rem 1fr;gap:var(--sp-5);align-items:baseline}}
+.spec-row__key{font-family:var(--font-mono);font-size:var(--fs-mono);letter-spacing:.05em;
+  text-transform:uppercase;color:var(--text-3);line-height:1.7}
+.spec-row__key b{display:block;color:var(--text-2);font-weight:500}
+.dodont{display:grid;grid-template-columns:1fr;gap:var(--sp-4)}
+@media(min-width:640px){.dodont{grid-template-columns:1fr 1fr;gap:var(--sp-6)}}
+.dodont h4{margin-bottom:var(--sp-2)}
+.dodont ul{margin:0;padding-left:1.1em}
+.dodont li{font-size:var(--fs-sm);line-height:1.6}
+.pend{list-style:none;padding:0;margin:0}
+.pend li{display:flex;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)}
+.pend li span:first-child{font-family:var(--font-mono);font-size:var(--fs-mono);color:var(--text-4);flex:0 0 1.5rem}
+
+/* tabela de contraste: lista em telas estreitas, tabela a partir de 640 px */
+@media (max-width: 639px) {
+  #ctable thead { display: none; }
+  #ctable, #ctable tbody { display: block; }
+  #ctable tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px var(--sp-3);
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #ctable td { border: 0; padding: 0; }
+  #ctable td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  #ctable td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-xs); color: var(--text-3); }
+  #ctable td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+  /* no celular vale a norma (AAA/AA), não o registro interno */
+  #ctable td:nth-child(4) { display: none; }
+  #ctable td:nth-child(6) { display: none; }
+  #ctable td:nth-child(5) { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== cabeçalho ===================== -->
+<header class="wrap" style="padding-top:var(--sp-6);padding-bottom:var(--sp-5)">
+  <div class="row-between" style="margin-bottom:var(--sp-5)">
+    <div class="lockup">
+      <span class="wordmark">fgscaglioni</span>
+      <span class="lockup__sep"></span>
+      <span class="lockup__meta">identidade pessoal<br>v2.1.0</span>
+    </div>
+    <div class="stack" style="gap:var(--sp-4)">
+      <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
+        <span class="mono">tema</span>
+        <span class="seg" id="segTheme">
+          <button class="seg__btn" data-v="light" aria-pressed="true">claro</button>
+          <button class="seg__btn" data-v="dark" aria-pressed="false">escuro</button>
+        </span>
+      </span>
+      <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
+        <span class="mono">acento</span>
+        <span class="seg" id="segAccent">
+          <button class="seg__btn" data-v="tinta" aria-pressed="true">tinta</button>
+          <button class="seg__btn" data-v="brasa" aria-pressed="false">brasa</button>
+          <button class="seg__btn" data-v="verde" aria-pressed="false">verde</button>
+          <button class="seg__btn" data-v="grafite" aria-pressed="false">grafite</button>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <h1 class="display" style="margin-bottom:var(--sp-4)">Sistema de design</h1>
+  <p class="lead">Identidade pessoal acromática com uma cor funcional. Os arquivos desta pasta são a fonte de
+  verdade. Esta página não define cor, espaço nem tipo: ela importa o sistema e mostra o que ele entrega.</p>
+  <div class="stack" style="margin-top:var(--sp-4)">
+    <span class="tag">tokens.css</span>
+    <span class="tag">base.css</span>
+    <span class="tag">componentes.css</span>
+    <span class="tag">mascaras.js</span>
+    <span class="tag tag--on">4 arquivos</span>
+  </div>
+</header>
+
+<!-- ===================== 01 instalação ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">01</div>
+      <h2 class="shead__title">Instalação</h2>
+      <p class="shead__note">Quatro linhas no &lt;head&gt;, nesta ordem. O script é o último.</p>
+    </div>
+
+<pre class="code">&lt;link rel="stylesheet" href="<b>tokens.css</b>"&gt;
+&lt;link rel="stylesheet" href="<b>base.css</b>"&gt;
+&lt;link rel="stylesheet" href="<b>componentes.css</b>"&gt;
+&lt;script src="<b>mascaras.js</b>" defer&gt;&lt;/script&gt;</pre>
+
+    <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-2)">tokens.css</div>
+        <p class="small">Cor, tipo, espaço, raio, movimento e foco. Trocar o sistema é trocar este arquivo.</p>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-2)">base.css</div>
+        <p class="small">Reset, títulos, parágrafo, link, foco, listas, filete e o layout de documento.</p>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-2)">componentes.css</div>
+        <p class="small">Dezenove peças: formulário, calendário, tabela, mensagem e sobreposição. Nenhuma define valor próprio.</p>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <div>
+<pre class="code">/* tema escuro */
+&lt;html <b>data-theme="dark"</b>&gt;
+
+/* acento alternativo */
+&lt;html data-accent="<b>brasa</b>"&gt;
+&lt;html data-accent="<b>verde</b>"&gt;
+&lt;html data-accent="<b>grafite</b>"&gt;</pre>
+      </div>
+      <div>
+        <p class="small" style="margin-bottom:var(--sp-3)">O acento troca por atributo, nunca por CSS
+        reescrito. O padrão é <span class="tok">tinta</span>. No tema escuro o acento muda de tom, não
+        de papel.</p>
+        <p class="small">Nenhum componente precisa saber qual acento está ativo: todos leem
+        <span class="tok">var(--accent)</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 cor ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">02</div>
+      <h2 class="shead__title">Cor</h2>
+      <p class="shead__note">Dez tokens neutros e um acento. Os valores abaixo são lidos do CSS no
+      carregamento, não digitados nesta página.</p>
+    </div>
+
+    <div class="sw-grid" id="swatches"></div>
+
+    <h3 style="margin-bottom:var(--sp-3)">Contraste conferido</h3>
+    <table class="table" id="ctable">
+      <thead>
+        <tr><th>Par</th><th>Uso</th><th>Medido</th><th>Registrado</th><th>Norma</th><th>Estado</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="small" style="margin-top:var(--sp-3)">Razão pela fórmula WCAG 2.1: (L1 + 0,05) / (L2 + 0,05).
+    <strong>Registrado</strong> é o número medido quando a versão foi publicada; <strong>medido</strong> é
+    o número lido agora. Divergência acima de 0,05 marca a linha como quebrada.</p>
+
+    <div class="note" style="margin-top:var(--sp-5)">O cinza <span class="tok">--text-4</span> reprova em
+    contraste por projeto: ele só existe para placeholder e dado desativado. Texto que alguém precisa ler
+    nunca usa esse token.</div>
+  </div>
+</section>
+
+<!-- ===================== 03 tipografia ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">03</div>
+      <h2 class="shead__title">Tipografia</h2>
+      <p class="shead__note">Uma família para ler, uma mono para rotular. Duas funções, duas vozes.</p>
+    </div>
+
+    <div class="grid grid--2">
+      <div>
+        <div class="spec-row"><div class="spec-row__key"><b>display</b>34 → 76<br>−0,045 em</div>
+          <div class="display" style="font-size:clamp(2rem,5vw,2.75rem)">Estrutura antes de enfeite</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>h1</b>34 → 38<br>600</div>
+          <div style="font-family:var(--font-display);font-size:var(--fs-h1);font-weight:600;letter-spacing:var(--tr-tight)">Uma escala, seis degraus</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>h2</b>28<br>600</div>
+          <div style="font-family:var(--font-display);font-size:var(--fs-h2);font-weight:600;letter-spacing:var(--tr-tight)">Título de seção</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>h3</b>16<br>600</div>
+          <div style="font-size:var(--fs-h3);font-weight:600">Rótulo de bloco</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>corpo</b>17 / 1,6</div>
+          <div style="font-size:var(--fs-body)">Texto de interface e leitura padrão.</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>leitura</b>18 / 1,68</div>
+          <div style="font-size:var(--fs-lead);line-height:var(--lh-read)">Parágrafo longo, medida de 64 caracteres.</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>nota</b>14</div>
+          <div class="small">Metadado, legenda, rodapé.</div></div>
+        <div class="spec-row"><div class="spec-row__key"><b>rótulo</b>11,5 mono</div>
+          <div class="mono">RÓTULO TÉCNICO · 08</div></div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:var(--sp-3)">Leitura em bloco</h3>
+        <div class="read">
+          <p>Wireframe, neste sistema, não é etapa provisória. É a linguagem final: a linha de um pixel que
+          separa sem pesar, a ausência de sombra, o espaço que deixa a informação respirar.</p>
+          <p>Isso resolve um problema de quem constrói sozinho: o mesmo esqueleto serve para a tela vazia de
+          segunda e para a tela cheia de sexta. Nada se refaz quando o produto cresce, porque a moldura já
+          era a definitiva.</p>
+        </div>
+        <div class="panel" style="margin-top:var(--sp-5)">
+          <div class="mono" style="margin-bottom:var(--sp-2)">regra de leitura</div>
+          <p class="small">Medida de 62 a 64 caracteres, entrelinha 1,68, corpo de 18 px. Fora dessa faixa o
+          texto cansa e a identidade perde o argumento principal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 espaço, forma, movimento ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">04</div>
+      <h2 class="shead__title">Espaço, forma, movimento</h2>
+      <p class="shead__note">Base 4 com degraus de 8. Um raio. Duas durações. Nada além disso.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">espaço</div>
+        <table class="table">
+          <tbody>
+            <tr><td class="num">--sp-1</td><td class="num">4px</td></tr>
+            <tr><td class="num">--sp-2</td><td class="num">8px</td></tr>
+            <tr><td class="num">--sp-3</td><td class="num">12px</td></tr>
+            <tr><td class="num">--sp-4</td><td class="num">16px</td></tr>
+            <tr><td class="num">--sp-5</td><td class="num">24px</td></tr>
+            <tr><td class="num">--sp-6</td><td class="num">32px</td></tr>
+            <tr><td class="num">--sp-7</td><td class="num">48px</td></tr>
+            <tr><td class="num">--sp-8</td><td class="num">64px</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">forma e movimento</div>
+        <div class="stack" style="margin-bottom:var(--sp-4)">
+          <div style="width:36px;height:36px;border:1px solid var(--line-strong);border-radius:var(--r)"></div>
+          <div style="width:36px;height:36px;border:1px solid var(--line-strong);border-radius:0"></div>
+          <div style="width:52px;height:20px;border:1px solid var(--line-strong);border-radius:var(--r-pill)"></div>
+        </div>
+        <table class="table">
+          <tbody>
+            <tr><td class="num">--r</td><td class="num">2px</td></tr>
+            <tr><td class="num">--r-pill</td><td class="num">999px · só etiqueta</td></tr>
+            <tr><td class="num">--dur-fast</td><td class="num">120ms</td></tr>
+            <tr><td class="num">--dur</td><td class="num">180ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">foco e toque</div>
+        <p class="small" style="margin-bottom:var(--sp-3)">Anel de 2 px no acento, deslocado 2 px. Alvo mínimo
+        de 36 px em botão e 40 px em campo.</p>
+        <button class="btn" style="margin-bottom:var(--sp-3)">Focar aqui</button>
+        <p class="small">Contorno sempre visível no teclado, nunca dependente de cor de fundo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 componentes ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">05</div>
+      <h2 class="shead__title">Componentes</h2>
+      <p class="shead__note">As peças base. Cada uma traz o nome da classe em mono, para copiar sem consultar o CSS.</p>
+    </div>
+
+    <div class="grid grid--2" style="margin-bottom:var(--sp-5)">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">1 · ação · .btn</div>
+        <div class="stack" style="margin-bottom:var(--sp-3)">
+          <button class="btn">Primária</button>
+          <button class="btn btn--ghost">Secundária</button>
+        </div>
+        <div class="stack">
+          <button class="btn btn--quiet">Discreta</button>
+          <button class="btn" disabled>Desativada</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">2 · campo · .field</div>
+        <div class="field" style="margin-bottom:var(--sp-3)">
+          <label class="field__label" for="f1">nome do recurso</label>
+          <input class="field__input" id="f1" placeholder="ex.: leitura de dados">
+          <span class="field__hint">Identificador estável, sem espaço.</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f2">com erro</label>
+          <input class="field__input" id="f2" value="leitura de dados" aria-invalid="true">
+          <span class="field__error">Use apenas letras e hífen.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid--4" style="margin-bottom:var(--sp-5)">
+      <div class="card"><div class="card__label">registros</div><div class="card__value">12 480</div><div class="card__note">+3,2% no período</div></div>
+      <div class="card"><div class="card__label">latência p95</div><div class="card__value">184<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">ms</span></div><div class="card__note">últimas 24 h</div></div>
+      <div class="card"><div class="card__label">erros</div><div class="card__value">0,04<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">%</span></div><div class="card__note">janela de 7 dias</div></div>
+      <div class="card"><div class="card__label">custo</div><div class="card__value">R$ 38</div><div class="card__note">mês corrente</div></div>
+    </div>
+
+    <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">3 · etiqueta · .tag</div>
+        <div class="stack">
+          <span class="tag">rascunho</span>
+          <span class="tag tag--on">em execução</span>
+          <span class="tag tag--pill">concluído</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">4 · selo · .badge</div>
+        <div class="stack">
+          <span class="badge badge--pass">AAA</span>
+          <span class="badge badge--warn">AA</span>
+          <span class="badge badge--fail">reprova</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">5 · aviso · .note</div>
+        <div class="note">Aviso usa barra à esquerda, não fundo colorido.</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:var(--sp-5)">
+      <div class="mono" style="margin-bottom:var(--sp-3)">6 · tabela · .table</div>
+      <table class="table">
+        <thead><tr><th>execução</th><th>hora</th><th>estado</th></tr></thead>
+        <tbody>
+          <tr><td>importação de catálogo</td><td class="num">18:42:03</td><td><span class="tag">concluído</span></td></tr>
+          <tr><td>reconciliação de títulos</td><td class="num">18:12:51</td><td><span class="tag tag--on">rodando</span></td></tr>
+          <tr><td>normalização de endereços</td><td class="num">17:40:09</td><td><span class="tag">falhou</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid--2" style="margin-bottom:var(--sp-5)">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">7 · assinatura · .wordmark</div>
+        <div class="lockup" style="margin-bottom:var(--sp-4)">
+          <span class="wordmark wordmark--lg">fgscaglioni</span>
+        </div>
+        <div class="lockup" style="margin-bottom:var(--sp-4)">
+          <span class="wordmark">fgscaglioni</span>
+          <span class="lockup__sep"></span>
+          <span class="lockup__meta">software<br>e método</span>
+        </div>
+        <div class="lockup" style="margin-bottom:var(--sp-4)">
+          <span class="wordmark" style="font-size:1.0625rem;font-weight:500">sifter</span>
+          <span class="lockup__sep"></span>
+          <span class="lockup__meta">fgscaglioni</span>
+        </div>
+        <div class="stack">
+          <span class="mark-icon">fg</span>
+          <span class="mark-icon mark-icon--sm">fg</span>
+          <span class="small">símbolo reduzido: 32 px e 16 px, só ícone de app e favicon</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">8 · esqueleto · .skeleton</div>
+        <div style="display:flex;flex-direction:column;gap:var(--sp-2);margin-bottom:var(--sp-4)">
+          <div class="skeleton skeleton--line" style="width:52%"></div>
+          <div class="skeleton skeleton--line" style="width:78%"></div>
+          <div class="skeleton skeleton--box"></div>
+        </div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">9 · segmentado · .seg</div>
+        <div class="seg">
+          <button class="seg__btn" aria-pressed="true">7 dias</button>
+          <button class="seg__btn" aria-pressed="false">30 dias</button>
+          <button class="seg__btn" aria-pressed="false">ano</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 formulários ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">06</div>
+      <h2 class="shead__title">Formulários</h2>
+      <p class="shead__note">Campo, máscara, validação e layout. Erro não usa cor: a borda engrossa e o texto diz o que houve.</p>
+    </div>
+
+    <div class="grid grid--2" style="margin-bottom:var(--sp-5)">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">campo de texto</div>
+        <div class="field" style="margin-bottom:var(--sp-4)">
+          <label class="field__label" for="f-nome">nome completo</label>
+          <input class="field__input" id="f-nome" value="Fabrício Scaglioni">
+        </div>
+        <div class="field" style="margin-bottom:var(--sp-4)">
+          <label class="field__label" for="f-mail">e-mail</label>
+          <input class="field__input" id="f-mail" type="email" placeholder="nome@dominio.com">
+          <span class="field__hint">Usado só para resposta. Não há lista.</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-assunto">assunto</label>
+          <select class="field__select" id="f-assunto">
+            <option>proposta de trabalho</option>
+            <option>dúvida técnica</option>
+            <option>outro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">mensagem</div>
+        <div class="field">
+          <label class="field__label" for="f-msg">recado</label>
+          <textarea class="field__textarea" id="f-msg" placeholder="uma linha basta"></textarea>
+          <span class="field__hint">Texto simples. Sem HTML, sem anexo.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:var(--sp-5)">
+      <div class="mono" style="margin-bottom:var(--sp-4)">campo mascarado · valor de máquina em mono, padrão no placeholder</div>
+      <div class="form">
+        <div class="field">
+          <label class="field__label" for="f-cpf">CPF</label>
+          <input class="field__input field__input--mono" id="f-cpf" data-mask="cpf" data-validate="cpf"
+                 inputmode="numeric" placeholder="000.000.000-00" value="000.000.000-00">
+          <span class="field__hint">exemplo fictício · dígito conferido ao sair do campo</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-cnpj">CNPJ</label>
+          <input class="field__input field__input--mono" id="f-cnpj" data-mask="cnpj" data-validate="cnpj"
+                 inputmode="numeric" placeholder="00.000.000/0000-00" value="00.000.000/0000-00">
+          <span class="field__hint">aceita CPF ou CNPJ quando o tipo é incerto: <span class="tok">data-mask="cpfcnpj"</span></span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-tel">telefone</label>
+          <input class="field__input field__input--mono" id="f-tel" data-mask="telefone"
+                 inputmode="tel" placeholder="(00) 00000-0000" value="(00) 00000-0000">
+          <span class="field__hint">fixo com 10 dígitos, celular com 11</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-cep">CEP</label>
+          <input class="field__input field__input--mono" id="f-cep" data-mask="cep"
+                 inputmode="numeric" placeholder="00000-000" value="00000-000">
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-data">data</label>
+          <input class="field__input field__input--mono" id="f-data" data-mask="data"
+                 inputmode="numeric" placeholder="dd/mm/aaaa" value="05/12/2026">
+          <span class="field__hint">dd/mm/aaaa, sempre</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-hora">hora</label>
+          <input class="field__input field__input--mono" id="f-hora" data-mask="hora"
+                 inputmode="numeric" placeholder="hh:mm" value="18:42">
+          <span class="field__hint">24 h, sem AM/PM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">estado de erro</div>
+        <div class="field field--error">
+          <label class="field__label" for="f-erro">CPF</label>
+          <input class="field__input field__input--mono" id="f-erro" value="123.456.789-00" aria-invalid="true">
+          <span class="field__error">Dígito verificador não confere.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">campo composto</div>
+        <div class="field" style="margin-bottom:var(--sp-4)">
+          <label class="field__label" for="f-valor">valor</label>
+          <div class="input-group">
+            <span class="input-group__addon input-group__addon--prefix">R$</span>
+            <input class="field__input field__input--mono" id="f-valor" value="1.250,00">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-peso">peso</label>
+          <div class="input-group">
+            <input class="field__input field__input--mono" id="f-peso" value="12,4">
+            <span class="input-group__addon input-group__addon--suffix">kg</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">caixa de seleção</div>
+        <label class="check">
+          <input type="checkbox" checked>
+          <span class="check__label">Aceito receber resposta por e-mail</span>
+        </label>
+        <label class="check">
+          <input type="checkbox">
+          <span class="check__label">Quero o resumo em PDF</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="entrega" checked>
+          <span class="check__label">Entrega por e-mail</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="entrega">
+          <span class="check__label">Entrega por telefone</span>
+        </label>
+        <div class="field" style="margin-top:var(--sp-3)">
+          <label class="field__label" for="f-off">desativado</label>
+          <input class="field__input" id="f-off" value="herdado do cadastro" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel--flush">
+      <div style="padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line)">
+        <div class="mono">formulário completo · .form</div>
+      </div>
+      <div style="padding:var(--sp-5)">
+        <form class="form" onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="g-nome">nome</label>
+            <input class="field__input" id="g-nome" placeholder="quem escreve">
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-mail">e-mail</label>
+            <input class="field__input" id="g-mail" type="email" placeholder="nome@dominio.com">
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-tel">telefone</label>
+            <input class="field__input field__input--mono" id="g-tel" data-mask="telefone" inputmode="tel" placeholder="(00) 00000-0000">
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-doc">CPF ou CNPJ</label>
+            <input class="field__input field__input--mono" id="g-doc" data-mask="cpfcnpj" data-validate="cpfcnpj" inputmode="numeric" placeholder="documento">
+          </div>
+          <div class="field form__full">
+            <label class="field__label" for="g-msg">recado</label>
+            <textarea class="field__textarea" id="g-msg" placeholder="uma linha basta"></textarea>
+          </div>
+          <label class="check form__full">
+            <input type="checkbox">
+            <span class="check__label">Autorizo o contato sobre este assunto</span>
+          </label>
+          <div class="form__actions">
+            <button class="btn" type="submit">Enviar</button>
+            <button class="btn btn--ghost" type="reset">Limpar</button>
+            <span class="field__hint">sem captcha, sem cadastro</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:var(--sp-5)">Máscara é comportamento, não estilo: o CSS desenha o campo,
+    <span class="tok">mascaras.js</span> aplica o padrão e confere o dígito. O contrato é
+    <span class="tok">data-mask</span> para o formato e <span class="tok">data-validate</span> para a checagem.
+    O campo inválido recebe <span class="tok">aria-invalid</span> e a classe
+    <span class="tok">.field--error</span> no ancestral.</div>
+  </div>
+</section>
+
+<!-- ===================== 07 data e hora ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">07</div>
+      <h2 class="shead__title">Calendário, data e hora</h2>
+      <p class="shead__note">Hoje é contorno, seleção é bloco. Data digitada tem máscara; data escolhida tem calendário.</p>
+    </div>
+
+    <div class="grid grid--2">
+      <div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">calendário · .datepicker</div>
+        <div class="datepicker">
+          <div class="datepicker__head">
+            <span class="datepicker__month">dezembro de 2026</span>
+            <span class="datepicker__nav">
+              <button class="dp-nav" type="button" aria-label="mês anterior">‹</button>
+              <button class="dp-nav" type="button" aria-label="próximo mês">›</button>
+            </span>
+          </div>
+        <div class="datepicker__grid">
+          <div class="datepicker__dow">dom</div>
+          <div class="datepicker__dow">seg</div>
+          <div class="datepicker__dow">ter</div>
+          <div class="datepicker__dow">qua</div>
+          <div class="datepicker__dow">qui</div>
+          <div class="datepicker__dow">sex</div>
+          <div class="datepicker__dow">sáb</div>
+          <button type="button" class="dp-day dp-day--out">29</button>
+          <button type="button" class="dp-day dp-day--out">30</button>
+          <button type="button" class="dp-day">01</button>
+          <button type="button" class="dp-day">02</button>
+          <button type="button" class="dp-day">03</button>
+          <button type="button" class="dp-day">04</button>
+          <button type="button" class="dp-day" aria-current="date">05</button>
+          <button type="button" class="dp-day">06</button>
+          <button type="button" class="dp-day">07</button>
+          <button type="button" class="dp-day">08</button>
+          <button type="button" class="dp-day">09</button>
+          <button type="button" class="dp-day">10</button>
+          <button type="button" class="dp-day">11</button>
+          <button type="button" class="dp-day">12</button>
+          <button type="button" class="dp-day">13</button>
+          <button type="button" class="dp-day">14</button>
+          <button type="button" class="dp-day">15</button>
+          <button type="button" class="dp-day">16</button>
+          <button type="button" class="dp-day">17</button>
+          <button type="button" class="dp-day" aria-selected="true">18</button>
+          <button type="button" class="dp-day">19</button>
+          <button type="button" class="dp-day">20</button>
+          <button type="button" class="dp-day">21</button>
+          <button type="button" class="dp-day">22</button>
+          <button type="button" class="dp-day">23</button>
+          <button type="button" class="dp-day" disabled>24</button>
+          <button type="button" class="dp-day" disabled>25</button>
+          <button type="button" class="dp-day">26</button>
+          <button type="button" class="dp-day">27</button>
+          <button type="button" class="dp-day">28</button>
+          <button type="button" class="dp-day">29</button>
+          <button type="button" class="dp-day">30</button>
+          <button type="button" class="dp-day">31</button>
+          <button type="button" class="dp-day dp-day--out">01</button>
+          <button type="button" class="dp-day dp-day--out">02</button>
+        </div>
+        </div>
+        <p class="small" style="margin-top:var(--sp-3)">Célula de 36 px, contorno para hoje, bloco em tinta para o
+        dia escolhido, cinza para dia fora do mês e para dia indisponível. Nenhuma cor de destaque.</p>
+      </div>
+
+      <div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">data e hora digitadas</div>
+        <div class="field" style="margin-bottom:var(--sp-4)">
+          <label class="field__label" for="d-ini">período · início</label>
+          <input class="field__input field__input--mono" id="d-ini" data-mask="data" inputmode="numeric" placeholder="dd/mm/aaaa" value="01/12/2026">
+        </div>
+        <div class="field" style="margin-bottom:var(--sp-4)">
+          <label class="field__label" for="d-fim">período · fim</label>
+          <input class="field__input field__input--mono" id="d-fim" data-mask="data" inputmode="numeric" placeholder="dd/mm/aaaa" value="31/12/2026">
+          <span class="field__hint">o par de datas é dois campos, não um intervalo inventado</span>
+        </div>
+        <div class="field" style="margin-bottom:var(--sp-4)">
+          <label class="field__label" for="d-hora">horário</label>
+          <input class="field__input field__input--mono" id="d-hora" data-mask="hora" inputmode="numeric" placeholder="hh:mm" value="18:42">
+        </div>
+        <div class="field">
+          <label class="field__label" for="d-datetime">data e hora juntas</label>
+          <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:var(--sp-2)">
+            <input class="field__input field__input--mono" id="d-datetime" data-mask="data" inputmode="numeric" value="05/12/2026" aria-label="data">
+            <input class="field__input field__input--mono" data-mask="hora" inputmode="numeric" value="18:42" aria-label="hora">
+          </div>
+          <span class="field__hint">dois campos lado a lado, cada um com a sua máscara</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 tabelas ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">08</div>
+      <h2 class="shead__title">Tabelas</h2>
+      <p class="shead__note">Três formatos e um comportamento. A densidade muda, a linha de 1 px não.</p>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">padrão</div>
+    <div class="table-scroll" style="margin-bottom:var(--sp-5)">
+    <table class="table">
+      <thead><tr><th>execução</th><th>documento</th><th>hora</th><th>estado</th></tr></thead>
+      <tbody>
+        <tr><td>importação de catálogo</td><td class="num">000.000.000-00</td><td class="num">18:42:03</td><td><span class="tag">concluído</span></td></tr>
+        <tr><td>reconciliação de títulos</td><td class="num">00.000.000/0000-00</td><td class="num">18:12:51</td><td><span class="tag tag--on">rodando</span></td></tr>
+        <tr><td>carga de fornecedores</td><td class="num">00000-000</td><td class="num">17:58:20</td><td><span class="tag">concluído</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">compacta · tabela--compact</div>
+    <div class="table-scroll" style="margin-bottom:var(--sp-5)">
+    <table class="table table--compact">
+      <thead><tr><th>chave</th><th>valor</th><th>hoje</th><th>ontem</th></tr></thead>
+      <tbody>
+        <tr><td>registros</td><td class="num">12 480</td><td class="num">18 412</td><td class="num">17 902</td></tr>
+        <tr><td>falhas</td><td class="num">4</td><td class="num">2</td><td class="num">7</td></tr>
+        <tr><td>tempo médio</td><td class="num">184 ms</td><td class="num">176 ms</td><td class="num">201 ms</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="panel panel--flush" style="margin-bottom:var(--sp-5)">
+      <div style="padding:var(--sp-4) var(--sp-5) var(--sp-2)">
+        <div class="table__toolbar">
+          <span class="mono">numérica · tabela--num</span>
+          <span class="table__count">3 de 1 204 linhas</span>
+        </div>
+        <div class="table-scroll">
+        <table class="table table--num" style="margin-bottom:var(--sp-3)">
+          <thead><tr><th>conta</th><th>saldo</th><th>variação</th></tr></thead>
+          <tbody>
+            <tr><td>conta corrente</td><td class="num">R$ 12 480,00</td><td class="num">+3,2%</td></tr>
+            <tr><td>reserva</td><td class="num">R$ 40 000,00</td><td class="num">0,0%</td></tr>
+            <tr><td>cartão</td><td class="num">− R$ 1 250,00</td><td class="num">−12,4%</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">em bloco no celular · tabela--stack</div>
+    <table class="table table--stack">
+      <thead><tr><th>execução</th><th>documento</th><th>hora</th><th>estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="execução">importação de catálogo</td>
+          <td data-label="documento">000.000.000-00</td>
+          <td data-label="hora">18:42:03</td>
+          <td data-label="estado"><span class="tag">concluído</span></td>
+        </tr>
+        <tr>
+          <td data-label="execução">reconciliação de títulos</td>
+          <td data-label="documento">00.000.000/0000-00</td>
+          <td data-label="hora">18:12:51</td>
+          <td data-label="estado"><span class="tag tag--on">rodando</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:var(--sp-3)">Abaixo de 640 px, quatro colunas não cabem: a linha vira bloco e o
+    rótulo da coluna vem de <span class="tok">data-label</span>. A primeira coluna não repete rótulo.</p>
+  </div>
+</section>
+
+<!-- ===================== 09 camadas e mensagens ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">09</div>
+      <h2 class="shead__title">Card, alerta, diálogo e aviso</h2>
+      <p class="shead__note">Quatro peças de mensagem. Gravidade se escreve no rótulo, nunca em cor.</p>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">card de conteúdo · .card</div>
+    <div class="grid grid--3" style="margin-bottom:var(--sp-6)">
+      <div class="card">
+        <h3 class="card__title">Prancheta</h3>
+        <div class="card__body">
+          <p>Identidade de desenho técnico, papel quente e cota na margem. Documento de posição e tokens.</p>
+        </div>
+        <div class="card__foot">
+          <button class="btn btn--ghost">Abrir</button>
+          <span class="small">05.12.26</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card__title">sifter</h3>
+        <div class="card__body">
+          <p>Leitura e conciliação de catálogo, em produção. Tela de execuções que cabe em 820 px.</p>
+        </div>
+        <div class="card__foot">
+          <span class="tag tag--on">em uso</span>
+          <span class="small">v0.4.2</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__label">latência p95</div>
+        <div class="card__value">184<span style="font-size:.8125rem;color:var(--text-3);margin-left:3px">ms</span></div>
+        <div class="card__note">métrica usa a mesma caixa do card de conteúdo</div>
+      </div>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">alerta · .alert</div>
+    <div class="grid grid--1" style="margin-bottom:var(--sp-3)">
+      <div class="alert alert--ok">
+        <span class="alert__label">concluído</span>
+        <span class="alert__title">Carga de catálogo terminou</span>
+        <div class="alert__body"><p>12 480 registros em 42 s. Nenhum item rejeitado.</p></div>
+      </div>
+    </div>
+    <div class="grid grid--2" style="margin-bottom:var(--sp-3)">
+      <div class="alert alert--atencao">
+        <span class="alert__label">atenção</span>
+        <span class="alert__title">A rotina roda em 12 minutos</span>
+        <div class="alert__body"><p>Fora do horário previsto. Verifique a conexão antes de repetir.</p></div>
+        <div class="alert__actions"><button class="btn btn--quiet">Ver registro</button></div>
+      </div>
+      <div class="alert alert--erro">
+        <span class="alert__label">erro · código 422</span>
+        <span class="alert__title">Não foi possível conciliar</span>
+        <div class="alert__body"><p>Três títulos têm o mesmo identificador. Corrija a origem e rode de novo.</p></div>
+        <div class="alert__actions">
+          <button class="btn">Corrigir</button>
+          <button class="btn btn--ghost">Ignorar</button>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-bottom:var(--sp-6)">Barra de 2 px é informação, de 3 px é atenção ou erro. O
+    rótulo em mono diz o que é. Nenhum vermelho, nenhum amarelo: a mesma regra do resto do sistema.</p>
+
+    <div class="grid grid--2" style="align-items:start">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">diálogo · .dialog</div>
+        <p class="small" style="margin-bottom:var(--sp-4)">Elemento <span class="tok">&lt;dialog&gt;</span> nativo: foco
+        preso, ESC fecha, fundo escurecido. Sem biblioteca e sem armadilha de foco manual.</p>
+        <button class="btn" id="btn-dlg">Abrir diálogo</button>
+
+        <dialog class="dialog" id="dlg" aria-labelledby="dlg-t">
+          <div class="dialog__head">
+            <h3 class="dialog__title" id="dlg-t">Remover três registros?</h3>
+            <button class="dialog__close" type="button" data-close aria-label="Fechar">×</button>
+          </div>
+          <div class="dialog__body">
+            <p>Os registros saem do índice hoje e continuam no arquivo por 30 dias. A ação não pode ser
+            desfeita pela interface.</p>
+            <p class="mono" style="text-transform:none;letter-spacing:0;color:var(--text-3)">3 registros · 12 480 no total</p>
+          </div>
+          <div class="dialog__foot">
+            <button class="btn btn--ghost" data-close type="button">Cancelar</button>
+            <button class="btn" type="button" data-close>Remover</button>
+          </div>
+        </dialog>
+      </div>
+
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">aviso passageiro · .toast</div>
+        <p class="small" style="margin-bottom:var(--sp-4)">Canto inferior direito, no máximo dois por vez, sai
+        sozinho em 4,5 s. No celular ocupa a largura toda acima do dedo.</p>
+        <div class="stack">
+          <button class="btn btn--ghost" id="btn-toast">Mostrar aviso</button>
+          <button class="btn btn--quiet" id="btn-toast-erro">Aviso de erro</button>
+        </div>
+        <div class="toast" style="margin-top:var(--sp-4);animation:none">
+          <div class="toast__body">
+            <div class="toast__title">Carga concluída</div>
+            <div class="toast__text">12 480 registros em 42 s</div>
+          </div>
+          <button class="toast__close" type="button" aria-label="Fechar">×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  </div>
+</section>
+
+<!-- ===================== 10 aplicação ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">10</div>
+      <h2 class="shead__title">Aplicação</h2>
+      <p class="shead__note">As peças juntas, num pedaço de produto. O acento aparece em dois pontos e nada
+      mais.</p>
+    </div>
+
+    <div class="panel panel--flush">
+      <div class="row-between" style="padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);background:var(--sunken)">
+        <span class="mono">scaglioni / sifter / execuções</span>
+        <span class="mono">v0.4.2</span>
+      </div>
+      <div class="grid grid--3" style="padding:var(--sp-4);gap:var(--sp-3)">
+        <div class="card"><div class="card__label">registros</div><div class="card__value">12 480</div><div class="card__note">+3,2%</div></div>
+        <div class="card"><div class="card__label">latência p95</div><div class="card__value">184<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">ms</span></div><div class="card__note">24 h</div></div>
+        <div class="card"><div class="card__label">erros</div><div class="card__value">0,04<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">%</span></div><div class="card__note">7 dias</div></div>
+      </div>
+      <div style="padding:0 var(--sp-4) var(--sp-4)">
+        <table class="table">
+          <thead><tr><th>execução</th><th>hora</th><th>estado</th></tr></thead>
+          <tbody>
+            <tr><td>importação de catálogo</td><td class="num">18:42:03</td><td><span class="tag">concluído</span></td></tr>
+            <tr><td>reconciliação de títulos</td><td class="num">18:12:51</td><td><span class="tag tag--on">rodando</span></td></tr>
+            <tr><td>carga de fornecedores</td><td class="num">17:58:20</td><td><span class="tag">concluído</span></td></tr>
+          </tbody>
+        </table>
+        <div class="stack" style="margin-top:var(--sp-4)">
+          <button class="btn btn--ghost">Atualizar</button>
+          <span class="small">atualizado há 40 s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 regras ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">11</div>
+      <h2 class="shead__title">Regras</h2>
+      <p class="shead__note">O que o sistema garante e o que ele proíbe, sem exceção declarada.</p>
+    </div>
+
+    <div class="dodont">
+      <div>
+        <h4>Use</h4>
+        <ul>
+          <li>Linha de 1 px ou diferença de tom para separar superfície. Nunca sombra.</li>
+          <li>Raio de 2 px em controle e cartão. Zero em tabela e mídia.</li>
+          <li>Acento em quatro lugares: foco, link, item ativo, ação primária.</li>
+          <li>Mono só em rótulo, código e número. Nunca em parágrafo.</li>
+          <li>Botão de texto curto, voz ativa: "Salvar", "Atualizar".</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Não use</h4>
+        <ul>
+          <li>Um segundo raio, ou raio diferente por componente.</li>
+          <li>Acento decorativo: ícone colorido, fundo de seção, borda de cartão.</li>
+          <li>Cor de status. O texto carrega o estado.</li>
+          <li>Texto em <span class="tok">--text-4</span>. É placeholder, não conteúdo.</li>
+          <li>Pílula em botão de ação. Pílula é etiqueta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 versão ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">12</div>
+      <h2 class="shead__title">Versão e pendências</h2>
+      <p class="shead__note">O sistema é versionado por mudança de token, não por redesenho de página.</p>
+    </div>
+
+    <ul class="pend">
+      <li><span>2.1.0</span><span>Entram card de conteúdo, alerta, diálogo e aviso passageiro. Entra também <span class="tok">.table-scroll</span>, que impede tabela larga de empurrar a página.</span></li>
+      <li><span>2.0.0</span><span>Marca passa a <span class="tok">fgscaglioni</span> em minúsculas, sem monograma. Entram formulário, máscaras, calendário e variantes de tabela.</span></li>
+      <li><span>1.2.0</span><span>Entra <span class="tok">.table--stack</span>: tabela de três ou mais colunas vira bloco abaixo de 640 px, com o rótulo da coluna vindo de <span class="tok">data-label</span>.</span></li>
+      <li><span>1.1.0</span><span>A escala tipográfica sobe um degrau inteiro: corpo 17, leitura 18, nota 14, rótulo 11,5. Nenhum papel mudou, nenhum token de cor foi tocado.</span></li>
+      <li><span>1.0.0</span><span>Primeira versão publicada como sistema: três arquivos, dez tokens de cor, nove componentes, contraste conferido no carregamento.</span></li>
+      <li><span>p1</span><span>Monograma A, B ou C: o sistema usa A na assinatura. A escolha troca um SVG.</span></li>
+      <li><span>p2</span><span>Acento oficial: tinta, brasa, verde ou grafite. Hoje o padrão é tinta.</span></li>
+      <li><span>p3</span><span>Família oficial: Inter Tight + Inter, ou Source Sans 3, ou Geist. Troca em <span class="tok">--font-*</span>.</span></li>
+      <li><span>p4</span><span>Distribuição: pasta copiada, pacote npm ou arquivo único compilado. Ainda é pasta.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-block:var(--sp-6) var(--sp-8)">
+  <hr class="rule" style="margin-bottom:var(--sp-4)">
+  <div class="row-between">
+    <div class="lockup">
+      <span class="wordmark wordmark--sm">fgscaglioni</span>
+      <span class="lockup__sep" style="height:12px"></span>
+      <span class="lockup__meta">sistema 2.1.0</span>
+    </div>
+    <span class="mono">página que consome o sistema, não o redefine</span>
+  </div>
+</footer>
+
+<script src="../js/mascaras.js" defer></script>
+<script>
+/* ---------- controles de leitura (só desta página) ---------- */
+function bindSeg(id, attr) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    [...el.querySelectorAll('button')].forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    document.documentElement.setAttribute(attr, b.dataset.v);
+    render();
+  });
+}
+bindSeg('segTheme', 'data-theme');
+bindSeg('segAccent', 'data-accent');
+
+/* ---------- leitura de token e conferência de contraste ---------- */
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function toRGB(c) {
+  c = c.trim();
+  if (c.startsWith('#')) {
+    let h = c.slice(1);
+    if (h.length === 3) h = h.split('').map((x) => x + x).join('');
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  if (m) { const p = m[1].split(',').map(Number); return [p[0], p[1], p[2]]; }
+  return [0, 0, 0];
+}
+const lum = (rgb) => {
+  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+};
+function ratio(a, b) {
+  const l1 = lum(toRGB(a)), l2 = lum(toRGB(b));
+  const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+  return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+}
+
+const TOKENS = ['bg', 'surface', 'sunken', 'line', 'line-strong', 'text', 'text-2', 'text-3', 'text-4', 'accent'];
+
+/* registrado na publicação 1.0.0 */
+const REGISTRADO = {
+  light: { 'text|bg': 17.58, 'text-2|bg': 8.42, 'text-3|bg': 4.91, 'text-4|bg': 2.47,
+           'accent|bg': 7.19, 'bg|text': 17.58, 'text|surface': 18.04, 'line|bg': 1.26 },
+  dark:  { 'text|bg': 17.45, 'text-2|bg': 9.50, 'text-3|bg': 5.71, 'text-4|bg': 3.04,
+           'accent|bg': 7.22, 'bg|text': 17.45, 'text|surface': 16.55, 'line|bg': 1.30 }
+};
+const USO = {
+  'text|bg': 'título e texto principal',
+  'text-2|bg': 'corpo de texto',
+  'text-3|bg': 'metadado e nota',
+  'text-4|bg': 'placeholder',
+  'accent|bg': 'link, foco, ativo',
+  'bg|text': 'texto sobre ação primária',
+  'text|surface': 'texto sobre painel',
+  'line|bg': 'filete de 1 px'
+};
+
+function render() {
+  /* amostras */
+  const host = document.getElementById('swatches');
+  host.innerHTML = '';
+  TOKENS.forEach((t) => {
+    const v = css('--' + t);
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.innerHTML =
+      '<div class="swatch__chip" style="background:var(--' + t + ')"></div>' +
+      '<div class="swatch__meta"><b>' + t + '</b><span>' + (/^#/.test(v) ? v.toUpperCase() : 'rgba') + '</span></div>';
+    host.appendChild(el);
+  });
+
+  /* tabela de contraste */
+  const tema = document.documentElement.getAttribute('data-theme') || 'light';
+  const acento = document.documentElement.getAttribute('data-accent') || 'tinta';
+  const exp = REGISTRADO[tema];
+  const tb = document.querySelector('#ctable tbody');
+  tb.innerHTML = '';
+  Object.keys(USO).forEach((par) => {
+    const [fg, bg] = par.split('|');
+    const r = ratio(css('--' + fg), css('--' + bg));
+    const ref = exp[par];
+    const bate = Math.abs(r - ref) <= 0.05;
+    /* o registro cobre o acento padrão; outro acento é variação declarada, não quebra */
+    const foraDoRegistro = par === 'accent|bg' && acento !== 'tinta';
+    let cls = 'badge--fail', txt = 'reprova';
+    if (r >= 7) { cls = 'badge--pass'; txt = 'AAA'; }
+    else if (r >= 4.5) { cls = 'badge--warn'; txt = 'AA'; }
+    else if (r >= 3) { cls = 'badge--warn'; txt = 'AA grande'; }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><span class="mono" style="text-transform:none;letter-spacing:0">' + par + '</span></td>' +
+      '<td>' + USO[par] + '</td>' +
+      '<td class="num">' + r.toFixed(2) + ':1</td>' +
+      '<td class="num">' + ref.toFixed(2) + ':1</td>' +
+      '<td><span class="badge ' + cls + '">' + txt + '</span></td>' +
+      '<td>' + (foraDoRegistro ? '<span class="badge">acento alternativo</span>'
+                 : bate ? '<span class="badge badge--pass">conferido</span>'
+                        : '<span class="badge badge--fail">divergente</span>') + '</td>';
+    tb.appendChild(tr);
+  });
+}
+
+/* ---------- demo de diálogo e aviso (só desta página) ---------- */
+(function () {
+  var dlg = document.getElementById('dlg');
+  var btn = document.getElementById('btn-dlg');
+  if (btn && dlg) {
+    btn.addEventListener('click', function () { dlg.showModal(); });
+    dlg.querySelectorAll('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () { dlg.close(); });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  }
+
+  var host = document.getElementById('toasts');
+  function aviso(titulo, texto, variante) {
+    if (!host) return;
+    while (host.children.length >= 2) host.removeChild(host.firstChild);
+    var el = document.createElement('div');
+    el.className = 'toast' + (variante ? ' toast--' + variante : '');
+    el.innerHTML = '<div class="toast__body"><div class="toast__title"></div>' +
+                   '<div class="toast__text"></div></div>' +
+                   '<button class="toast__close" type="button" aria-label="Fechar">×</button>';
+    el.querySelector('.toast__title').textContent = titulo;
+    el.querySelector('.toast__text').textContent = texto;
+    el.querySelector('.toast__close').addEventListener('click', function () { el.remove(); });
+    host.appendChild(el);
+    setTimeout(function () { el.remove(); }, 4500);
+  }
+
+  var t1 = document.getElementById('btn-toast');
+  var t2 = document.getElementById('btn-toast-erro');
+  if (t1) t1.addEventListener('click', function () {
+    aviso('Carga concluída', '12 480 registros em 42 s', 'ok');
+  });
+  if (t2) t2.addEventListener('click', function () {
+    aviso('Falha na conciliação', 'Três títulos com o mesmo identificador', 'erro');
+  });
+})();
+
+render();
+</script>
+</body>
+</html>

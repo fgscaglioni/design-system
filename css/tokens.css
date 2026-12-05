@@ -1,0 +1,125 @@
+/* ============================================================
+   SCAGLIONI · tokens.css · v1.1.0
+   Fonte única de verdade do sistema. Nenhum componente define
+   valor de cor, espaço ou tipo por conta própria.
+
+   Uso:
+     <link rel="stylesheet" href="tokens.css">
+     <link rel="stylesheet" href="base.css">
+     <link rel="stylesheet" href="componentes.css">
+   Tema escuro: <html data-theme="dark">
+   Acento:      <html data-accent="tinta|brasa|verde|grafite">
+   ============================================================ */
+
+:root {
+  /* ---------- cor · tema claro (padrão) ---------- */
+  --bg:            #FCFCFB;  /* fundo único da página */
+  --surface:       #FFFFFF;  /* painel, cartão, campo */
+  --sunken:        #F5F4F1;  /* cabeçalho de tabela, poço */
+  --line:          #E3E2DD;  /* separador de 1 px */
+  --line-strong:   #C6C4BD;  /* borda de controle */
+
+  --text:          #16161A;  /* título e texto principal */
+  --text-2:        #4B4B53;  /* corpo de texto */
+  --text-3:        #6E6E78;  /* metadado, nota. 4,91:1 sobre o fundo */
+  --text-4:        #A2A2AA;  /* placeholder. Nunca texto lido */
+
+  --accent:        #1B44D6;  /* foco, link, item ativo, ação */
+  --accent-soft:   rgba(27, 68, 214, .08);
+  --on-accent:     #FFFFFF;  /* texto sobre acento */
+
+  /* ---------- cor · acentos alternativos ---------- */
+  --accent-brasa:   #A83A22;
+  --accent-verde:   #15604A;
+  --accent-grafite: #3C3C46;
+
+  /* ---------- tipografia ---------- */
+  --font-sans:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-display: clamp(2.125rem, 8vw, 4.75rem); /* 34 → 76 */
+  --fs-h1:      2.125rem; /* 34 */
+  --fs-h2:      1.75rem;  /* 28 */
+  --fs-h3:      1rem;     /* 16 */
+  --fs-lead:    1.125rem; /* 18 */
+  --fs-body:    1.0625rem;/* 17 */
+  --fs-sm:      .875rem;  /* 14 */
+  --fs-xs:      .75rem;   /* 12 */
+  --fs-mono:    .71875rem;/* 11,5 */
+
+  --lh-display: .95;
+  --lh-tight:   1.2;
+  --lh-body:    1.6;
+  --lh-read:    1.68;
+
+  --tr-display: -.045em; /* tracking negativo só acima de 32 px */
+  --tr-tight:   -.025em;
+  --tr-label:   .08em;   /* rótulo em mono, caixa alta */
+
+  /* ---------- espaço · base 4, degraus 8 ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --gutter: 20px;        /* margem lateral do documento */
+  --section: 52px;       /* respiro entre seções */
+  --wrap: 1080px;        /* largura máxima de conteúdo */
+  --measure: 62ch;       /* medida de leitura */
+  --measure-read: 64ch;  /* bloco de leitura longa */
+
+  /* ---------- forma ---------- */
+  --r-0:    0;
+  --r:      2px;   /* único raio de controle e cartão */
+  --r-pill: 999px; /* só etiqueta de estado */
+
+  /* ---------- movimento ---------- */
+  --dur-fast: 120ms;
+  --dur:      180ms;
+  --ease:     cubic-bezier(.2, .6, .2, 1);
+
+  /* ---------- foco ---------- */
+  --focus-w: 2px;
+  --focus-o: 2px;
+}
+
+/* ---------- tema escuro: troca tom, não papel ---------- */
+[data-theme="dark"] {
+  --bg:          #0C0C0E;
+  --surface:     #131316;
+  --sunken:      #0A0A0C;
+  --line:        #26262C;
+  --line-strong: #3A3A42;
+
+  --text:   #F3F2EE;
+  --text-2: #B6B5AE;
+  --text-3: #8A8A92;
+  --text-4: #5E5E66;
+
+  --accent:      #7E97FF;
+  --accent-soft: rgba(126, 151, 255, .10);
+  --on-accent:   #0C0C0E;
+}
+
+/* ---------- acentos ---------- */
+[data-accent="brasa"]   { --accent: var(--accent-brasa);   --accent-soft: rgba(168, 58, 34, .08); }
+[data-accent="verde"]   { --accent: var(--accent-verde);   --accent-soft: rgba(21, 96, 74, .08); }
+[data-accent="grafite"] { --accent: var(--accent-grafite); --accent-soft: rgba(60, 60, 70, .07); }
+
+[data-theme="dark"][data-accent="brasa"]   { --accent: #E0714F; --accent-soft: rgba(224, 113, 79, .10); }
+[data-theme="dark"][data-accent="verde"]   { --accent: #4FA98A; --accent-soft: rgba(79, 169, 138, .10); }
+[data-theme="dark"][data-accent="grafite"] { --accent: #9A9AA6; --accent-soft: rgba(154, 154, 166, .10); }
+
+/* ---------- degraus de tela · mobile first ----------
+   A base é o celular. O desktop só recebe mais margem e escala. */
+@media (min-width: 640px) {
+  :root { --gutter: 32px; --section: 72px; --fs-h2: 1.75rem; }
+}
+@media (min-width: 900px) {
+  :root { --gutter: 40px; --section: 84px; --fs-h1: 2.375rem; --fs-h2: 1.8125rem; }
+}
