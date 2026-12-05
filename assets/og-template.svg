@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="fgscaglioni · card social">
+  <rect width="1200" height="630" fill="#FCFCFB"/>
+  <rect x="80" y="80" width="56" height="56" rx="2" fill="#16161A"/>
+  <text x="108" y="117" text-anchor="middle"
+        font-family="'Inter Tight', Inter, system-ui, sans-serif"
+        font-size="26" font-weight="600" fill="#FCFCFB">fg</text>
+  <text x="80" y="300"
+        font-family="'Inter Tight', Inter, system-ui, sans-serif"
+        font-size="76" font-weight="600" fill="#16161A">fgscaglioni</text>
+  <line x1="80" y1="360" x2="1120" y2="360" stroke="#E3E2DD" stroke-width="1"/>
+  <text x="80" y="420"
+        font-family="Inter, system-ui, sans-serif"
+        font-size="32" fill="#4B4B53">Engenharia de software, pesquisa e notas.</text>
+  <text x="80" y="560"
+        font-family="'JetBrains Mono', ui-monospace, monospace"
+        font-size="20" fill="#6E6E78">fgscaglioni.dev.br</text>
+</svg>

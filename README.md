@@ -3,19 +3,26 @@
 Identidade pessoal em código. Acromática com uma cor funcional, mobile first, sem dependência.
 Serve a vários projetos com a mesma moldura: site, produtos, documentos.
 
-Versão atual: **2.4.0**.
+Versão atual: **2.5.0**.
 
 ## O que tem aqui
 
 ```
-css/tokens.css        cor, tipo, espaço, raio, movimento, foco
+css/tokens.css        cor (inclui série de dados), tipo, espaço, raio, movimento, foco
 css/base.css          reset, tipografia, link, foco, layout de documento
 css/componentes.css   dezoito peças: campo, máscara, calendário, tabela, card, alerta, diálogo, aviso
-css/design.css        agregador: importa os três arquivos acima, nesta ordem
+css/prose.css         leitura longa: título, parágrafo, lista, citação, código, tabela, mídia
+css/print.css         folha de impressão (opt-in, media="print")
+css/fonts.css         carregamento de fonte por conveniência (opt-in)
+css/tailwind.css      bridge Tailwind 4: tokens viram utilitários
+css/design.css        agregador: importa tokens, base, componentes e prose
 js/mascaras.js        máscara e dígito verificador (CPF, CNPJ, telefone, data, hora, CEP)
-docs/index.html       especificação viva, que importa os três CSS
+js/theme.js           tema e acento com persistência e prefers-color-scheme
+assets/               marca: favicon.svg, mark-icon.svg, og-template.svg
+docs/index.html       especificação viva, que importa os CSS
 docs/DESIGN.md        a especificação em texto
-scripts/              portão sem dependência: contraste, literais, ΔE, versão e máscaras (`npm run check`)
+scripts/              portão sem dependência: contraste, literais, ΔE, versão, exports e máscaras
+.github/workflows/    CI: roda o portão em push e pull request
 ```
 
 ## Como usar
@@ -50,27 +57,25 @@ Tema e acento vão no `<html>`, sem reescrever CSS:
 
 Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 
-O sistema não guarda tema nem detecta preferência sozinho. Quem consome declara o padrão com um
-script inline antes dos CSS, para não pintar o tema errado na primeira pintura:
+O tema e o acento persistem sozinhos. `js/theme.js` lê `localStorage`, cai para
+`prefers-color-scheme` e escreve `data-theme` e `data-accent` antes da primeira pintura. Carregue de
+forma síncrona no `<head>`, antes dos CSS:
 
 ```html
-<script>
-  var t = localStorage.getItem('fgscaglioni-theme');
-  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.dataset.theme = t;
-</script>
+<script src="js/theme.js"></script>
 ```
 
-O alternador de tema grava a escolha na mesma chave.
+O alternador chama a API em `window.FGTheme`: `FGTheme.toggle()`, `FGTheme.setAccent('brasa')`.
+Chaves: `fgscaglioni-theme` e `fgscaglioni-accent`. Sem o script, o atributo no `<html>` continua mandando.
 
 ### 2. Instalar como pacote
 
 O repositório é um pacote npm privado. Funciona por git, sem publicar no registro:
 
 ```bash
-pnpm add "github:fgscaglioni/design-system#v2.4.0"
+pnpm add "github:fgscaglioni/design-system#v2.5.0"
 # ou
-npm i "github:fgscaglioni/design-system#v2.4.0"
+npm i "github:fgscaglioni/design-system#v2.5.0"
 ```
 
 Importar no CSS da aplicação:
@@ -91,19 +96,51 @@ A tag fixa a versão. Sem tag, o projeto puxa a `main` e a versão deixa de ser 
 
 ### 3. Projeto que já usa Tailwind
 
-O sistema é CSS puro com custom properties. Tailwind 4 lê os mesmos tokens no `@theme`, então os dois
-convivem sem que nenhum precise ser reescrito:
+O sistema é CSS puro com custom properties. O pacote traz o bridge pronto em `css/tailwind.css`, que
+importa os tokens e mapeia cor e série para o `@theme inline`:
 
 ```css
 @import "tailwindcss";
-@import "@fgscaglioni/design/css/tokens.css";
-
-@theme {
-  --color-bg: var(--bg);
-  --color-text: var(--text);
-  --color-accent: var(--accent);
-}
+@import "@fgscaglioni/design/css/tailwind";
 ```
+
+Os utilitários saem prontos: `bg-bg`, `text-text-2`, `border-line`, `bg-series-1`. O `inline` mantém a
+custom property como ponte, então o tema escuro troca o valor sem recompilar classe.
+
+### 4. Leitura longa (prose)
+
+Envolva o artigo em `<article class="prose">`. O `prose.css` já vem no agregador e estiliza título,
+parágrafo, lista, citação, link, código inline, bloco de código, tabela, figura e mídia, sempre por
+token. O realce de sintaxe entra por custom property (`--code-fg`, `--code-bg`), então o Shiki ou o
+Prism do projeto aplicam cor sem o sistema fixar hex.
+
+### 5. Série de dados
+
+Gráfico usa `--series-1` a `--series-4` no claro e no escuro. A escolha é por matiz distinto sob as
+três simulações de daltonismo, mas cor não é o único canal: a legenda leva o nome e o traço leva o
+marcador de forma.
+
+### 6. Impressão
+
+Folha de impressão é opt-in, para não custar nada na tela:
+
+```html
+<link rel="stylesheet" href="css/print.css" media="print">
+```
+
+Some navegação e controle, o link sai por extenso e o bloco não se parte no meio.
+
+### 7. Marca
+
+O conjunto de arquivo da marca vive em `assets/`: `favicon.svg`, `mark-icon.svg` (o símbolo reduzido,
+só ícone de app e favicon) e `og-template.svg` (card social 1200×630). A marca em página continua
+sendo a palavra `fgscaglioni` em minúsculas.
+
+### 8. Fontes
+
+`css/fonts.css` carrega os pesos usados em uma linha (`@import` do Google Fonts), como conveniência.
+Para privacidade e desempenho, auto-hospede: gere os `.woff2`, troque o `@import` por `@font-face`
+local e mantenha a mesma lista de pesos.
 
 ## Regras que o sistema garante
 
@@ -126,7 +163,9 @@ contraste atualizada no mesmo commit. Histórico em `CHANGELOG.md`.
 Medido pela fórmula WCAG 2.1 e conferido no carregamento da especificação. Claro: texto 17,58:1 ·
 texto-2 8,42:1 · texto-3 4,91:1 · acento 7,19:1 · borda de controle 3,39:1. Escuro: 17,45:1 · 9,50:1 · 5,71:1 · 7,22:1 · 3,98:1.
 O placeholder (`--text-4`, 2,47:1) reprova por projeto: nunca é conteúdo.
-`npm run check` recalcula tudo e reprova hex ou tamanho literal fora de tokens.
+`npm run check` recalcula tudo, reprova hex ou tamanho de fonte literal fora de tokens, confere o
+specifier do README contra `exports`, checa a sintaxe de `js/theme.js` e testa as máscaras. A CI roda
+o mesmo portão em push e pull request.
 
 ## Licença
 

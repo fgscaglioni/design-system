@@ -2,6 +2,25 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.5.0] — 2026-12-05
+
+Fecha as lacunas do consumidor real (o site): leitura longa, série de dados, fonte, tema e distribuição.
+
+### Adicionado
+- `css/prose.css`: tipografia de leitura longa. Título, parágrafo, lista, citação, link, código inline, bloco de código, tabela, figura e mídia, todos por token. Entra no agregador `design.css`.
+- Série de dados `--series-1..4` no claro e no escuro, distinta sob protanopia, deuteranopia e tritanopia. Cor não é canal único: legenda leva o nome, traço leva o marcador de forma.
+- `js/theme.js`: aplica `data-theme` e `data-accent` antes da primeira pintura, com `localStorage` e `prefers-color-scheme`. API em `window.FGTheme` (`toggle`, `setTheme`, `setAccent`).
+- `css/tailwind.css`: bridge Tailwind 4 com `@theme inline`, mapeando cor, texto e série para utilitários.
+- `css/print.css`: folha de impressão opt-in, com link por extenso e bloco que não se parte.
+- `css/fonts.css`: carregamento de fonte por conveniência (opt-in), com a lista de pesos que o sistema usa.
+- Kit de marca em `assets/`: `favicon.svg`, `mark-icon.svg` e `og-template.svg` (card 1200×630).
+- `.github/workflows/check.yml`: CI roda `npm run check` em push e pull request.
+
+### Alterado
+- `npm run check` passa a conferir também `css/prose.css` e `css/print.css`, validar a sintaxe de `js/theme.js` e rodar `check-exports`. O portão de exports, antes escrito e não executado, entra na sequência.
+- `--fs-print: 11pt` entra para a folha impressa não usar tamanho literal.
+- `package.json` expõe `./css/prose`, `./css/print`, `./css/fonts`, `./css/tailwind` e `./js/theme`; `assets` entra em `files`.
+
 ## [2.4.0] — 2026-12-05
 
 ### Adicionado

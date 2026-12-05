@@ -1,6 +1,6 @@
 {
   "name": "@fgscaglioni/design",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Sistema de design pessoal: identidade acromática com uma cor funcional. CSS e JS sem dependência, mobile first.",
   "type": "module",
   "private": true,
@@ -8,6 +8,7 @@
     "css",
     "js",
     "docs",
+    "assets",
     "README.md",
     "CHANGELOG.md"
   ],
@@ -22,14 +23,24 @@
     "./css/base.css": "./css/base.css",
     "./css/componentes": "./css/componentes.css",
     "./css/componentes.css": "./css/componentes.css",
-    "./js/mascaras": "./js/mascaras.js"
+    "./css/prose": "./css/prose.css",
+    "./css/prose.css": "./css/prose.css",
+    "./css/print": "./css/print.css",
+    "./css/print.css": "./css/print.css",
+    "./css/fonts": "./css/fonts.css",
+    "./css/fonts.css": "./css/fonts.css",
+    "./css/tailwind": "./css/tailwind.css",
+    "./css/tailwind.css": "./css/tailwind.css",
+    "./js/mascaras": "./js/mascaras.js",
+    "./js/theme": "./js/theme.js"
   },
   "scripts": {
-    "check": "node scripts/check-tokens.mjs && node scripts/check-mascaras.mjs && node scripts/check-exports.mjs"
+    "check": "node scripts/check-tokens.mjs && node scripts/check-exports.mjs && node --check js/theme.js && node scripts/check-mascaras.mjs"
   },
   "sideEffects": [
     "*.css",
-    "./js/mascaras.js"
+    "./js/mascaras.js",
+    "./js/theme.js"
   ],
   "keywords": [
     "design-system",

@@ -1,8 +1,12 @@
 /* ============================================================
-   SCAGLIONI · design.css · v2.4.0
-   Agregador: importa os três arquivos na ordem do sistema.
+   SCAGLIONI · design.css · v2.5.0
+   Agregador: importa os arquivos na ordem do sistema.
    Quem consome o pacote aponta para este arquivo só.
+
+   print.css e fonts.css ficam de fora: são opt-in, por causa de
+   media="print" e da chamada de fonte.
    ============================================================ */
 @import "./tokens.css";
 @import "./base.css";
 @import "./componentes.css";
+@import "./prose.css";

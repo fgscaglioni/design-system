@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · tokens.css · v2.4.0
+   SCAGLIONI · tokens.css · v2.5.0
    Fonte única de verdade do sistema. Nenhum componente define
    valor de cor ou de tamanho de fonte por conta própria.
 
@@ -27,6 +27,16 @@
   --accent:        #1B44D6;  /* foco, link, item ativo, ação */
   --accent-soft:   rgba(27, 68, 214, .08);
 
+  /* ---------- cor · série de dados ----------
+     Quatro matizes para gráfico, alinhados em L e separados em croma.
+     Escolhidos para continuarem distintos sob protanopia, deuteranopia
+     e tritanopia, porque cor de série não pode ser o único canal: a
+     legenda leva o nome e o traço leva o marcador de forma. */
+  --series-1: #A63D00;  /* laranja queimado */
+  --series-2: #00664D;  /* verde profundo */
+  --series-3: #8E5A96;  /* ameixa */
+  --series-4: #1B1815;  /* tinta */
+
   /* ---------- cor · acentos alternativos ----------
      Tom próprio por acento: nenhum repete o valor de --ok ou
      de --danger, para categoria e semântica não dividirem pixel. */
@@ -49,6 +59,7 @@
   --fs-xs:      .75rem;   /* 12 */
   --fs-mono:    .71875rem;/* 11,5 */
   --fs-2xs:     .5625rem; /* 9   recorte de calendário */
+  --fs-print:   11pt;     /* corpo na folha impressa */
   --fs-cmd:     .90625rem;/* 14,5 botão */
   --fs-base:    .9375rem; /* 15   título de diálogo e mês do calendário */
   --fs-field:   1rem;     /* 16   campo. Piso do iOS: abaixo disto, zoom ao focar */
@@ -124,6 +135,11 @@
 
   --accent:      #7E97FF;
   --accent-soft: rgba(126, 151, 255, .10);
+
+  --series-1: #7FC4F0;  /* azul claro */
+  --series-2: #E88A8A;  /* coral */
+  --series-3: #E8B44A;  /* âmbar */
+  --series-4: #EDE7DA;  /* papel */
 }
 
 [data-theme="dark"] {
@@ -149,3 +165,9 @@
 @media (min-width: 900px) {
   :root { --gutter: 40px; --section: 84px; --fs-h1: 2.375rem; --fs-h2: 1.8125rem; }
 }
+
+/* ---------- variante de tinta · alternativa ----------
+   Fora do padrão. Não muda o tema: só a cor de título e texto.
+   <html data-ink="navy"> aplica #111184, 14,23:1 sobre o fundo.
+   Só no tema claro; o escuro mantém --text neutro. */
+html[data-ink="navy"]:not([data-theme="dark"]) { --text: #111184; }

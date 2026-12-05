@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.4.0
+# fgscaglioni · sistema de design 2.5.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -19,8 +19,14 @@ Não entrega layout de produto: layout é decisão de cada projeto dentro da mol
 | `tokens.css` | cor, tipo, espaço, raio, movimento, foco, breakpoints de token | seletor de componente |
 | `base.css` | reset, títulos, parágrafo, link, foco, listas, filete, layout de documento | cor literal |
 | `componentes.css` | dezoito peças: formulário, calendário, tabela, mensagem e sobreposição | valor literal de cor ou de tamanho de fonte |
-| `design.css` | agregador dos três arquivos acima, nesta ordem | qualquer valor próprio |
+| `prose.css` | leitura longa: título, parágrafo, lista, citação, código, tabela, mídia | cor literal |
+| `print.css` | folha de impressão, opt-in | cor literal |
+| `fonts.css` | carregamento de fonte por conveniência, opt-in | estilo |
+| `tailwind.css` | bridge Tailwind 4: tokens viram utilitários | valor próprio |
+| `design.css` | agregador dos quatro CSS de tela, nesta ordem | qualquer valor próprio |
 | `mascaras.js` | máscara e dígito verificador de campo brasileiro | estilo |
+| `theme.js` | tema e acento com persistência e `prefers-color-scheme` | estilo |
+| `assets/` | marca: favicon, mark-icon e template de card social | — |
 
 **Regra que sustenta o resto:** nenhum componente define cor ou tamanho de fonte próprios. Se um componente precisa de um
 valor que não existe, o valor entra em `tokens.css` primeiro. Componente com hex ou fonte soltos é dívida.
@@ -77,6 +83,10 @@ Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 | `--text-3` | `#6E6E78` | `#8A8A92` | metadado e nota |
 | `--text-4` | `#A2A2AA` | `#5E5E66` | placeholder, nunca conteúdo |
 | `--accent` | `#1B44D6` | `#7E97FF` | foco, link, ativo, ação |
+| `--series-1` | `#A63D00` | `#7FC4F0` | série de dado 1 |
+| `--series-2` | `#00664D` | `#E88A8A` | série de dado 2 |
+| `--series-3` | `#8E5A96` | `#E8B44A` | série de dado 3 |
+| `--series-4` | `#1B1815` | `#EDE7DA` | série de dado 4 |
 | `--ok` | `#15604A` | `#4FA98A` | selo de verificação aprovada |
 | `--warn` | `#8A6A00` | `#D9B75A` | selo de verificação parcial |
 | `--danger` | `#A83A22` | `#E0714F` | selo de verificação reprovada |
@@ -94,6 +104,12 @@ Acentos alternativos, todos AA ou melhor sobre o fundo: brasa 10,63:1 claro e 9,
 `--danger` no mesmo tema.
 
 A página confere esses números no carregamento e marca divergência acima de 0,05.
+
+### Tinta alternativa
+
+`--text` tem uma variante fora do padrão. `<html data-ink="navy">` troca `#16161A` por `#111184` no
+tema claro, 14,23:1. O tema escuro ignora a variante e mantém `#F3F2EE`. Serve para projeto que pede
+tinta azul sem mudar o resto do sistema.
 
 ### Tipografia
 
@@ -144,6 +160,21 @@ Foco: anel de `--focus-w: 2px` com `--focus-o: 2px`.
 | esqueleto | `.skeleton` | `--line`, `--box` |
 | segmentado | `.seg` + `.seg__btn` | `[aria-pressed]` |
 | aviso | `.note` | — |
+
+## Leitura longa
+
+`.prose` é o contêiner de artigo. Uma medida (`--measure-read`), uma entrelinha (`--lh-read`) e
+hierarquia com o resto do sistema: título em display, parágrafo em corpo, lista com marcador de
+`--text-3`. Cor de texto e de fundo vêm de token. Bloco de código usa `--sunken` e aceita realce de
+sintaxe por custom property (`--code-fg`, `--code-bg`), então Shiki e Prism aplicam cor sem hex no CSS
+do sistema. Tabela dentro de artigo herda a linha de 1 px e o cabeçalho em `--text`.
+
+## Série de dados
+
+Quatro matizes, `--series-1` a `--series-4`, no claro e no escuro. A separação é por croma, não por
+luminância, e continua distinta sob protanopia, deuteranopia e tritanopia. Cor de série nunca é o
+canal único: a legenda leva o nome e o traço leva o marcador de forma. Série não divide valor com
+`--accent`, `--ok`, `--warn` nem `--danger`.
 
 ## Formulários
 
@@ -258,6 +289,10 @@ tabela de contraste atualizada no mesmo commit.
   portão `npm run check` e validação de faixa em data e hora.
 - `2.4.0` aceita CNPJ alfanumérico: máscara e dígito nos dois formatos, letra digitada vira
   maiúscula e `cpfcnpj` troca ao receber letra.
+- `2.5.0` fecha as lacunas do consumidor real: `prose.css` para leitura longa, série de dados
+  `--series-1..4` nos dois temas, `theme.js` com persistência e detecção de tema, bridge Tailwind em
+  `css/tailwind.css`, `print.css`, `fonts.css` opt-in, kit de marca em `assets/` e CI que roda o
+  portão em push e pull request.
 
 ## Pendências
 

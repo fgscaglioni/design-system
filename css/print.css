@@ -1,0 +1,57 @@
+/* ============================================================
+   SCAGLIONI · print.css · v2.5.0
+   Folha de impressão. Opcional: carregue com media="print".
+   Depende de tokens.css e base.css.
+
+   Uso: <link rel="stylesheet" href="print.css" media="print">
+   Cor de impressão vem dos tokens; só o fundo da folha usa a cor
+   de sistema Canvas, para não gastar tinta com fundo de página.
+   ============================================================ */
+
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  html,
+  body {
+    background: Canvas;
+    color: CanvasText;
+    font-size: var(--fs-print);
+  }
+
+  /* Nada de navegação, tema ou controle na folha. */
+  header,
+  nav,
+  footer,
+  .no-print,
+  [data-no-print] { display: none !important; }
+
+  /* Link por extenso: no papel não há clique. */
+  main a[href]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: CanvasText;
+  }
+  main a[href^="#"]::after,
+  main a[href^="javascript"]::after { content: ""; }
+
+  /* Leitura ocupa a folha; medida de tela não vale no papel. */
+  .prose,
+  .read,
+  .wrap { max-width: none; }
+
+  /* Bloco que não se parte no meio. */
+  h1,
+  h2,
+  h3,
+  h4 { break-after: avoid; }
+  pre,
+  blockquote,
+  table,
+  figure,
+  img { break-inside: avoid; }
+  p,
+  li { orphans: 3; widows: 3; }
+}

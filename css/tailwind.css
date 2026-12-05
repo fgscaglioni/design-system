@@ -1,0 +1,34 @@
+/* ============================================================
+   SCAGLIONI · tailwind.css · v2.5.0
+   Bridge Tailwind 4: os tokens do sistema viram utilitários.
+   Importa tokens.css e mapeia cor e série para o @theme inline.
+
+   Uso no CSS da aplicação:
+     @import "tailwindcss";
+     @import "@fgscaglioni/design/css/tailwind";
+
+   O `inline` mantém a custom property como ponte: o utilitário
+   `bg-bg` lê var(--bg), que o tema escuro reescreve sem recompilar
+   nenhuma classe. Sem `inline`, o Tailwind congela o valor do claro.
+   ============================================================ */
+
+@import "./tokens.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-text-4: var(--text-4);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+}

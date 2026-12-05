@@ -1,0 +1,15 @@
+/* ============================================================
+   SCAGLIONI · fonts.css · v2.5.0
+   Carregamento de fonte por conveniência: um arquivo, zero cópia.
+   Traz só os pesos que o sistema usa:
+     Inter Tight 600 · Inter 400/500/600 · JetBrains Mono 400/500
+
+   Este arquivo faz uma chamada a fonts.googleapis.com. Para privacidade
+   e desempenho, o recomendado é auto-hospedar (como o site faz): gere os
+   .woff2, troque este @import por @font-face apontando para os arquivos
+   locais e mantenha esta mesma lista de pesos. O resto do sistema não muda.
+
+   Opt-in: design.css NÃO importa este arquivo.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
