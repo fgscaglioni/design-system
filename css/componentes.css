@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · componentes.css · v2.1.0
+   SCAGLIONI · componentes.css · v2.2.0
    Marca pessoal em minúsculas, sem sigla.
    Raio 2 px, linha de 1 px, nenhuma sombra.
    Depende de tokens.css e base.css.
@@ -23,7 +23,7 @@
   min-height: 36px;
   padding: var(--sp-2) var(--sp-4);
   font-family: var(--font-sans);
-  font-size: .90625rem;      /* 14,5 */
+  font-size: var(--fs-cmd);      /* 14,5 */
   font-weight: 500;
   letter-spacing: -.01em;
   border: 1px solid transparent;
@@ -83,7 +83,7 @@
 .field__textarea,
 .field__select {
   font-family: var(--font-sans);
-  font-size: .9375rem;      /* 15 */
+  font-size: var(--fs-base);      /* 15 */
   padding: var(--sp-2) var(--sp-3);
   min-height: 40px;
   color: var(--text);
@@ -112,7 +112,7 @@
 /* valor de máquina dentro do campo: mono, tabular */
 .field__input--mono {
   font-family: var(--font-mono);
-  font-size: .875rem;
+  font-size: var(--fs-sm);
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
@@ -206,7 +206,7 @@
 }
 .card__title {
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: var(--fs-md);
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.3;
@@ -234,7 +234,7 @@
 }
 .card__value {
   font-family: var(--font-display);
-  font-size: 2rem;          /* 32 */
+  font-size: var(--fs-2xl);          /* 32 */
   font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.1;
@@ -278,13 +278,9 @@
   border-radius: var(--r-pill);
   color: var(--text-2);
 }
-.badge--pass { color: #15604A; border-color: color-mix(in srgb, #15604A 45%, transparent); }
-.badge--warn { color: #8A6A00; border-color: color-mix(in srgb, #8A6A00 45%, transparent); }
-.badge--fail { color: #A83A22; border-color: color-mix(in srgb, #A83A22 45%, transparent); }
-
-[data-theme="dark"] .badge--pass { color: #4FA98A; }
-[data-theme="dark"] .badge--warn { color: #D9B75A; }
-[data-theme="dark"] .badge--fail { color: #E0714F; }
+.badge--pass { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.badge--warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.badge--fail { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
 
 /* ---------- 10 · tabela ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
@@ -395,7 +391,7 @@
 }
 .datepicker__month {
   font-family: var(--font-display);
-  font-size: .9375rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: -.01em;
   color: var(--text);
@@ -412,7 +408,7 @@
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
-  font-size: .875rem;
+  font-size: var(--fs-sm);
   line-height: 1;
 }
 .dp-nav:hover { background: var(--sunken); color: var(--text); }
@@ -421,7 +417,7 @@
 .datepicker__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .datepicker__dow {
   font-family: var(--font-mono);
-  font-size: .5625rem;
+  font-size: var(--fs-2xs);
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -439,7 +435,7 @@
   background: transparent;
   color: var(--text-2);
   font-family: var(--font-sans);
-  font-size: .8125rem;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -456,15 +452,15 @@
 /* a marca é a palavra, em minúsculas. Não existe monograma. */
 .wordmark {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   font-weight: 600;
   letter-spacing: -.03em;
   line-height: 1;
   color: var(--text);
   text-transform: lowercase;
 }
-.wordmark--lg { font-size: 2.5rem; letter-spacing: -.04em; }
-.wordmark--sm { font-size: 1rem; letter-spacing: -.02em; }
+.wordmark--lg { font-size: var(--fs-3xl); letter-spacing: -.04em; }
+.wordmark--sm { font-size: var(--fs-body); letter-spacing: -.02em; }
 
 .lockup__sep { width: 1px; height: 20px; background: var(--line-strong); }
 .lockup__meta {
@@ -487,13 +483,13 @@
   background: var(--text);
   color: var(--bg);
   font-family: var(--font-display);
-  font-size: .9375rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: -.04em;
   line-height: 1;
   text-transform: lowercase;
 }
-.mark-icon--sm { width: 16px; height: 16px; font-size: .5rem; border-radius: 1px; }
+.mark-icon--sm { width: 16px; height: 16px; font-size: var(--fs-mono); border-radius: 1px; }
 
 /* ---------- 13 · esqueleto de carregamento ---------- */
 .skeleton {
@@ -529,7 +525,7 @@
 .seg__btn:hover { color: var(--text); background: var(--sunken); }
 .seg__btn[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
-/* ---------- 15 · aviso ---------- */
+/* ---------- 15 · nota ---------- */
 .note {
   border-left: 2px solid var(--accent);
   padding-left: var(--sp-3);
@@ -559,7 +555,7 @@
   color: var(--text-3);
 }
 .alert__title {
-  font-size: .9375rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--text);
   line-height: 1.35;
@@ -595,7 +591,7 @@
   color: var(--text);
   box-shadow: none;
 }
-.dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.dialog::backdrop { background: var(--overlay); }
 .dialog__head {
   display: flex;
   align-items: flex-start;
@@ -606,7 +602,7 @@
 }
 .dialog__title {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: var(--fs-lg);
   font-weight: 600;
   letter-spacing: -.025em;
   line-height: 1.25;
@@ -624,7 +620,7 @@
   background: transparent;
   color: var(--text-3);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1;
 }
 .dialog__close:hover { background: var(--sunken); color: var(--text); }

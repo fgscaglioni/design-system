@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.2.0] — 2026-12-05
+
+### Corrigido
+- Toda cor literal saiu dos componentes: o selo usa `--ok`, `--warn` e `--danger`, e o fundo do diálogo usa `--overlay`. Antes eram sete valores fora de token, o que violava a regra de ouro do sistema.
+- Toda `font-size` literal virou token. Entram `--fs-2xs`, `--fs-cmd`, `--fs-base`, `--fs-md`, `--fs-lg`, `--fs-xl`, `--fs-2xl` e `--fs-3xl`, que eram degraus da escala preenchidos à mão.
+- Versão unificada nos três CSS, no pacote e na documentação. `tokens.css` e `base.css` ainda diziam 1.1.0.
+- `--on-accent` removido: era redundante com `--bg` e nunca foi usado.
+- Bloco 15 renomeado de "aviso" para "nota"; o aviso passageiro é o 18.
+
+### Alterado
+- Documentação corrigida para dezoito peças, que é o número real de blocos no CSS.
+- Campos de exemplo do documento de máscara passam a abrir vazios: o padrão vive no placeholder, e valor pré-preenchido inválido marcava erro ao sair do campo.
+
 ## [2.1.0] — 2026-12-05
 
 ### Adicionado

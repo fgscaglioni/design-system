@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fgscaglioni · sistema 2.1</title>
+<title>fgscaglioni · sistema 2.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@
     <div class="lockup">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
-      <span class="lockup__meta">identidade pessoal<br>v2.1.0</span>
+      <span class="lockup__meta">identidade pessoal<br>v2.2.0</span>
     </div>
     <div class="stack" style="gap:var(--sp-4)">
       <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
@@ -129,7 +129,7 @@
       </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-2)">componentes.css</div>
-        <p class="small">Dezenove peças: formulário, calendário, tabela, mensagem e sobreposição. Nenhuma define valor próprio.</p>
+        <p class="small">Dezoito peças: formulário, calendário, tabela, mensagem e sobreposição. Nenhuma define valor próprio.</p>
       </div>
     </div>
 
@@ -448,25 +448,25 @@
         <div class="field">
           <label class="field__label" for="f-cpf">CPF</label>
           <input class="field__input field__input--mono" id="f-cpf" data-mask="cpf" data-validate="cpf"
-                 inputmode="numeric" placeholder="000.000.000-00" value="000.000.000-00">
-          <span class="field__hint">exemplo fictício · dígito conferido ao sair do campo</span>
+                 inputmode="numeric" placeholder="000.000.000-00">
+          <span class="field__hint">padrão no placeholder · dígito conferido ao sair do campo</span>
         </div>
         <div class="field">
           <label class="field__label" for="f-cnpj">CNPJ</label>
           <input class="field__input field__input--mono" id="f-cnpj" data-mask="cnpj" data-validate="cnpj"
-                 inputmode="numeric" placeholder="00.000.000/0000-00" value="00.000.000/0000-00">
+                 inputmode="numeric" placeholder="00.000.000/0000-00">
           <span class="field__hint">aceita CPF ou CNPJ quando o tipo é incerto: <span class="tok">data-mask="cpfcnpj"</span></span>
         </div>
         <div class="field">
           <label class="field__label" for="f-tel">telefone</label>
           <input class="field__input field__input--mono" id="f-tel" data-mask="telefone"
-                 inputmode="tel" placeholder="(00) 00000-0000" value="(00) 00000-0000">
+                 inputmode="tel" placeholder="(00) 00000-0000">
           <span class="field__hint">fixo com 10 dígitos, celular com 11</span>
         </div>
         <div class="field">
           <label class="field__label" for="f-cep">CEP</label>
           <input class="field__input field__input--mono" id="f-cep" data-mask="cep"
-                 inputmode="numeric" placeholder="00000-000" value="00000-000">
+                 inputmode="numeric" placeholder="00000-000">
         </div>
         <div class="field">
           <label class="field__label" for="f-data">data</label>
@@ -947,6 +947,7 @@
     </div>
 
     <ul class="pend">
+      <li><span>2.2.0</span><span>Toda cor e todo tamanho passam a vir de token: entram <span class="tok">--ok</span>, <span class="tok">--warn</span>, <span class="tok">--danger</span>, <span class="tok">--overlay</span> e oito degraus de fonte. Versão unificada nos três CSS.</span></li>
       <li><span>2.1.0</span><span>Entram card de conteúdo, alerta, diálogo e aviso passageiro. Entra também <span class="tok">.table-scroll</span>, que impede tabela larga de empurrar a página.</span></li>
       <li><span>2.0.0</span><span>Marca passa a <span class="tok">fgscaglioni</span> em minúsculas, sem monograma. Entram formulário, máscaras, calendário e variantes de tabela.</span></li>
       <li><span>1.2.0</span><span>Entra <span class="tok">.table--stack</span>: tabela de três ou mais colunas vira bloco abaixo de 640 px, com o rótulo da coluna vindo de <span class="tok">data-label</span>.</span></li>
@@ -966,7 +967,7 @@
     <div class="lockup">
       <span class="wordmark wordmark--sm">fgscaglioni</span>
       <span class="lockup__sep" style="height:12px"></span>
-      <span class="lockup__meta">sistema 2.1.0</span>
+      <span class="lockup__meta">sistema 2.2.0</span>
     </div>
     <span class="mono">página que consome o sistema, não o redefine</span>
   </div>

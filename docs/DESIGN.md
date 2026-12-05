@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.1.0
+# fgscaglioni · sistema de design 2.2.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -9,7 +9,7 @@ A fonte são os três arquivos CSS e o script de máscara.
 ## O que é
 
 Identidade acromática com uma cor funcional. Uma pessoa, vários trabalhos, a mesma moldura.
-O sistema entrega cor, tipo, espaço, forma, movimento, dezenove componentes e um script de máscara.
+O sistema entrega cor, tipo, espaço, forma, movimento, dezoito componentes e um script de máscara.
 Não entrega layout de produto: layout é decisão de cada projeto dentro da moldura.
 
 ## Arquivos
@@ -18,7 +18,7 @@ Não entrega layout de produto: layout é decisão de cada projeto dentro da mol
 |---|---|---|
 | `tokens.css` | cor, tipo, espaço, raio, movimento, foco, breakpoints de token | seletor de componente |
 | `base.css` | reset, títulos, parágrafo, link, foco, listas, filete, layout de documento | cor literal |
-| `componentes.css` | dezenove peças: formulário, calendário, tabela, mensagem e sobreposição | valor literal de cor, espaço ou tipo |
+| `componentes.css` | dezoito peças: formulário, calendário, tabela, mensagem e sobreposição | valor literal de cor, espaço ou tipo |
 | `mascaras.js` | máscara e dígito verificador de campo brasileiro | estilo |
 
 **Regra que sustenta o resto:** nenhum componente define valor próprio. Se um componente precisa de um
@@ -69,6 +69,10 @@ Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 | `--text-3` | `#6E6E78` | `#8A8A92` | metadado e nota |
 | `--text-4` | `#A2A2AA` | `#5E5E66` | placeholder, nunca conteúdo |
 | `--accent` | `#1B44D6` | `#7E97FF` | foco, link, ativo, ação |
+| `--ok` | `#15604A` | `#4FA98A` | selo de verificação aprovada |
+| `--warn` | `#8A6A00` | `#D9B75A` | selo de verificação parcial |
+| `--danger` | `#A83A22` | `#E0714F` | selo de verificação reprovada |
+| `--overlay` | `rgba(0,0,0,.45)` | idem | fundo do diálogo |
 
 ### Contraste medido (WCAG 2.1)
 
@@ -201,6 +205,9 @@ barra e o rótulo em mono.
 **Use.** Linha de 1 px ou tom para separar. Raio 2 px. Acento nos quatro lugares. Mono só em rótulo.
 Botão com verbo curto e voz ativa. Máscara em dado brasileiro.
 
+**Exceção declarada.** `--ok`, `--warn` e `--danger` existem para o selo de verificação do documento de
+especificação. Nenhum outro componente pode usá-las: estado de produto é texto, não cor.
+
 **Não use.** Um segundo raio. Acento decorativo. Cor de status, porque o texto carrega o estado.
 `--text-4` como conteúdo. Pílula em botão de ação. Data falsa em campo de texto livre. Tabela de 4+
 colunas sem `.table-scroll` ou sem `.table--stack`: ela empurra a página e cria rolagem horizontal.
@@ -225,6 +232,7 @@ tabela de contraste atualizada no mesmo commit.
 - `2.0.0` trocou a marca: sai o monograma FS, entra `fgscaglioni` em minúsculas. Entram formulário
   completo, máscaras, calendário e variantes de tabela.
 - `2.1.0` acrescentou card de conteúdo, alerta, diálogo, aviso passageiro e `.table-scroll`.
+- `2.2.0` zerou valor literal: toda cor e todo tamanho agora vêm de token. Versão unificada.
 
 ## Pendências
 

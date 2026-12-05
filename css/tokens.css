@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · tokens.css · v1.1.0
+   SCAGLIONI · tokens.css · v2.2.0
    Fonte única de verdade do sistema. Nenhum componente define
    valor de cor, espaço ou tipo por conta própria.
 
@@ -26,7 +26,6 @@
 
   --accent:        #1B44D6;  /* foco, link, item ativo, ação */
   --accent-soft:   rgba(27, 68, 214, .08);
-  --on-accent:     #FFFFFF;  /* texto sobre acento */
 
   /* ---------- cor · acentos alternativos ---------- */
   --accent-brasa:   #A83A22;
@@ -47,6 +46,14 @@
   --fs-sm:      .875rem;  /* 14 */
   --fs-xs:      .75rem;   /* 12 */
   --fs-mono:    .71875rem;/* 11,5 */
+  --fs-2xs:     .5625rem; /* 9   recorte de calendário */
+  --fs-cmd:     .90625rem;/* 14,5 botão */
+  --fs-base:    .9375rem; /* 15   campo e título de diálogo */
+  --fs-md:      1.0625rem;/* 17   título de card */
+  --fs-lg:      1.125rem; /* 18   título de diálogo */
+  --fs-xl:      1.5rem;   /* 24   marca */
+  --fs-2xl:     2rem;     /* 32   valor de métrica */
+  --fs-3xl:     2.5rem;   /* 40   marca grande */
 
   --lh-display: .95;
   --lh-tight:   1.2;
@@ -78,6 +85,14 @@
   --r:      2px;   /* único raio de controle e cartão */
   --r-pill: 999px; /* só etiqueta de estado */
 
+  /* ---------- verificação ----------
+     Única família cromática além do acento, e só o selo de contraste usa.
+     Existe para o documento de especificação, não para o produto. */
+  --ok:      #15604A;
+  --warn:    #8A6A00;
+  --danger:  #A83A22;
+  --overlay: rgba(0, 0, 0, .45);
+
   /* ---------- movimento ---------- */
   --dur-fast: 120ms;
   --dur:      180ms;
@@ -103,7 +118,12 @@
 
   --accent:      #7E97FF;
   --accent-soft: rgba(126, 151, 255, .10);
-  --on-accent:   #0C0C0E;
+}
+
+[data-theme="dark"] {
+  --ok:     #4FA98A;
+  --warn:   #D9B75A;
+  --danger: #E0714F;
 }
 
 /* ---------- acentos ---------- */
