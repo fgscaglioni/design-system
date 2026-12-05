@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fgscaglioni · sistema 2.3</title>
+<title>fgscaglioni · sistema 2.4</title>
 <script>
 (function(){try{
 var t=localStorage.getItem('fgscaglioni-theme');
@@ -79,7 +79,7 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="lockup">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
-      <span class="lockup__meta">identidade pessoal<br>v2.3.0</span>
+      <span class="lockup__meta">identidade pessoal<br>v2.4.0</span>
     </div>
     <div class="stack" style="gap:var(--sp-4)">
       <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
@@ -461,8 +461,8 @@ if(a)document.documentElement.dataset.accent=a;
         <div class="field">
           <label class="field__label" for="f-cnpj">CNPJ</label>
           <input class="field__input field__input--mono" id="f-cnpj" data-mask="cnpj" data-validate="cnpj"
-                 inputmode="numeric" placeholder="00.000.000/0000-00">
-          <span class="field__hint">aceita CPF ou CNPJ quando o tipo é incerto: <span class="tok">data-mask="cpfcnpj"</span></span>
+                 inputmode="text" placeholder="00.000.000/0000-00">
+          <span class="field__hint">numérico ou alfanumérico: letra só nas 12 primeiras posições, verificador numérico. Minúscula vira maiúscula. Tipo incerto, use <span class="tok">data-mask="cpfcnpj"</span></span>
         </div>
         <div class="field">
           <label class="field__label" for="f-tel">telefone</label>
@@ -561,7 +561,7 @@ if(a)document.documentElement.dataset.accent=a;
           </div>
           <div class="field">
             <label class="field__label" for="g-doc">CPF ou CNPJ</label>
-            <input class="field__input field__input--mono" id="g-doc" data-mask="cpfcnpj" data-validate="cpfcnpj" inputmode="numeric" placeholder="documento">
+            <input class="field__input field__input--mono" id="g-doc" data-mask="cpfcnpj" data-validate="cpfcnpj" inputmode="text" placeholder="documento">
           </div>
           <div class="field form__full">
             <label class="field__label" for="g-msg">recado</label>
@@ -954,6 +954,7 @@ if(a)document.documentElement.dataset.accent=a;
     </div>
 
     <ul class="pend">
+      <li><span>2.4.0</span><span>CNPJ alfanumérico aceito na máscara e no dígito: 12 primeiras posições com letra ou dígito, verificadores numéricos, valor ASCII menos 48 no módulo 11. <span class="tok">cpfcnpj</span> troca ao receber letra.</span></li>
       <li><span>2.3.0</span><span>Correções da auditoria de 2026-12-05: borda de controle em 3:1 ou mais, campo em 16 px, alvos de toque em 36 px, acentos alternativos com tom próprio distinto de <span class="tok">--ok</span> e <span class="tok">--danger</span>, agregador <span class="tok">design.css</span>, portão <span class="tok">npm run check</span> e validação de faixa em data e hora.</span></li>
       <li><span>2.2.0</span><span>Toda cor e todo tamanho passam a vir de token: entram <span class="tok">--ok</span>, <span class="tok">--warn</span>, <span class="tok">--danger</span>, <span class="tok">--overlay</span> e oito degraus de fonte. Versão unificada nos três CSS.</span></li>
       <li><span>2.1.0</span><span>Entram card de conteúdo, alerta, diálogo e aviso passageiro. Entra também <span class="tok">.table-scroll</span>, que impede tabela larga de empurrar a página.</span></li>
@@ -974,7 +975,7 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="lockup">
       <span class="wordmark wordmark--sm">fgscaglioni</span>
       <span class="lockup__sep" style="height:12px"></span>
-      <span class="lockup__meta">sistema 2.3.0</span>
+      <span class="lockup__meta">sistema 2.4.0</span>
     </div>
     <span class="mono">página que consome o sistema, não o redefine</span>
   </div>

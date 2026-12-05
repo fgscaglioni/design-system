@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · mascaras.js · v2.3.0
+   SCAGLIONI · mascaras.js · v2.4.0
    Máscara e dígito verificador de campo brasileiro, sem dependência.
 
    Uso:
@@ -14,6 +14,12 @@
      <input data-mask="hora" data-validate="hora">
    data e hora conferem faixa: dia real no mês, hora de 00 a 23.
 
+   CNPJ aceita o formato numérico e o alfanumérico da IN RFB 2.229/2024:
+   12 primeiras posições com dígito ou letra maiúscula, os 2 verificadores
+   numéricos. Minúscula digitada vira maiúscula. O campo pede teclado
+   comum, não numérico: inputmode="text".
+   cpfcnpj troca para o formato CNPJ ao receber letra ou passar de 11.
+
    Ao perder o foco, o campo válido dispara "mascara:valid" e o
    inválido dispara "mascara:invalid", ambos no próprio input.
    O campo inválido recebe aria-invalid="true" e a classe
@@ -25,6 +31,20 @@
   var MAX = { cpf: 11, cnpj: 14, cpfcnpj: 14, telefone: 11, data: 8, hora: 4, cep: 8 };
 
   function digits(v) { return (v || '').replace(/\D+/g, ''); }
+
+  /* CNPJ: 12 primeiras posições alfanuméricas, 2 verificadores numéricos.
+     Normaliza para maiúsculas e descarta o resto. */
+  function alnum(v) { return (v || '').toUpperCase().replace(/[^0-9A-Z]+/g, ''); }
+
+  function isAlnumKind(kind) { return kind === 'cnpj' || kind === 'cpfcnpj'; }
+
+  function kept(value, kind) {
+    return isAlnumKind(kind) ? alnum(value) : digits(value);
+  }
+
+  function isKeptChar(ch, kind) {
+    return isAlnumKind(kind) ? /[0-9A-Z]/.test(ch) : /\d/.test(ch);
+  }
 
   function fmtCPF(d) {
     if (d.length <= 3) return d;
@@ -66,11 +86,11 @@
   }
 
   function mask(value, kind) {
-    var d = digits(value).slice(0, MAX[kind] || 20);
+    var d = kept(value, kind).slice(0, MAX[kind] || 20);
     switch (kind) {
       case 'cpf': return fmtCPF(d);
       case 'cnpj': return fmtCNPJ(d);
-      case 'cpfcnpj': return d.length > 11 ? fmtCNPJ(d) : fmtCPF(d);
+      case 'cpfcnpj': return (/[A-Z]/.test(d) || d.length > 11) ? fmtCNPJ(d) : fmtCPF(d);
       case 'telefone': return fmtTelefone(d);
       case 'data': return fmtData(d);
       case 'hora': return fmtHora(d);
@@ -95,16 +115,23 @@
   }
 
   function validaCNPJ(d) {
-    if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+    /* d já normalizado por alnum(). Estrutura: 12 alfanuméricos, 2 dígitos. */
+    if (d.length !== 14 || !/^[0-9A-Z]{12}[0-9]{2}$/.test(d) || /^(.)\1{13}$/.test(d)) return false;
     var w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     var w2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     var i, s = 0, n;
-    for (i = 0; i < 12; i++) s += parseInt(d.charAt(i), 10) * w1[i];
+    /* valor do caractere: código ASCII menos 48. Dígito vale ele mesmo,
+       letra A vale 17, Z vale 42. Para CNPJ numérico o valor é o dígito,
+       então a fórmula antiga continua valendo sem caso especial. */
+    for (i = 0; i < 12; i++) s += (d.charCodeAt(i) - 48) * w1[i];
     n = s % 11;
     n = n < 2 ? 0 : 11 - n;
     if (n !== parseInt(d.charAt(12), 10)) return false;
     s = 0;
-    for (i = 0; i < 13; i++) s += parseInt(d.charAt(i), 10) * w2[i];
+    for (i = 0; i < 13; i++) {
+      var v = i < 12 ? d.charCodeAt(i) - 48 : parseInt(d.charAt(i), 10);
+      s += v * w2[i];
+    }
     n = s % 11;
     n = n < 2 ? 0 : 11 - n;
     return n === parseInt(d.charAt(13), 10);
@@ -129,10 +156,13 @@
   }
 
   function valida(kind, value) {
+    if (kind === 'cnpj') return validaCNPJ(alnum(value));
+    if (kind === 'cpfcnpj') {
+      var a = alnum(value);
+      return (/[A-Z]/.test(a) || a.length > 11) ? validaCNPJ(a) : validaCPF(digits(value));
+    }
     var d = digits(value);
     if (kind === 'cpf') return validaCPF(d);
-    if (kind === 'cnpj') return validaCNPJ(d);
-    if (kind === 'cpfcnpj') return d.length > 11 ? validaCNPJ(d) : validaCPF(d);
     if (kind === 'data') return validaData(d);
     if (kind === 'hora') return validaHora(d);
     return true;
@@ -142,16 +172,16 @@
   function formatCaret(el, kind) {
     var antes = el.value;
     var caret = el.selectionStart;
-    var digitosAntes = digits(antes.slice(0, caret)).length;
+    var digitosAntes = kept(antes.slice(0, caret), kind).length;
 
     var novo = mask(antes, kind);
     if (novo === antes) return;
     el.value = novo;
 
-    /* recoloca o cursor depois do mesmo número de dígitos */
+    /* recoloca o cursor depois do mesmo número de caracteres mantidos */
     var pos = 0, contados = 0;
     while (pos < novo.length && contados < digitosAntes) {
-      if (/\d/.test(novo.charAt(pos))) contados++;
+      if (isKeptChar(novo.charAt(pos), kind)) contados++;
       pos++;
     }
     try { el.setSelectionRange(pos, pos); } catch (e) { /* campo sem seleção */ }
@@ -171,7 +201,7 @@
 
     el.addEventListener('blur', function () {
       var check = el.getAttribute('data-validate');
-      var d = digits(el.value);
+      var d = isAlnumKind(check) ? alnum(el.value) : digits(el.value);
       if (!check || d.length === 0) return;
       var ok = valida(check, el.value);
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
@@ -192,5 +222,5 @@
   }
 
   /* exposto para teste e para máscara programática */
-  window.Mascara = { value: mask, digits: digits, valida: valida, init: init };
+  window.Mascara = { value: mask, digits: digits, alnum: alnum, valida: valida, init: init };
 })();

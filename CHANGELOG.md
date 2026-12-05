@@ -2,6 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.4.0] — 2026-12-05
+
+### Adicionado
+- CNPJ alfanumérico da IN RFB 2.229/2024 em `mascaras.js`: máscara e dígito aceitam letra maiúscula nas 12 primeiras posições, com os 2 verificadores numéricos. Valor no módulo 11 é ASCII menos 48, então o formato numérico antigo continua valendo pelo mesmo cálculo.
+- `data-mask="cpfcnpj"` troca para o formato CNPJ ao receber letra, não só ao passar de 11 caracteres.
+- `Mascara.alnum` exposto, ao lado de `digits`.
+
+### Corrigido
+- Letra digitada em campo CNPJ era removida caractere a caractere, deformando o número em vez de formatar. Agora minúscula normaliza para maiúscula e a máscara preserva a letra.
+- Cursor restaurado por caractere mantido, não só por dígito, em campo alfanumérico.
+- Exemplos da especificação com `inputmode="numeric"` em CNPJ e CPF-ou-CNPJ viram `inputmode="text"`. Teclado numérico não digita letra.
+
 ## [2.3.0] — 2026-12-05
 
 Correções da auditoria `AUDIT-2026-12-05.md`, na ordem de gravidade.

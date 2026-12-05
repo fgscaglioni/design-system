@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.3.0
+# fgscaglioni · sistema de design 2.4.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -154,9 +154,9 @@ posição do cursor.
 
 | `data-mask` | Formato | Dígitos |
 |---|---|---|
-| `cpf` | `000.000.000-00` | 11 |
-| `cnpj` | `00.000.000/0000-00` | 14 |
-| `cpfcnpj` | troca em 11 dígitos | 14 |
+| `cpf` | `000.000.000-00` | 11 dígitos |
+| `cnpj` | `00.000.000/0000-00` numérico ou alfanumérico nas 12 primeiras posições | 14 caracteres |
+| `cpfcnpj` | troca em 11 dígitos ou ao receber letra | 14 caracteres |
 | `telefone` | `(00) 0000-0000` ou `(00) 00000-0000` | 10 ou 11 |
 | `data` | `dd/mm/aaaa` | 8 |
 | `hora` | `hh:mm` | 4 |
@@ -166,6 +166,11 @@ posição do cursor.
 
 `data-validate` confere ao sair do campo. Aceita `cpf`, `cnpj`, `cpfcnpj`, `data` e `hora`.
 `data` confere dia real no mês, com ano bissexto. `hora` confere 00 a 23 e 00 a 59.
+`cnpj` aceita o formato alfanumérico da IN RFB 2.229/2024: letras maiúsculas de A a Z ou dígitos
+nas 12 primeiras posições, verificadores numéricos nas duas últimas. O valor de cada caractere no
+módulo 11 é o código ASCII menos 48, então A vale 17 e Z vale 42. O formato numérico antigo é o
+mesmo cálculo, sem caso especial. Letra nos verificadores, caractere repetido nos 14 e DV trocado
+reprovam. `cpfcnpj` joga para CNPJ ao receber letra ou passar de 11 caracteres.
 O campo válido dispara `mascara:valid`. O inválido dispara `mascara:invalid`, recebe
 `aria-invalid="true"` e o ancestral `.field` recebe `.field--error`. `init()` é idempotente:
 chamar de novo não duplica o ouvinte.
@@ -175,6 +180,7 @@ chamar de novo não duplica o ouvinte.
 - Valor de máquina em mono: `.field__input--mono`. CPF, CNPJ, telefone, data, hora e CEP são dado, não
   prosa.
 - O padrão aparece no placeholder, nunca como texto pré-digitado.
+- Campo `cnpj` e `cpfcnpj` usam `inputmode="text"`. Teclado numérico não digita letra, e CNPJ alfanumérico tem letra.
 - Erro não usa cor: a borda engrossa para 2 px em tinta e o texto abaixo diz o que houve.
 - Data e hora são **dois campos** quando o dado é duas coisas. Intervalo inventado em campo único não
   entra.
@@ -250,6 +256,8 @@ tabela de contraste atualizada no mesmo commit.
 - `2.3.0` corrigiu a auditoria de 2026-12-05: borda de controle em 3:1, campo em 16 px, alvos de
   toque em 36 px, acentos alternativos com tom próprio, versão unificada, agregador `design.css`,
   portão `npm run check` e validação de faixa em data e hora.
+- `2.4.0` aceita CNPJ alfanumérico: máscara e dígito nos dois formatos, letra digitada vira
+  maiúscula e `cpfcnpj` troca ao receber letra.
 
 ## Pendências
 

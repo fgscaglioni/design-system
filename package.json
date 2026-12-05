@@ -1,6 +1,6 @@
 {
   "name": "@fgscaglioni/design",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Sistema de design pessoal: identidade acromática com uma cor funcional. CSS e JS sem dependência, mobile first.",
   "type": "module",
   "private": true,
