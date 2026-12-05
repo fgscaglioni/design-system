@@ -187,6 +187,12 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="note" style="margin-top:var(--sp-5)">O cinza <span class="tok">--text-4</span> reprova em
     contraste por projeto: ele só existe para placeholder e dado desativado. Texto que alguém precisa ler
     nunca usa esse token.</div>
+
+    <h3 style="margin:var(--sp-6) 0 var(--sp-3)">Série de dados</h3>
+    <p class="small" style="margin:0 0 var(--sp-4)">Quatro matizes para gráfico, distintos sob as três
+    simulações de daltonismo. Os valores também são lidos do CSS: a configuração vive em
+    <span class="tok">css/tokens.css</span>, nunca nesta página.</p>
+    <div class="sw-grid" id="series-swatches"></div>
   </div>
 </section>
 
@@ -1029,6 +1035,7 @@ function ratio(a, b) {
 }
 
 const TOKENS = ['bg', 'surface', 'sunken', 'line', 'line-strong', 'text', 'text-2', 'text-3', 'text-4', 'accent'];
+const SERIES = ['series-1', 'series-2', 'series-3', 'series-4'];
 
 /* pares de texto registrados na publicação 1.0.0. Borda de controle, na 2.3.0 */
 const REGISTRADO = {
@@ -1062,6 +1069,21 @@ function render() {
       '<div class="swatch__meta"><b>' + t + '</b><span>' + (/^#/.test(v) ? v.toUpperCase() : 'rgba') + '</span></div>';
     host.appendChild(el);
   });
+
+  /* amostras da série de dados (mesma leitura do CSS) */
+  const sHost = document.getElementById('series-swatches');
+  if (sHost) {
+    sHost.innerHTML = '';
+    SERIES.forEach((t) => {
+      const v = css('--' + t);
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.innerHTML =
+        '<div class="swatch__chip" style="background:var(--' + t + ')"></div>' +
+        '<div class="swatch__meta"><b>' + t + '</b><span>' + (/^#/.test(v) ? v.toUpperCase() : 'rgba') + '</span></div>';
+      sHost.appendChild(el);
+    });
+  }
 
   /* tabela de contraste */
   const tema = document.documentElement.getAttribute('data-theme') || 'light';
