@@ -1,0 +1,248 @@
+/* ============================================================
+   SCAGLIONI · layout.css · v2.8.0
+   Casca de página: container, barra, menu, abas, shell, auth,
+   landing e app com barra inferior. Opt-in, junto de design.css.
+
+   Regras do sistema valem aqui:
+     · cor e tamanho só por token.
+     · acento só no estado ativo (aba, item de menu, barra).
+     · superfície por linha de 1 px ou tom, nunca por sombra.
+     · um raio de 2 px. Alvo de toque nunca abaixo de --h-ctl.
+   ============================================================ */
+
+/* ---------- container ---------- */
+.container {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide { max-width: 1200px; }
+.container--narrow { max-width: var(--measure-read); }
+
+/* ---------- barra superior ---------- */
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.appbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text);
+  text-decoration: none;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.appbar__spacer { flex: 1 1 auto; }
+.appbar__actions { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+/* ---------- menu horizontal ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex-wrap: wrap;
+}
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--h-ctl);
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--text-2);
+  text-decoration: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: var(--fs-sm);
+}
+.nav__link:hover { color: var(--text); background: var(--sunken); }
+.nav__link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+
+/* ---------- abas de página ---------- */
+.tabs {
+  display: flex;
+  gap: var(--sp-1);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--h-ctl);
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--text-2);
+  text-decoration: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"],
+.tab[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+
+/* ---------- shell com menu lateral ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100dvh;
+}
+.sidenav {
+  display: none;
+  border-right: 1px solid var(--line);
+  padding: var(--sp-4);
+  background: var(--surface);
+}
+.sidenav__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--h-ctl);
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--text-2);
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--r);
+  font-size: var(--fs-sm);
+}
+.sidenav__link:hover { background: var(--sunken); color: var(--text); }
+.sidenav__link[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+.shell__main { min-width: 0; }
+@media (min-width: 900px) {
+  .shell { grid-template-columns: 240px 1fr; }
+  .sidenav { display: block; }
+}
+
+/* ---------- autenticação ---------- */
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: var(--bg);
+}
+.auth__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.auth__brand {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border: 0;
+}
+.auth__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--text);
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+.auth__lead { color: var(--text-2); margin: 0 0 var(--sp-5); }
+.auth__foot { margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--text-3); }
+.auth__foot a { color: var(--accent); }
+
+/* ---------- landing ---------- */
+.hero { padding-block: var(--section); }
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 0 0 var(--sp-4);
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  color: var(--text);
+  margin: 0;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.hero__lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-read);
+  color: var(--text-2);
+  max-width: var(--measure);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+
+/* ---------- grades de conteúdo ---------- */
+.cards { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
+@media (min-width: 640px) { .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards--2 { gap: var(--sp-6); }
+}
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+@media (min-width: 640px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- rodapé ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: var(--sp-6) var(--gutter);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: space-between;
+}
+.site-footer a { color: var(--text-2); text-decoration: none; border: 0; }
+.site-footer a:hover { color: var(--text); }
+
+/* ---------- app com barra inferior ---------- */
+.app { display: flex; flex-direction: column; min-height: 100dvh; background: var(--bg); }
+.app__main { flex: 1 1 auto; padding: var(--sp-4) var(--gutter); padding-bottom: var(--sp-8); }
+.tabbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--h-ctl);
+  padding: var(--sp-2) 0;
+  color: var(--text-3);
+  text-decoration: none;
+  border: 0;
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+}
+.tabbar__item[aria-current="page"] { color: var(--accent); }
+.tabbar__icon { width: 20px; height: 20px; }

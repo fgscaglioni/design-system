@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="tinta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App mobile — exemplo do design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+  <!-- moldura de aparelho no desktop; largura cheia no celular -->
+  <div class="app" style="max-width:480px;margin:0 auto;border-inline:1px solid var(--line)">
+
+    <header class="appbar">
+      <span class="appbar__brand">fgscaglioni</span>
+      <span class="appbar__spacer"></span>
+      <a class="btn btn--quiet" href="login.html">Sair</a>
+    </header>
+
+    <main class="app__main">
+      <h1 style="font-family:var(--font-display);font-size:var(--fs-h2);margin:0 0 var(--sp-4)">Olá, Fabrício</h1>
+
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card">
+          <div class="card__label">saldo</div>
+          <div class="card__value">R$ 1.240</div>
+          <div class="card__note">hoje</div>
+        </div>
+        <div class="card">
+          <div class="card__label">tarefas</div>
+          <div class="card__value">7</div>
+          <div class="card__note">para hoje</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="tabs" role="tablist" aria-label="Filtro de atividade">
+          <button class="tab" role="tab" aria-selected="true">Tudo</button>
+          <button class="tab" role="tab" aria-selected="false">Entradas</button>
+          <button class="tab" role="tab" aria-selected="false">Saídas</button>
+        </div>
+
+        <ul style="list-style:none;padding:0;margin:var(--sp-4) 0 0">
+          <li class="row-between" style="padding:var(--sp-3) 0;border-bottom:1px solid var(--line)">
+            <span>Assinatura · café</span><span class="mono" style="text-transform:none;letter-spacing:0">−R$ 18</span>
+          </li>
+          <li class="row-between" style="padding:var(--sp-3) 0;border-bottom:1px solid var(--line)">
+            <span>Reembolso · curso</span><span class="mono" style="text-transform:none;letter-spacing:0">+R$ 320</span>
+          </li>
+          <li class="row-between" style="padding:var(--sp-3) 0;border-bottom:1px solid var(--line)">
+            <span>Transferência · João</span><span class="mono" style="text-transform:none;letter-spacing:0">−R$ 90</span>
+          </li>
+          <li class="row-between" style="padding:var(--sp-3) 0">
+            <span>Projeto · consultoria</span><span class="mono" style="text-transform:none;letter-spacing:0">+R$ 1.500</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navegação principal">
+      <a class="tabbar__item" href="#" aria-current="page">
+        <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Início
+      </a>
+      <a class="tabbar__item" href="#">
+        <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+        Atividade
+      </a>
+      <a class="tabbar__item" href="#">
+        <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/></svg>
+        Carteira
+      </a>
+      <a class="tabbar__item" href="#">
+        <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Perfil
+      </a>
+    </nav>
+
+  </div>
+
+</body>
+</html>

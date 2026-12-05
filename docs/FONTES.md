@@ -114,4 +114,4 @@ entra aqui, com o trecho e a página. Até então ficam como decisão de autor.
 2. Toda citação duvidoso fica marcada como PENDÊNCIA DE CONFIRMAÇÃO até ter a referência primária.
 3. Fonte removida do código sai daqui no mesmo commit, para o documento não virar catálogo morto.
 
-Última revisão: 2026-12-05 · sistema 2.7.0
+Última revisão: 2026-12-05 · sistema 2.8.0

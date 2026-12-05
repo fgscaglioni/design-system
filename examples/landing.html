@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="tinta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing — exemplo do design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+  <header class="appbar">
+    <a class="appbar__brand" href="landing.html">fgscaglioni</a>
+    <span class="appbar__spacer"></span>
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__link" href="#produto">Produto</a>
+      <a class="nav__link" href="#recursos">Recursos</a>
+      <a class="nav__link" href="dashboard.html">Demo</a>
+    </nav>
+    <div class="appbar__actions">
+      <a class="btn btn--quiet" href="login.html">Entrar</a>
+      <a class="btn" href="register.html">Começar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="produto">
+      <div class="container">
+        <p class="hero__eyebrow">produto · beta</p>
+        <h1 class="hero__title">Software com critério, do primeiro pixel ao deploy.</h1>
+        <p class="hero__lead">Uma plataforma que junta engenharia, pesquisa e operação num só lugar. Sem
+        ornamento, sem promessa vazia: o que importa fica visível e medido.</p>
+        <div class="cta-row">
+          <a class="btn" href="register.html">Criar conta</a>
+          <a class="btn btn--ghost" href="dashboard.html">Ver demonstração</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="cards cards--3">
+          <div class="card">
+            <div class="card__label">01</div>
+            <h3 class="card__title">Rápido por padrão</h3>
+            <div class="card__body"><p>Primeira pintura leve, sem dependência de terceiro bloqueando a tela.</p></div>
+          </div>
+          <div class="card">
+            <div class="card__label">02</div>
+            <h3 class="card__title">Acessível de fato</h3>
+            <div class="card__body"><p>Contraste medido, foco visível, alvo de toque no mínimo declarado.</p></div>
+          </div>
+          <div class="card">
+            <div class="card__label">03</div>
+            <h3 class="card__title">Um sistema, vários produtos</h3>
+            <div class="card__body"><p>Mesma moldura para site, painel e documento. Identidade sem retrabalho.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row-between">
+          <div>
+            <h2 class="doc-cover__title" style="font-size:var(--fs-h2)">Pronto para começar?</h2>
+            <p class="small" style="margin-top:var(--sp-2)">Crie a conta em menos de um minuto.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="register.html">Criar conta</a>
+            <a class="btn btn--ghost" href="login.html">Já tenho conta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__row">
+      <span>© 2026 fgscaglioni</span>
+      <span><a href="#">Privacidade</a> · <a href="#">Termos</a> · <a href="#">Contato</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

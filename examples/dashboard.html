@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="tinta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel — exemplo do design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="stylesheet" href="../css/graficos.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside class="sidenav">
+      <a class="appbar__brand" href="dashboard.html" style="margin-bottom:var(--sp-4)">fgscaglioni</a>
+      <nav class="nav" style="flex-direction:column;align-items:stretch" aria-label="Seções do painel">
+        <a class="sidenav__link" aria-current="page" href="dashboard.html">Visão geral</a>
+        <a class="sidenav__link" href="#">Métricas</a>
+        <a class="sidenav__link" href="#">Relatórios</a>
+        <a class="sidenav__link" href="#">Configurações</a>
+      </nav>
+    </aside>
+
+    <div class="shell__main">
+      <header class="appbar">
+        <span class="appbar__brand" style="font-size:var(--fs-body)">Visão geral</span>
+        <span class="appbar__spacer"></span>
+        <div class="appbar__actions">
+          <a class="btn btn--ghost" href="login.html">Sair</a>
+        </div>
+      </header>
+
+      <main class="container" style="padding-block:var(--sp-5)">
+        <div class="stats">
+          <div class="card">
+            <div class="card__label">latência p95</div>
+            <div class="card__value">184<span style="font-size:var(--fs-sm);color:var(--text-3);margin-left:3px">ms</span></div>
+            <div class="card__note">últimas 24 h</div>
+          </div>
+          <div class="card">
+            <div class="card__label">erros</div>
+            <div class="card__value">0,04<span style="font-size:var(--fs-sm);color:var(--text-3);margin-left:3px">%</span></div>
+            <div class="card__note">janela de 7 dias</div>
+          </div>
+          <div class="card">
+            <div class="card__label">requisições</div>
+            <div class="card__value">12,4<span style="font-size:var(--fs-sm);color:var(--text-3);margin-left:3px">k</span></div>
+            <div class="card__note">por hora</div>
+          </div>
+          <div class="card">
+            <div class="card__label">disponibilidade</div>
+            <div class="card__value">99,9<span style="font-size:var(--fs-sm);color:var(--text-3);margin-left:3px">%</span></div>
+            <div class="card__note">30 dias</div>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="row-between" style="margin-bottom:var(--sp-4)">
+            <h2 style="font-size:var(--fs-h3);margin:0">Serviços</h2>
+            <a class="btn btn--ghost" href="#">Novo serviço</a>
+          </div>
+          <div class="table-scroll">
+            <table class="table">
+              <thead>
+                <tr><th>Serviço</th><th>Ambiente</th><th>Estado</th><th>Atualizado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>api-gateway</td><td>produção</td><td><span class="tag tag--on">no ar</span></td><td>há 2 min</td></tr>
+                <tr><td>worker-fila</td><td>produção</td><td><span class="tag tag--on">no ar</span></td><td>há 5 min</td></tr>
+                <tr><td>indexador</td><td>staging</td><td><span class="tag">pausado</span></td><td>há 1 h</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <figure class="chart">
+            <div class="chart__head">
+              <h3 class="chart__title">Requisições por dia</h3>
+              <span class="chart__note">mil</span>
+            </div>
+            <div class="chart-bars" role="img" aria-label="Requisições crescentes de segunda a sexta.">
+              <div class="chart-bar chart-bar--s1"><div class="chart-bar__fill" style="height:42%"></div></div>
+              <div class="chart-bar chart-bar--s2"><div class="chart-bar__fill" style="height:58%"></div></div>
+              <div class="chart-bar chart-bar--s3"><div class="chart-bar__fill" style="height:51%"></div></div>
+              <div class="chart-bar chart-bar--s4"><div class="chart-bar__fill" style="height:72%"></div></div>
+              <div class="chart-bar chart-bar--s2"><div class="chart-bar__fill" style="height:83%"></div></div>
+            </div>
+            <div class="chart-legend">
+              <span class="chart-legend__item"><span class="marker marker--s2 marker--circle"></span>seg a sex</span>
+            </div>
+          </figure>
+        </section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.8.0] — 2026-12-05
+
+### Adicionado
+- `css/layout.css` (opt-in): casca de página. `.container` (larguras), `.appbar` (barra superior), `.nav` + `.nav__link` (menu horizontal), `.tabs` + `.tab` (abas), `.shell` + `.sidenav` (menu lateral), `.auth` (login/registro), `.hero` + `.cta-row` + `.cards` (landing), `.site-footer`, `.app` + `.tabbar` (app com barra inferior). Estado ativo por `aria-current="page"` ou `aria-selected="true"`, com o acento no filete.
+- `examples/`: cinco páginas de exemplo — `landing.html`, `login.html`, `register.html`, `dashboard.html` (métricas, tabela e gráfico) e `app-mobile.html` (navegação por abas na barra inferior).
+- `package.json` expõe `./css/layout` e inclui `examples` em `files`.
+
+### Alterado
+- `layout.css` entra no portão de literais; toda cor e todo tamanho vêm de token.
+
 ## [2.7.0] — 2026-12-05
 
 ### Adicionado

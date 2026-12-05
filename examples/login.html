@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="tinta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — exemplo do design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+  <main class="auth">
+    <form class="auth__card form" method="post" onsubmit="return false">
+      <a class="auth__brand" href="landing.html">fgscaglioni</a>
+      <h1 class="auth__title">Entrar</h1>
+      <p class="auth__lead">Acesse sua conta para continuar.</p>
+
+      <div class="field">
+        <label class="field__label" for="email">E-mail</label>
+        <input class="field__input" id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="senha">Senha</label>
+        <input class="field__input" id="senha" name="senha" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="lembrar" name="lembrar">
+        <label class="check__label" for="lembrar">Lembrar de mim</label>
+      </div>
+
+      <div class="form__actions">
+        <button class="btn" type="submit">Entrar</button>
+      </div>
+
+      <p class="auth__foot">Não tem conta? <a href="register.html">Criar conta</a></p>
+    </form>
+  </main>
+
+</body>
+</html>

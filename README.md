@@ -3,7 +3,7 @@
 Identidade pessoal em código. Acromática com uma cor funcional, mobile first, sem dependência.
 Serve a vários projetos com a mesma moldura: site, produtos, documentos.
 
-Versão atual: **2.7.0**.
+Versão atual: **2.8.0**.
 
 ## O que tem aqui
 
@@ -14,6 +14,7 @@ css/componentes.css   dezoito peças: campo, máscara, calendário, tabela, card
 css/prose.css         leitura longa: título, parágrafo, lista, citação, código, tabela, mídia
 css/graficos.css      gráfico (coluna, linha, legenda) e mapa (região, rampa, legenda)
 css/documento.css     documento A4: capa, sumário, seção, página impressa (opt-in)
+css/layout.css        casca: container, barra, menu, abas, shell, auth, landing, app (opt-in)
 css/print.css         folha de impressão (opt-in, media="print")
 css/fonts.css         carregamento de fonte por conveniência (opt-in)
 css/tailwind.css      bridge Tailwind 4: tokens viram utilitários
@@ -22,6 +23,7 @@ js/mascaras.js        máscara e dígito verificador (CPF, CNPJ, telefone, data,
 js/theme.js           tema e acento com persistência e prefers-color-scheme
 assets/               marca: favicon.svg, mark-icon.svg, og-template.svg
 templates/relatorio/  modelo de relatório técnico A4 (HTML + PDF)
+examples/             páginas de exemplo: landing, login, register, dashboard, app mobile
 docs/index.html       especificação viva, que importa os CSS
 docs/DESIGN.md        a especificação em texto
 docs/FONTES.md        fontes, normas e método de medição, com evidência por arquivo
@@ -78,9 +80,9 @@ Chaves: `fgscaglioni-theme` e `fgscaglioni-accent`. Sem o script, o atributo no 
 O repositório é um pacote npm privado. Funciona por git, sem publicar no registro:
 
 ```bash
-pnpm add "github:fgscaglioni/design-system#v2.7.0"
+pnpm add "github:fgscaglioni/design-system#v2.8.0"
 # ou
-npm i "github:fgscaglioni/design-system#v2.7.0"
+npm i "github:fgscaglioni/design-system#v2.8.0"
 ```
 
 Importar no CSS da aplicação:
@@ -180,6 +182,23 @@ PDF" (A4, margens padrão). Números de página saem automáticos em motor com c
 Prince); no Chrome, ligue "Cabeçalho e rodapé" no diálogo de impressão.
 
 Modelo pronto em `templates/relatorio/relatorio.html`.
+
+### 11. Layout e páginas de exemplo
+
+`css/layout.css` (opt-in) dá a casca: `.container`, `.appbar` (barra superior), `.nav` (menu
+horizontal), `.tabs`/`.tab` (abas), `.shell` + `.sidenav` (menu lateral), `.auth` (login/registro),
+`.hero` + `.cards` (landing), `.app` + `.tabbar` (app com barra inferior). O estado ativo usa
+`aria-current="page"` (menu e barra) ou `aria-selected="true"` (aba), com o acento no filete inferior.
+
+Carregue junto de `design.css`:
+
+```html
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="layout.css">
+```
+
+Páginas de exemplo prontas em `examples/`: `landing.html`, `login.html`, `register.html`,
+`dashboard.html` (com gráfico e tabela) e `app-mobile.html` (menu por abas na barra inferior).
 
 ## Regras que o sistema garante
 

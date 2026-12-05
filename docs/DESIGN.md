@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.7.0
+# fgscaglioni · sistema de design 2.8.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -23,6 +23,7 @@ Não entrega layout de produto: layout é decisão de cada projeto dentro da mol
 | `prose.css` | leitura longa: título, parágrafo, lista, citação, código, tabela, mídia | cor literal |
 | `graficos.css` | gráfico de coluna e linha, mapa de região e rampa, legenda | cor literal |
 | `documento.css` | documento A4: capa, sumário, seção, página impressa (opt-in) | cor literal |
+| `layout.css` | casca de página: container, barra, menu, abas, shell, auth, landing, app (opt-in) | cor literal |
 | `print.css` | folha de impressão, opt-in | cor literal |
 | `fonts.css` | carregamento de fonte por conveniência, opt-in | estilo |
 | `tailwind.css` | bridge Tailwind 4: tokens viram utilitários | valor próprio |
@@ -167,6 +168,11 @@ Foco: anel de `--focus-w: 2px` com `--focus-o: 2px`.
 | legenda de gráfico | `.chart-legend` + `.marker` | cor `--s1..s4`, forma `--square`, `--circle`, `--triangle`, `--diamond` |
 | mapa | `.map` + `.map__region`, `.map__label`, `.map-legend` + `__step` | categórico `--s1..s4`, calor `--q1..q4` |
 | documento | `.doc`, `.doc-cover` + `__brand`, `__eyebrow`, `__title`, `__subtitle`, `__meta`; `.doc-toc`; `.doc-section` | A4, capa, sumário, seção |
+| casca | `.container`, `.appbar`, `.nav` + `__link`, `.shell` + `.sidenav`, `.site-footer` | ativo por `aria-current="page"` |
+| abas | `.tabs` + `.tab` | ativo por `aria-selected="true"` |
+| autenticação | `.auth` + `__card`, `__brand`, `__title`, `__lead`, `__foot` | login, registro |
+| landing | `.hero` + `__eyebrow`, `__title`, `__lead`; `.cta-row`; `.cards` | 2 e 3 colunas |
+| app | `.app` + `__main`; `.tabbar` + `__item`, `__icon` | ativo por `aria-current="page"` |
 
 ## Leitura longa
 
@@ -305,6 +311,9 @@ tabela de contraste atualizada no mesmo commit.
 - `2.7.0` acrescenta `documento.css`: documento A4 com capa, sumário, seção e página impressa, e o
   modelo `templates/relatorio/relatorio.html`. Exporta PDF pelo navegador; número de página por
   caixa de margem onde o motor suporta.
+- `2.8.0` acrescenta `layout.css`: container, barra superior, menu horizontal e lateral, abas, shell,
+  autenticação, landing e app com barra inferior. Entram as páginas de exemplo em `examples/`:
+  landing, login, register, dashboard e app mobile com navegação por abas.
 
 ## Pendências
 
