@@ -181,5 +181,26 @@ for (const [file, re] of [
   else fail(`${file} não declara a versão ${version} do pacote`);
 }
 
+/* ---------- versão citada em prosa ----------
+   Além de exigir a versão atual, reprova versão antiga escrita em texto:
+   "sistema 2.4.0", título "sistema 2.4", "v2.4.0" em prosa. O histórico do
+   changelog usa número solto (2.7.0), sem "sistema" nem "v", então não entra aqui. */
+const proseChecks = [
+  ['docs/index.html', /sistema\s+(\d+\.\d+\.\d+|\d+\.\d+)/g],
+  ['docs/index.html', /identidade pessoal<br>\s*v(\d+\.\d+\.\d+)/g],
+  ['docs/DESIGN.md', /sistema\s+(?:de\s+design\s+)?(\d+\.\d+\.\d+|\d+\.\d+)/g],
+  ['docs/FONTES.md', /sistema\s+(\d+\.\d+\.\d+|\d+\.\d+)/g],
+  ['README.md', /\bv(\d+\.\d+\.\d+)\b/g],
+];
+for (const [file, re] of proseChecks) {
+  const text = read(file);
+  let m, bad = 0, total = 0;
+  while ((m = re.exec(text))) {
+    total++;
+    if (m[1] !== version) { bad++; fail(`${file}: versão "${m[1]}" em prosa, esperado ${version}`); }
+  }
+  if (total && !bad) pass(`${file}: ${total} versão(ões) em prosa conferem ${version}`);
+}
+
 console.log(`\ncheck-tokens: ${checks} ok, ${failures} falhas`);
 process.exit(failures ? 1 : 0);

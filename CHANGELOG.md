@@ -11,6 +11,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ### Adicionado
 - Seção 12 "Layout, menu e autenticação" na especificação viva (`docs/index.html`): barra e menu, abas, cartão de acesso e barra inferior, com links para as páginas de exemplo.
 
+### Ferramentas
+- `check-tokens` passa a reprovar versão antiga citada em prosa: `sistema X.Y.Z` em índice, DESIGN e FONTES, o lockup do índice e `vX.Y.Z` no README. O histórico do changelog (número solto) e versão de produto de exemplo (`v0.4.2`) não são marcados.
+
 ## [2.8.0] — 2026-12-05
 
 ### Adicionado
