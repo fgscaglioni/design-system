@@ -22,6 +22,7 @@ js/theme.js           tema e acento com persistência e prefers-color-scheme
 assets/               marca: favicon.svg, mark-icon.svg, og-template.svg
 docs/index.html       especificação viva, que importa os CSS
 docs/DESIGN.md        a especificação em texto
+docs/FONTES.md        fontes, normas e método de medição, com evidência por arquivo
 scripts/              portão sem dependência: contraste, literais, ΔE, versão, exports e máscaras
 .github/workflows/    CI: roda o portão em push e pull request
 ```
@@ -181,6 +182,8 @@ O placeholder (`--text-4`, 2,47:1) reprova por projeto: nunca é conteúdo.
 `npm run check` recalcula tudo, reprova hex ou tamanho de fonte literal fora de tokens, confere o
 specifier do README contra `exports`, checa a sintaxe de `js/theme.js` e testa as máscaras. A CI roda
 o mesmo portão em push e pull request.
+
+Fontes, normas e método de medição, com evidência por arquivo, estão em `docs/FONTES.md`.
 
 ## Licença
 
