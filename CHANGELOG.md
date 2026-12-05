@@ -2,6 +2,31 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.3.0] — 2026-12-05
+
+Correções da auditoria `AUDIT-2026-12-05.md`, na ordem de gravidade.
+
+### Corrigido
+- Borda de controle em 3:1 ou mais nos dois temas: `--line-strong` claro `#8A8A82` (3,39:1) e escuro `#707078` (3,98:1). Antes 1,70:1 e 1,73:1.
+- Alvos de toque no mínimo declarado: `.seg__btn` mede 36 px, `.dp-nav` e `.dialog__close` em 36 px, `.toast__close` sai de 24 px para 36 px. Mínimo tokenizado em `--h-ctl`.
+- Campo em 16 px: entra `--fs-field` e vale para o campo comum e para o mono. Abaixo de 16 px o iOS dá zoom ao focar.
+- Versão unificada em 2.3.0 em todos os arquivos. README dizia 2.1.0, `mascaras.js` dizia 1.0.0 e contava dezenove peças.
+- `--text-4` saiu de conteúdo: número de seção e dia fora do mês usam `--text-3`.
+- Especificação corrigida: `--focus-o` é o nome do token, e o botão primário é tinta, não acento. A frase dos quatro lugares do acento saiu.
+- Classe `grid--1` inexistente removida do documento. Regra `@media` sem efeito em `tokens.css` removida.
+
+### Adicionado
+- `css/design.css`: agregador dos três arquivos. O ponto raiz do pacote deixa de apontar para `componentes.css` sozinho.
+- `npm run check`: portão sem dependência. Reprova hex e tamanho literal fora de tokens, contraste abaixo do piso, colisão de acento alternativo com `--ok` e `--danger` e versão divergente. Testa `mascaras.js` com 18 casos.
+- Contrato de fontes e de tema no README e na especificação: pesos usados, script inline pré-pintura com `localStorage` e `prefers-color-scheme`.
+- Validação de faixa em `data-validate="data"` e `"hora"`, com dia real no mês e hora 00 a 23. Evento `mascara:valid` para campo bom. `init()` idempotente.
+- `h4` com tamanho tokenizado. `prefers-reduced-motion` desliga transição e animação em todo o sistema.
+
+### Alterado
+- Acentos alternativos com tom próprio na mesma família de matiz: brasa claro `#6E2413` e escuro `#F2A488`, verde claro `#06382A` e escuro `#8FD8B8`. Antes repetiam `--danger` e `--ok`. Alternativa registrada e rejeitada: trocar o matiz para laranja vivo e petróleo, que passa no ΔE com folga mas muda a identidade dos dois acentos.
+- `--fs-md` e `--fs-lg` viram alias de `--fs-body` e `--fs-lead`, sem número repetido.
+- Regra do sistema delimitada ao que a 2.2.0 entregou: cor e tamanho de fonte vêm de token, com portão. Tamanho de caixa é do componente, salvo o alvo mínimo.
+
 ## [2.2.0] — 2026-12-05
 
 ### Corrigido

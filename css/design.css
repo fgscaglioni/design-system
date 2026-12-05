@@ -1,0 +1,8 @@
+/* ============================================================
+   SCAGLIONI · design.css · v2.3.0
+   Agregador: importa os três arquivos na ordem do sistema.
+   Quem consome o pacote aponta para este arquivo só.
+   ============================================================ */
+@import "./tokens.css";
+@import "./base.css";
+@import "./componentes.css";

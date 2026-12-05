@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.2.0
+# fgscaglioni · sistema de design 2.3.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -18,20 +18,28 @@ Não entrega layout de produto: layout é decisão de cada projeto dentro da mol
 |---|---|---|
 | `tokens.css` | cor, tipo, espaço, raio, movimento, foco, breakpoints de token | seletor de componente |
 | `base.css` | reset, títulos, parágrafo, link, foco, listas, filete, layout de documento | cor literal |
-| `componentes.css` | dezoito peças: formulário, calendário, tabela, mensagem e sobreposição | valor literal de cor, espaço ou tipo |
+| `componentes.css` | dezoito peças: formulário, calendário, tabela, mensagem e sobreposição | valor literal de cor ou de tamanho de fonte |
+| `design.css` | agregador dos três arquivos acima, nesta ordem | qualquer valor próprio |
 | `mascaras.js` | máscara e dígito verificador de campo brasileiro | estilo |
 
-**Regra que sustenta o resto:** nenhum componente define valor próprio. Se um componente precisa de um
-valor que não existe, o valor entra em `tokens.css` primeiro. Componente com número solto é dívida.
+**Regra que sustenta o resto:** nenhum componente define cor ou tamanho de fonte próprios. Se um componente precisa de um
+valor que não existe, o valor entra em `tokens.css` primeiro. Componente com hex ou fonte soltos é dívida.
+Espaçamento de respiro usa `--sp-*`. Tamanho de caixa é do componente, salvo o alvo mínimo, que mora em `--h-ctl` e `--h-field`.
+`npm run check` reprova hex e tamanho literal fora de tokens, contraste abaixo do piso e versão divergente entre arquivos.
 
 ## Instalação
 
 ```html
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="componentes.css">
+<link rel="stylesheet" href="design.css">
 <script src="mascaras.js" defer></script>
 ```
+
+Fontes não vêm carregadas. Carregue só os pesos usados, antes dos CSS:
+Inter Tight 600, Inter 400/500/600 e JetBrains Mono 400/500. Sem isto, o token cai para a fonte de sistema.
+
+O tema padrão quem consome declara com script inline antes dos CSS: lê `localStorage`
+(`fgscaglioni-theme`), cai para `prefers-color-scheme` e grava de volta a cada troca. Sem isto, a
+primeira pintura pisca o tema errado.
 
 Tema e acento por atributo no `<html>`:
 
@@ -45,8 +53,8 @@ Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 
 1. **A marca é a palavra, em minúsculas.** `fgscaglioni`, sem monograma e sem sigla. O símbolo reduzido
    (`fg` em bloco) existe só como ícone de app e favicon.
-2. **A cor não decora.** O acento existe em quatro lugares: anel de foco, link, item ativo de navegação
-   e ação primária. Fora disso é erro de sistema.
+2. **A cor não decora.** O acento existe no anel de foco, no link e no estado ativo pontual
+   (etiqueta, confirmação). O botão primário é tinta, não acento. Fora disso é erro de sistema.
 3. **Superfície se separa por linha de 1 px ou por degrau de tom.** Nunca por sombra.
 4. **Um raio.** 2 px em controle e cartão, 0 em tabela e mídia. Pílula só em etiqueta e selo.
 5. **Mono é rótulo.** Mono em metadado, número e código. Nunca em parágrafo.
@@ -63,7 +71,7 @@ Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 | `--surface` | `#FFFFFF` | `#131316` | painel, cartão, campo |
 | `--sunken` | `#F5F4F1` | `#0A0A0C` | cabeçalho, poço |
 | `--line` | `#E3E2DD` | `#26262C` | filete de 1 px |
-| `--line-strong` | `#C6C4BD` | `#3A3A42` | borda de controle |
+| `--line-strong` | `#8A8A82` | `#707078` | borda de controle, 3:1 ou mais |
 | `--text` | `#16161A` | `#F3F2EE` | título e texto principal |
 | `--text-2` | `#4B4B53` | `#B6B5AE` | corpo de texto |
 | `--text-3` | `#6E6E78` | `#8A8A92` | metadado e nota |
@@ -76,12 +84,14 @@ Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 
 ### Contraste medido (WCAG 2.1)
 
-Claro: texto 17,58:1 · texto-2 8,42:1 · texto-3 4,91:1 · texto-4 2,47:1 · acento 7,19:1 · filete 1,26:1.
-Escuro: 17,45:1 · 9,50:1 · 5,71:1 · 3,04:1 · 7,22:1 · 1,30:1.
+Claro: texto 17,58:1 · texto-2 8,42:1 · texto-3 4,91:1 · texto-4 2,47:1 · acento 7,19:1 · filete 1,26:1 · borda de controle 3,39:1.
+Escuro: 17,45:1 · 9,50:1 · 5,71:1 · 3,04:1 · 7,22:1 · 1,30:1 · 3,98:1.
 
 `--text-4` reprova por projeto: é placeholder. `--line` reprova por natureza: é filete.
-Acentos alternativos, todos AA ou melhor sobre o fundo: brasa 6,21:1 claro e 6,18:1 escuro, verde
-7,30:1 e 6,86:1, grafite 10,62:1 e 7,02:1.
+`--line-strong` não reprova: é borda de controle e mede 3:1 ou mais sobre fundo, superfície e poço nos dois temas.
+Acentos alternativos, todos AA ou melhor sobre o fundo: brasa 10,63:1 claro e 9,72:1 escuro, verde
+12,73:1 e 11,80:1, grafite 10,62:1 e 7,02:1. Nenhum acento alternativo repete o valor de `--ok` ou de
+`--danger` no mesmo tema.
 
 A página confere esses números no carregamento e marca divergência acima de 0,05.
 
@@ -95,7 +105,8 @@ A página confere esses números no carregamento e marca divergência acima de 0
 | `--fs-display` | `clamp(34px, 8vw, 76px)` | capa |
 | `--fs-h1` | 34 → 38 px | título de página |
 | `--fs-h2` | 28 px | título de seção |
-| `--fs-h3` | 16 px | título de bloco |
+| `--fs-h3` | 16 px | título de bloco e `h4` |
+| `--fs-field` | 16 px | campo. Piso do iOS: abaixo de 16 px o Safari dá zoom ao focar |
 | `--fs-body` | 17 px / 1,6 | interface |
 | `--fs-lead` | 18 px / 1,68 | leitura |
 | `--fs-sm` | 14 px | nota |
@@ -108,7 +119,7 @@ A página confere esses números no carregamento e marca divergência acima de 0
 Base 4 com degraus de 8: `--sp-1..8` = 4, 8, 12, 16, 24, 32, 48, 64 px.
 Raio: `--r: 2px`, `--r-pill: 999px`.
 Duração: `--dur-fast: 120ms`, `--dur: 180ms`, `--ease: cubic-bezier(.2,.6,.2,1)`.
-Foco: anel de `--focus-w: 2px` com `--focus-offset: 2px`.
+Foco: anel de `--focus-w: 2px` com `--focus-o: 2px`.
 
 ## Componentes
 
@@ -153,8 +164,11 @@ posição do cursor.
 
 ### Validação
 
-`data-validate="cpf|cnpj|cpfcnpj"` confere o dígito verificador ao sair do campo. O campo inválido recebe
-`aria-invalid="true"`, o ancestral `.field` recebe `.field--error` e o input dispara `mascara:invalid`.
+`data-validate` confere ao sair do campo. Aceita `cpf`, `cnpj`, `cpfcnpj`, `data` e `hora`.
+`data` confere dia real no mês, com ano bissexto. `hora` confere 00 a 23 e 00 a 59.
+O campo válido dispara `mascara:valid`. O inválido dispara `mascara:invalid`, recebe
+`aria-invalid="true"` e o ancestral `.field` recebe `.field--error`. `init()` é idempotente:
+chamar de novo não duplica o ouvinte.
 
 ### Regras
 
@@ -202,7 +216,7 @@ barra e o rótulo em mono.
 
 ## Regras de uso
 
-**Use.** Linha de 1 px ou tom para separar. Raio 2 px. Acento nos quatro lugares. Mono só em rótulo.
+**Use.** Linha de 1 px ou tom para separar. Raio 2 px. Acento no foco, no link e no estado ativo pontual. Mono só em rótulo.
 Botão com verbo curto e voz ativa. Máscara em dado brasileiro.
 
 **Exceção declarada.** `--ok`, `--warn` e `--danger` existem para o selo de verificação do documento de
@@ -214,7 +228,7 @@ colunas sem `.table-scroll` ou sem `.table--stack`: ela empurra a página e cria
 
 ## Acessibilidade
 
-- Alvo mínimo: 36 px em botão, 40 px em campo, 44 px em caixa de seleção, 36 px em dia do calendário.
+- Alvo mínimo: 36 px em botão, ícone de fechar e dia do calendário (`--h-ctl`), 40 px em campo (`--h-field`), 44 px em caixa de seleção.
 - Foco sempre visível, com contorno de 2 px deslocado.
 - Nenhum significado depende só de cor: estado vai no texto, link vai no sublinhado, erro vai na borda e
   na mensagem.
@@ -233,13 +247,15 @@ tabela de contraste atualizada no mesmo commit.
   completo, máscaras, calendário e variantes de tabela.
 - `2.1.0` acrescentou card de conteúdo, alerta, diálogo, aviso passageiro e `.table-scroll`.
 - `2.2.0` zerou valor literal: toda cor e todo tamanho agora vêm de token. Versão unificada.
+- `2.3.0` corrigiu a auditoria de 2026-12-05: borda de controle em 3:1, campo em 16 px, alvos de
+  toque em 36 px, acentos alternativos com tom próprio, versão unificada, agregador `design.css`,
+  portão `npm run check` e validação de faixa em data e hora.
 
 ## Pendências
 
 1. Acento oficial: hoje `tinta`.
 2. Família oficial: hoje Inter Tight + Inter + JetBrains Mono. Source Sans 3 e Geist continuam
    candidatas, e trocar significa mexer em três variáveis.
-3. Distribuição: pasta copiada hoje. Pacote npm ou arquivo único compilado, quando houver um segundo
-   consumidor.
+3. Distribuição: pacote privado por git com agregador `design.css`. Publicar em registro quando houver um segundo consumidor fora dos projetos pessoais.
 4. Registro de marca: decisão pessoal, sem empresa envolvida. Se acontecer, é em nome de pessoa física,
    classes 09 e 42.

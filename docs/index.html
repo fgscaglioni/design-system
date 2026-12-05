@@ -3,10 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fgscaglioni · sistema 2.2</title>
+<title>fgscaglioni · sistema 2.3</title>
+<script>
+(function(){try{
+var t=localStorage.getItem('fgscaglioni-theme');
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;
+var a=localStorage.getItem('fgscaglioni-accent');
+if(a)document.documentElement.dataset.accent=a;
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/componentes.css">
@@ -70,7 +79,7 @@
     <div class="lockup">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
-      <span class="lockup__meta">identidade pessoal<br>v2.2.0</span>
+      <span class="lockup__meta">identidade pessoal<br>v2.3.0</span>
     </div>
     <div class="stack" style="gap:var(--sp-4)">
       <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
@@ -110,12 +119,10 @@
     <div class="shead">
       <div class="shead__num">01</div>
       <h2 class="shead__title">Instalação</h2>
-      <p class="shead__note">Quatro linhas no &lt;head&gt;, nesta ordem. O script é o último.</p>
+      <p class="shead__note">Duas linhas no &lt;head&gt;, nesta ordem. O script é o último. Fontes e tema padrão vêm antes, ver README.</p>
     </div>
 
-<pre class="code">&lt;link rel="stylesheet" href="<b>tokens.css</b>"&gt;
-&lt;link rel="stylesheet" href="<b>base.css</b>"&gt;
-&lt;link rel="stylesheet" href="<b>componentes.css</b>"&gt;
+<pre class="code">&lt;link rel="stylesheet" href="<b>design.css</b>"&gt;
 &lt;script src="<b>mascaras.js</b>" defer&gt;&lt;/script&gt;</pre>
 
     <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
@@ -275,7 +282,7 @@
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">foco e toque</div>
         <p class="small" style="margin-bottom:var(--sp-3)">Anel de 2 px no acento, deslocado 2 px. Alvo mínimo
-        de 36 px em botão e 40 px em campo.</p>
+        de 36 px em botão e ícone de fechar e 40 px em campo.</p>
         <button class="btn" style="margin-bottom:var(--sp-3)">Focar aqui</button>
         <p class="small">Contorno sempre visível no teclado, nunca dependente de cor de fundo.</p>
       </div>
@@ -792,7 +799,7 @@
     </div>
 
     <div class="mono" style="margin-bottom:var(--sp-3)">alerta · .alert</div>
-    <div class="grid grid--1" style="margin-bottom:var(--sp-3)">
+    <div class="grid" style="margin-bottom:var(--sp-3)">
       <div class="alert alert--ok">
         <span class="alert__label">concluído</span>
         <span class="alert__title">Carga de catálogo terminou</span>
@@ -918,7 +925,7 @@
         <ul>
           <li>Linha de 1 px ou diferença de tom para separar superfície. Nunca sombra.</li>
           <li>Raio de 2 px em controle e cartão. Zero em tabela e mídia.</li>
-          <li>Acento em quatro lugares: foco, link, item ativo, ação primária.</li>
+          <li>Acento no foco, no link e no estado ativo pontual. Botão primário é tinta, não acento.</li>
           <li>Mono só em rótulo, código e número. Nunca em parágrafo.</li>
           <li>Botão de texto curto, voz ativa: "Salvar", "Atualizar".</li>
         </ul>
@@ -947,16 +954,16 @@
     </div>
 
     <ul class="pend">
+      <li><span>2.3.0</span><span>Correções da auditoria de 2026-12-05: borda de controle em 3:1 ou mais, campo em 16 px, alvos de toque em 36 px, acentos alternativos com tom próprio distinto de <span class="tok">--ok</span> e <span class="tok">--danger</span>, agregador <span class="tok">design.css</span>, portão <span class="tok">npm run check</span> e validação de faixa em data e hora.</span></li>
       <li><span>2.2.0</span><span>Toda cor e todo tamanho passam a vir de token: entram <span class="tok">--ok</span>, <span class="tok">--warn</span>, <span class="tok">--danger</span>, <span class="tok">--overlay</span> e oito degraus de fonte. Versão unificada nos três CSS.</span></li>
       <li><span>2.1.0</span><span>Entram card de conteúdo, alerta, diálogo e aviso passageiro. Entra também <span class="tok">.table-scroll</span>, que impede tabela larga de empurrar a página.</span></li>
       <li><span>2.0.0</span><span>Marca passa a <span class="tok">fgscaglioni</span> em minúsculas, sem monograma. Entram formulário, máscaras, calendário e variantes de tabela.</span></li>
       <li><span>1.2.0</span><span>Entra <span class="tok">.table--stack</span>: tabela de três ou mais colunas vira bloco abaixo de 640 px, com o rótulo da coluna vindo de <span class="tok">data-label</span>.</span></li>
       <li><span>1.1.0</span><span>A escala tipográfica sobe um degrau inteiro: corpo 17, leitura 18, nota 14, rótulo 11,5. Nenhum papel mudou, nenhum token de cor foi tocado.</span></li>
       <li><span>1.0.0</span><span>Primeira versão publicada como sistema: três arquivos, dez tokens de cor, nove componentes, contraste conferido no carregamento.</span></li>
-      <li><span>p1</span><span>Monograma A, B ou C: o sistema usa A na assinatura. A escolha troca um SVG.</span></li>
-      <li><span>p2</span><span>Acento oficial: tinta, brasa, verde ou grafite. Hoje o padrão é tinta.</span></li>
-      <li><span>p3</span><span>Família oficial: Inter Tight + Inter, ou Source Sans 3, ou Geist. Troca em <span class="tok">--font-*</span>.</span></li>
-      <li><span>p4</span><span>Distribuição: pasta copiada, pacote npm ou arquivo único compilado. Ainda é pasta.</span></li>
+      <li><span>p1</span><span>Acento oficial: tinta, brasa, verde ou grafite. Hoje o padrão é tinta.</span></li>
+      <li><span>p2</span><span>Família oficial: Inter Tight + Inter, ou Source Sans 3, ou Geist. Troca em <span class="tok">--font-*</span>.</span></li>
+      <li><span>p3</span><span>Distribuição: pacote privado por git com agregador <span class="tok">design.css</span>. Publicar em registro quando houver um segundo consumidor fora dos projetos pessoais.</span></li>
     </ul>
   </div>
 </section>
@@ -967,7 +974,7 @@
     <div class="lockup">
       <span class="wordmark wordmark--sm">fgscaglioni</span>
       <span class="lockup__sep" style="height:12px"></span>
-      <span class="lockup__meta">sistema 2.2.0</span>
+      <span class="lockup__meta">sistema 2.3.0</span>
     </div>
     <span class="mono">página que consome o sistema, não o redefine</span>
   </div>
@@ -978,11 +985,18 @@
 /* ---------- controles de leitura (só desta página) ---------- */
 function bindSeg(id, attr) {
   const el = document.getElementById(id);
+  /* sincroniza o botão aceso com o atributo que o script do head declarou */
+  const atual = document.documentElement.getAttribute(attr);
+  [...el.querySelectorAll('button')].forEach((x) =>
+    x.setAttribute('aria-pressed', x.dataset.v === atual ? 'true' : 'false'));
   el.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     [...el.querySelectorAll('button')].forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     document.documentElement.setAttribute(attr, b.dataset.v);
+    try {
+      localStorage.setItem(attr === 'data-theme' ? 'fgscaglioni-theme' : 'fgscaglioni-accent', b.dataset.v);
+    } catch (err) { /* armazenamento indisponível: a troca vale até recarregar */ }
     render();
   });
 }
@@ -1015,12 +1029,12 @@ function ratio(a, b) {
 
 const TOKENS = ['bg', 'surface', 'sunken', 'line', 'line-strong', 'text', 'text-2', 'text-3', 'text-4', 'accent'];
 
-/* registrado na publicação 1.0.0 */
+/* pares de texto registrados na publicação 1.0.0. Borda de controle, na 2.3.0 */
 const REGISTRADO = {
   light: { 'text|bg': 17.58, 'text-2|bg': 8.42, 'text-3|bg': 4.91, 'text-4|bg': 2.47,
-           'accent|bg': 7.19, 'bg|text': 17.58, 'text|surface': 18.04, 'line|bg': 1.26 },
+           'accent|bg': 7.19, 'bg|text': 17.58, 'text|surface': 18.04, 'line|bg': 1.26, 'line-strong|bg': 3.39 },
   dark:  { 'text|bg': 17.45, 'text-2|bg': 9.50, 'text-3|bg': 5.71, 'text-4|bg': 3.04,
-           'accent|bg': 7.22, 'bg|text': 17.45, 'text|surface': 16.55, 'line|bg': 1.30 }
+           'accent|bg': 7.22, 'bg|text': 17.45, 'text|surface': 16.55, 'line|bg': 1.30, 'line-strong|bg': 3.98 }
 };
 const USO = {
   'text|bg': 'título e texto principal',
@@ -1030,7 +1044,8 @@ const USO = {
   'accent|bg': 'link, foco, ativo',
   'bg|text': 'texto sobre ação primária',
   'text|surface': 'texto sobre painel',
-  'line|bg': 'filete de 1 px'
+  'line|bg': 'filete de 1 px',
+  'line-strong|bg': 'borda de controle'
 };
 
 function render() {
@@ -1060,8 +1075,12 @@ function render() {
     const bate = Math.abs(r - ref) <= 0.05;
     /* o registro cobre o acento padrão; outro acento é variação declarada, não quebra */
     const foraDoRegistro = par === 'accent|bg' && acento !== 'tinta';
+    /* borda de controle é contraste não textual: o piso é 3:1, não 4,5:1 */
     let cls = 'badge--fail', txt = 'reprova';
-    if (r >= 7) { cls = 'badge--pass'; txt = 'AAA'; }
+    if (par === 'line-strong|bg') {
+      if (r >= 3) { cls = 'badge--pass'; txt = '3:1 não textual'; }
+    }
+    else if (r >= 7) { cls = 'badge--pass'; txt = 'AAA'; }
     else if (r >= 4.5) { cls = 'badge--warn'; txt = 'AA'; }
     else if (r >= 3) { cls = 'badge--warn'; txt = 'AA grande'; }
 

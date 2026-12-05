@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · componentes.css · v2.2.0
+   SCAGLIONI · componentes.css · v2.3.0
    Marca pessoal em minúsculas, sem sigla.
    Raio 2 px, linha de 1 px, nenhuma sombra.
    Depende de tokens.css e base.css.
@@ -20,7 +20,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-height: 36px;
+  min-height: var(--h-ctl);
   padding: var(--sp-2) var(--sp-4);
   font-family: var(--font-sans);
   font-size: var(--fs-cmd);      /* 14,5 */
@@ -83,9 +83,9 @@
 .field__textarea,
 .field__select {
   font-family: var(--font-sans);
-  font-size: var(--fs-base);      /* 15 */
+  font-size: var(--fs-field);      /* 16 · piso do iOS */
   padding: var(--sp-2) var(--sp-3);
-  min-height: 40px;
+  min-height: var(--h-field);
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--line-strong);
@@ -112,7 +112,7 @@
 /* valor de máquina dentro do campo: mono, tabular */
 .field__input--mono {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-field);
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
@@ -398,8 +398,8 @@
 }
 .datepicker__nav { display: flex; gap: var(--sp-1); }
 .dp-nav {
-  width: 32px;
-  height: 32px;
+  width: var(--h-ctl);
+  height: var(--h-ctl);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -444,7 +444,7 @@
 .dp-day[aria-selected="true"] { background: var(--text); color: var(--bg); font-weight: 500; }
 .dp-day[aria-current="date"] { border-color: var(--line-strong); }  /* hoje é contorno, não cor */
 .dp-day:disabled { color: var(--text-4); cursor: not-allowed; background: transparent; }
-.dp-day--out { color: var(--text-4); }
+.dp-day--out { color: var(--text-3); }
 
 /* ---------- 12 · assinatura da marca ---------- */
 .lockup { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
@@ -491,7 +491,9 @@
 }
 .mark-icon--sm { width: 16px; height: 16px; font-size: var(--fs-mono); border-radius: 1px; }
 
-/* ---------- 13 · esqueleto de carregamento ---------- */
+/* ---------- 13 · esqueleto de carregamento ----------
+   Estático por decisão: pulso é mais uma decisão visual datável e o
+   sistema prefere bloco parado a animação decorativa. */
 .skeleton {
   background: var(--sunken);
   border: 1px solid var(--line);
@@ -509,6 +511,10 @@
   overflow: hidden;
 }
 .seg__btn {
+  min-height: var(--h-ctl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: .06em;
@@ -610,8 +616,8 @@
 }
 .dialog__close {
   flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
+  width: var(--h-ctl);
+  height: var(--h-ctl);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -665,8 +671,8 @@
 .toast__text { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.5; margin-top: 2px; }
 .toast__close {
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: var(--h-ctl);
+  height: var(--h-ctl);
   display: inline-flex;
   align-items: center;
   justify-content: center;

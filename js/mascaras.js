@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · mascaras.js · v1.0.0
+   SCAGLIONI · mascaras.js · v2.3.0
    Máscara e dígito verificador de campo brasileiro, sem dependência.
 
    Uso:
@@ -8,12 +8,16 @@
      <input data-mask="telefone">    <input data-mask="data">
      <input data-mask="hora">        <input data-mask="cep">
 
-   Validação de dígito (opcional):
+   Validação ao sair do campo (opcional):
      <input data-mask="cpf" data-validate="cpf">
+     <input data-mask="data" data-validate="data">
+     <input data-mask="hora" data-validate="hora">
+   data e hora conferem faixa: dia real no mês, hora de 00 a 23.
 
-   Ao perder o foco, o campo inválido recebe aria-invalid="true",
-   a classe .field--error no ancestral .field e dispara o evento
-   "mascara:invalid" no próprio input.
+   Ao perder o foco, o campo válido dispara "mascara:valid" e o
+   inválido dispara "mascara:invalid", ambos no próprio input.
+   O campo inválido recebe aria-invalid="true" e a classe
+   .field--error no ancestral .field. init() é idempotente.
    ============================================================ */
 (function () {
   'use strict';
@@ -106,11 +110,31 @@
     return n === parseInt(d.charAt(13), 10);
   }
 
+  function validaData(d) {
+    if (d.length !== 8) return false;
+    var dia = parseInt(d.slice(0, 2), 10);
+    var mes = parseInt(d.slice(2, 4), 10);
+    var ano = parseInt(d.slice(4, 8), 10);
+    if (ano < 1 || mes < 1 || mes > 12 || dia < 1) return false;
+    var bissexto = (ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0;
+    var diasNoMes = [31, bissexto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return dia <= diasNoMes[mes - 1];
+  }
+
+  function validaHora(d) {
+    if (d.length !== 4) return false;
+    var hh = parseInt(d.slice(0, 2), 10);
+    var mm = parseInt(d.slice(2, 4), 10);
+    return hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59;
+  }
+
   function valida(kind, value) {
     var d = digits(value);
     if (kind === 'cpf') return validaCPF(d);
     if (kind === 'cnpj') return validaCNPJ(d);
     if (kind === 'cpfcnpj') return d.length > 11 ? validaCNPJ(d) : validaCPF(d);
+    if (kind === 'data') return validaData(d);
+    if (kind === 'hora') return validaHora(d);
     return true;
   }
 
@@ -133,9 +157,15 @@
     try { el.setSelectionRange(pos, pos); } catch (e) { /* campo sem seleção */ }
   }
 
+  var bound = (typeof WeakSet !== 'undefined') ? new WeakSet() : null;
+
   function apply(el) {
     var kind = el.getAttribute('data-mask');
     if (!kind) return;
+    if (bound) {
+      if (bound.has(el)) return;
+      bound.add(el);
+    }
 
     el.addEventListener('input', function () { formatCaret(el, kind); });
 
@@ -147,7 +177,7 @@
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
       var field = el.closest('.field');
       if (field) field.classList.toggle('field--error', !ok);
-      el.dispatchEvent(new CustomEvent('mascara:invalid', { bubbles: true, detail: { valid: ok } }));
+      el.dispatchEvent(new CustomEvent(ok ? 'mascara:valid' : 'mascara:invalid', { bubbles: true, detail: { valid: ok } }));
     });
   }
 
