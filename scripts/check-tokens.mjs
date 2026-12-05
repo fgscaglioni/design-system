@@ -22,7 +22,7 @@ function lineOf(text, index) {
 }
 
 /* ---------- literais fora de tokens ---------- */
-for (const file of ['css/base.css', 'css/componentes.css', 'css/prose.css', 'css/print.css', 'css/graficos.css', 'css/documento.css', 'css/design.css']) {
+for (const file of ['css/base.css', 'css/componentes.css', 'css/prose.css', 'css/print.css', 'css/graficos.css', 'css/documento.css', 'css/fonts.css', 'css/tailwind.css', 'css/design.css']) {
   let css;
   try { css = stripComments(read(file)); } catch { continue; }
   for (const m of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {

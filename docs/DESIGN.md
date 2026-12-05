@@ -9,7 +9,8 @@ A fonte são os três arquivos CSS e o script de máscara.
 ## O que é
 
 Identidade acromática com uma cor funcional. Uma pessoa, vários trabalhos, a mesma moldura.
-O sistema entrega cor, tipo, espaço, forma, movimento, dezoito componentes e um script de máscara.
+O sistema entrega cor, tipo, espaço, forma, movimento, dezoito componentes de interface, leitura longa,
+gráfico e mapa, documento A4, e dois scripts: máscara e tema.
 Não entrega layout de produto: layout é decisão de cada projeto dentro da moldura.
 
 ## Arquivos
@@ -25,7 +26,7 @@ Não entrega layout de produto: layout é decisão de cada projeto dentro da mol
 | `print.css` | folha de impressão, opt-in | cor literal |
 | `fonts.css` | carregamento de fonte por conveniência, opt-in | estilo |
 | `tailwind.css` | bridge Tailwind 4: tokens viram utilitários | valor próprio |
-| `design.css` | agregador dos quatro CSS de tela, nesta ordem | qualquer valor próprio |
+| `design.css` | agregador dos cinco CSS de tela, nesta ordem | qualquer valor próprio |
 | `mascaras.js` | máscara e dígito verificador de campo brasileiro | estilo |
 | `theme.js` | tema e acento com persistência e `prefers-color-scheme` | estilo |
 | `assets/` | marca: favicon, mark-icon e template de card social | — |

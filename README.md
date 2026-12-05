@@ -17,7 +17,7 @@ css/documento.css     documento A4: capa, sumário, seção, página impressa (o
 css/print.css         folha de impressão (opt-in, media="print")
 css/fonts.css         carregamento de fonte por conveniência (opt-in)
 css/tailwind.css      bridge Tailwind 4: tokens viram utilitários
-css/design.css        agregador: importa tokens, base, componentes e prose
+css/design.css        agregador: importa tokens, base, componentes, prose e graficos
 js/mascaras.js        máscara e dígito verificador (CPF, CNPJ, telefone, data, hora, CEP)
 js/theme.js           tema e acento com persistência e prefers-color-scheme
 assets/               marca: favicon.svg, mark-icon.svg, og-template.svg
@@ -25,6 +25,7 @@ templates/relatorio/  modelo de relatório técnico A4 (HTML + PDF)
 docs/index.html       especificação viva, que importa os CSS
 docs/DESIGN.md        a especificação em texto
 docs/FONTES.md        fontes, normas e método de medição, com evidência por arquivo
+docs/AVALIACAO-2026-12-05.md  avaliação PDCA em 3 ciclos, com medição
 scripts/              portão sem dependência: contraste, literais, ΔE, versão, exports e máscaras
 .github/workflows/    CI: roda o portão em push e pull request
 ```
