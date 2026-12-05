@@ -13,15 +13,19 @@
   ],
   "exports": {
     ".": "./css/design.css",
-    "./css/design": "./css/design.css",
-    "./css/tokens": "./css/tokens.css",
-    "./css/base": "./css/base.css",
-    "./css/componentes": "./css/componentes.css",
     "./css": "./css/design.css",
+    "./css/design": "./css/design.css",
+    "./css/design.css": "./css/design.css",
+    "./css/tokens": "./css/tokens.css",
+    "./css/tokens.css": "./css/tokens.css",
+    "./css/base": "./css/base.css",
+    "./css/base.css": "./css/base.css",
+    "./css/componentes": "./css/componentes.css",
+    "./css/componentes.css": "./css/componentes.css",
     "./js/mascaras": "./js/mascaras.js"
   },
   "scripts": {
-    "check": "node scripts/check-tokens.mjs && node scripts/check-mascaras.mjs"
+    "check": "node scripts/check-tokens.mjs && node scripts/check-mascaras.mjs && node scripts/check-exports.mjs"
   },
   "sideEffects": [
     "*.css",
