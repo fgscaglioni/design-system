@@ -2,6 +2,17 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.6.0] — 2026-12-05
+
+### Adicionado
+- `css/graficos.css`: gráfico de coluna (`.chart-bars`, `.chart-bar--s1..s4`) e de linha (`.chart-line` com `.line`, `.area`, `.dot`, `.grid`, `.axis`, `.tick`), moldura `.chart` e legenda `.chart-legend` com marcador de cor e forma (`--square`, `--circle`, `--triangle`, `--diamond`).
+- Mapa: `.map` com regiões SVG. Categórico em `.map__region--s1..s4`; calor em `.map__region--q1..q4`, rampa do `--accent` por `color-mix`. Legenda em `.map-legend`.
+- Seção 09 "Gráficos e mapas" na especificação viva, com coluna, linha e mapa renderizados.
+
+### Alterado
+- `graficos.css` entra no agregador `design.css` e no portão de literais.
+- `package.json` expõe `./css/graficos`.
+
 ## [2.5.0] — 2026-12-05
 
 Fecha as lacunas do consumidor real (o site): leitura longa, série de dados, fonte, tema e distribuição.

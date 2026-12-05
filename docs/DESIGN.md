@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.5.0
+# fgscaglioni · sistema de design 2.6.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -20,6 +20,7 @@ Não entrega layout de produto: layout é decisão de cada projeto dentro da mol
 | `base.css` | reset, títulos, parágrafo, link, foco, listas, filete, layout de documento | cor literal |
 | `componentes.css` | dezoito peças: formulário, calendário, tabela, mensagem e sobreposição | valor literal de cor ou de tamanho de fonte |
 | `prose.css` | leitura longa: título, parágrafo, lista, citação, código, tabela, mídia | cor literal |
+| `graficos.css` | gráfico de coluna e linha, mapa de região e rampa, legenda | cor literal |
 | `print.css` | folha de impressão, opt-in | cor literal |
 | `fonts.css` | carregamento de fonte por conveniência, opt-in | estilo |
 | `tailwind.css` | bridge Tailwind 4: tokens viram utilitários | valor próprio |
@@ -160,6 +161,9 @@ Foco: anel de `--focus-w: 2px` com `--focus-o: 2px`.
 | esqueleto | `.skeleton` | `--line`, `--box` |
 | segmentado | `.seg` + `.seg__btn` | `[aria-pressed]` |
 | aviso | `.note` | — |
+| gráfico | `.chart` + `__head`, `__title`, `__note`, `__foot`; `.chart-bars` / `.chart-bar`; `.chart-line` | coluna `--s1..s4`, linha `--s2..s4` |
+| legenda de gráfico | `.chart-legend` + `.marker` | cor `--s1..s4`, forma `--square`, `--circle`, `--triangle`, `--diamond` |
+| mapa | `.map` + `.map__region`, `.map__label`, `.map-legend` + `__step` | categórico `--s1..s4`, calor `--q1..q4` |
 
 ## Leitura longa
 
@@ -293,6 +297,8 @@ tabela de contraste atualizada no mesmo commit.
   `--series-1..4` nos dois temas, `theme.js` com persistência e detecção de tema, bridge Tailwind em
   `css/tailwind.css`, `print.css`, `fonts.css` opt-in, kit de marca em `assets/` e CI que roda o
   portão em push e pull request.
+- `2.6.0` acrescenta `graficos.css`: gráfico de coluna e de linha, mapa categórico e de calor,
+  legenda com forma além da cor. A rampa do mapa sai do `--accent` por `color-mix`, sem hex novo.
 
 ## Pendências
 

@@ -1,0 +1,185 @@
+/* ============================================================
+   SCAGLIONI · graficos.css · v2.6.0
+   Gráfico e mapa sobre os tokens de série.
+   Regras do sistema valem aqui:
+     · cor vem de --series-1..4 (categórico) ou de rampa por
+       color-mix do --accent (mapa de calor).
+     · cor não é canal único: a legenda leva o nome e o marcador
+       leva a forma (quadrado, círculo, triângulo, losango).
+     · raio 2 px, linha de 1 px, zero sombra, mono só em rótulo.
+   Depende de tokens.css e base.css. Gráficos são SVG inline ou
+   HTML com altura por estilo; nada aqui depende de JS.
+   ============================================================ */
+
+/* ---------- moldura ---------- */
+.chart { width: 100%; margin: 0; }
+.chart__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.chart__title { font-size: var(--fs-sm); font-weight: 600; color: var(--text); margin: 0; }
+.chart__note { font-size: var(--fs-xs); color: var(--text-3); margin: 0; }
+.chart__foot { font-size: var(--fs-xs); color: var(--text-3); margin-top: var(--sp-3); }
+
+/* ---------- legenda · cor + forma ---------- */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+.chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+}
+.marker {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  background: var(--series-1);
+}
+.marker--s1 { background: var(--series-1); }
+.marker--s2 { background: var(--series-2); }
+.marker--s3 { background: var(--series-3); }
+.marker--s4 { background: var(--series-4); }
+.marker--circle { border-radius: var(--r-pill); }
+.marker--triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.marker--diamond { transform: rotate(45deg); }
+
+/* ---------- colunas ---------- */
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  height: var(--chart-h, 160px);
+  padding-top: var(--sp-2);
+  border-bottom: 1px solid var(--line);
+  /* grade horizontal: uma linha a cada 25% da altura */
+  background-image: linear-gradient(to top, var(--line) 1px, transparent 1px);
+  background-size: 100% 25%;
+  background-position: bottom;
+}
+.chart-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.chart-bar__fill {
+  width: 100%;
+  background: var(--series-1);
+  border-radius: var(--r) var(--r) 0 0;
+  transition: height var(--dur) var(--ease);
+}
+.chart-bar--s1 .chart-bar__fill { background: var(--series-1); }
+.chart-bar--s2 .chart-bar__fill { background: var(--series-2); }
+.chart-bar--s3 .chart-bar__fill { background: var(--series-3); }
+.chart-bar--s4 .chart-bar__fill { background: var(--series-4); }
+.chart-bars__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--text-3);
+  text-align: center;
+  margin-top: var(--sp-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- linha (SVG inline) ---------- */
+.chart-line { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-line .grid { stroke: var(--line); stroke-width: 1; }
+.chart-line .axis { stroke: var(--line-strong); stroke-width: 1; }
+.chart-line .line {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart-line .area { fill: var(--accent-soft); stroke: none; }
+.chart-line .dot { fill: var(--series-1); stroke: var(--surface); stroke-width: 2; }
+.chart-line--s2 .line { stroke: var(--series-2); }
+.chart-line--s2 .dot { fill: var(--series-2); }
+.chart-line--s3 .line { stroke: var(--series-3); }
+.chart-line--s3 .dot { fill: var(--series-3); }
+.chart-line--s4 .line { stroke: var(--series-4); }
+.chart-line--s4 .dot { fill: var(--series-4); }
+.chart-line .tick {
+  fill: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+/* ---------- mapa esquemático ----------
+   Mapa de coroplético ou categórico. O desenho é do consumidor
+   (SVG de regiões); o sistema dá o preenchimento e a legenda. */
+.map { width: 100%; margin: 0; }
+.map svg { display: block; width: 100%; height: auto; }
+.map__region {
+  fill: var(--sunken);
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--dur) var(--ease);
+}
+/* categórico: uma região por série */
+.map__region--s1 { fill: var(--series-1); }
+.map__region--s2 { fill: var(--series-2); }
+.map__region--s3 { fill: var(--series-3); }
+.map__region--s4 { fill: var(--series-4); }
+/* sequencial: quantil de 1 a 4 sobre o acento (mapa de calor) */
+.map__region--q1 { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.map__region--q2 { fill: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
+.map__region--q3 { fill: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
+.map__region--q4 { fill: color-mix(in srgb, var(--accent) 88%, var(--surface)); }
+.map__label {
+  fill: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tr-label);
+}
+
+/* ---------- legenda de mapa ---------- */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+.map-legend__ramp { display: inline-flex; }
+.map-legend__step {
+  width: 28px;
+  height: 10px;
+  border: 1px solid var(--line);
+  border-left: 0;
+}
+.map-legend__step:first-child { border-left: 1px solid var(--line); }
+.map-legend__step--q1 { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.map-legend__step--q2 { background: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
+.map-legend__step--q3 { background: color-mix(in srgb, var(--accent) 62%, var(--surface)); }
+.map-legend__step--q4 { background: color-mix(in srgb, var(--accent) 88%, var(--surface)); }
+.map-legend__step--s1 { background: var(--series-1); }
+.map-legend__step--s2 { background: var(--series-2); }
+.map-legend__step--s3 { background: var(--series-3); }
+.map-legend__step--s4 { background: var(--series-4); }
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chart-bar__fill,
+  .map__region { transition: none; }
+}

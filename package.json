@@ -1,6 +1,6 @@
 {
   "name": "@fgscaglioni/design",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Sistema de design pessoal: identidade acromática com uma cor funcional. CSS e JS sem dependência, mobile first.",
   "type": "module",
   "private": true,
@@ -25,6 +25,8 @@
     "./css/componentes.css": "./css/componentes.css",
     "./css/prose": "./css/prose.css",
     "./css/prose.css": "./css/prose.css",
+    "./css/graficos": "./css/graficos.css",
+    "./css/graficos.css": "./css/graficos.css",
     "./css/print": "./css/print.css",
     "./css/print.css": "./css/print.css",
     "./css/fonts": "./css/fonts.css",

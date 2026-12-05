@@ -3,7 +3,7 @@
 Identidade pessoal em código. Acromática com uma cor funcional, mobile first, sem dependência.
 Serve a vários projetos com a mesma moldura: site, produtos, documentos.
 
-Versão atual: **2.5.0**.
+Versão atual: **2.6.0**.
 
 ## O que tem aqui
 
@@ -12,6 +12,7 @@ css/tokens.css        cor (inclui série de dados), tipo, espaço, raio, movimen
 css/base.css          reset, tipografia, link, foco, layout de documento
 css/componentes.css   dezoito peças: campo, máscara, calendário, tabela, card, alerta, diálogo, aviso
 css/prose.css         leitura longa: título, parágrafo, lista, citação, código, tabela, mídia
+css/graficos.css      gráfico (coluna, linha, legenda) e mapa (região, rampa, legenda)
 css/print.css         folha de impressão (opt-in, media="print")
 css/fonts.css         carregamento de fonte por conveniência (opt-in)
 css/tailwind.css      bridge Tailwind 4: tokens viram utilitários
@@ -73,9 +74,9 @@ Chaves: `fgscaglioni-theme` e `fgscaglioni-accent`. Sem o script, o atributo no 
 O repositório é um pacote npm privado. Funciona por git, sem publicar no registro:
 
 ```bash
-pnpm add "github:fgscaglioni/design-system#v2.5.0"
+pnpm add "github:fgscaglioni/design-system#v2.6.0"
 # ou
-npm i "github:fgscaglioni/design-system#v2.5.0"
+npm i "github:fgscaglioni/design-system#v2.6.0"
 ```
 
 Importar no CSS da aplicação:
@@ -141,6 +142,20 @@ sendo a palavra `fgscaglioni` em minúsculas.
 `css/fonts.css` carrega os pesos usados em uma linha (`@import` do Google Fonts), como conveniência.
 Para privacidade e desempenho, auto-hospede: gere os `.woff2`, troque o `@import` por `@font-face`
 local e mantenha a mesma lista de pesos.
+
+### 9. Gráficos e mapas
+
+`css/graficos.css` (no agregador) veste gráfico e mapa sobre os tokens de série.
+
+- Moldura: `.chart` + `__head`, `__title`, `__note`, `__foot`.
+- Legenda: `.chart-legend` + `.marker`. A cor vem de `.marker--s1..s4`, a forma de
+  `.marker--square|--circle|--triangle|--diamond`. Cor nunca é o canal único.
+- Coluna: `.chart-bars` + `.chart-bar--s1..s4` + `.chart-bar__fill` (altura por estilo).
+- Linha: SVG inline com `.chart-line` e as classes `.line`, `.area`, `.dot`, `.grid`, `.axis`, `.tick`.
+- Mapa: `.map` com SVG de regiões. Categórico em `.map__region--s1..s4`; calor em
+  `.map__region--q1..q4`, rampa do `--accent` por `color-mix`. Legenda em `.map-legend`.
+
+Os exemplos vivos estão na seção 09 de `docs/index.html`.
 
 ## Regras que o sistema garante
 

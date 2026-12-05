@@ -19,6 +19,7 @@ if(a)document.documentElement.dataset.accent=a;
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/componentes.css">
+<link rel="stylesheet" href="../css/graficos.css">
 <style>
 /* apenas a apresentação desta especificação. Não faz parte do sistema. */
 .code{
@@ -79,7 +80,7 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="lockup">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
-      <span class="lockup__meta">identidade pessoal<br>v2.5.0</span>
+      <span class="lockup__meta">identidade pessoal<br>v2.6.0</span>
     </div>
     <div class="stack" style="gap:var(--sp-4)">
       <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
@@ -766,11 +767,106 @@ if(a)document.documentElement.dataset.accent=a;
   </div>
 </section>
 
-<!-- ===================== 09 camadas e mensagens ===================== -->
+<!-- ===================== 09 gráficos e mapas ===================== -->
 <section class="section">
   <div class="wrap">
     <div class="shead">
       <div class="shead__num">09</div>
+      <h2 class="shead__title">Gráficos e mapas</h2>
+      <p class="shead__note">Cor de série vem de <span class="tok">--series-1..4</span>. A forma do marcador repete a
+      série, então a leitura não depende só de cor.</p>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">coluna e linha · .chart</div>
+    <div class="grid grid--2" style="margin-bottom:var(--sp-6)">
+      <figure class="chart">
+        <div class="chart__head">
+          <h3 class="chart__title">Amostras por grupo</h3>
+          <span class="chart__note">unidade</span>
+        </div>
+        <div class="chart-bars" role="img" aria-label="Quatro grupos, valores 40, 65, 52 e 78.">
+          <div class="chart-bar chart-bar--s1"><div class="chart-bar__fill" style="height:40%"></div></div>
+          <div class="chart-bar chart-bar--s2"><div class="chart-bar__fill" style="height:65%"></div></div>
+          <div class="chart-bar chart-bar--s3"><div class="chart-bar__fill" style="height:52%"></div></div>
+          <div class="chart-bar chart-bar--s4"><div class="chart-bar__fill" style="height:78%"></div></div>
+        </div>
+        <ul class="chart-legend">
+          <li class="chart-legend__item"><span class="marker marker--s1 marker--square"></span>A</li>
+          <li class="chart-legend__item"><span class="marker marker--s2 marker--circle"></span>B</li>
+          <li class="chart-legend__item"><span class="marker marker--s3 marker--triangle"></span>C</li>
+          <li class="chart-legend__item"><span class="marker marker--s4 marker--diamond"></span>D</li>
+        </ul>
+        <figcaption class="chart__foot">Coluna: altura no estilo. Legenda: cor e forma juntas.</figcaption>
+      </figure>
+
+      <figure class="chart">
+        <div class="chart__head">
+          <h3 class="chart__title">Série temporal</h3>
+          <span class="chart__note">linha</span>
+        </div>
+        <svg class="chart-line chart-line--s2" viewBox="0 0 320 130" role="img" aria-label="Linha crescente de janeiro a maio.">
+          <line class="grid" x1="0" y1="30" x2="320" y2="30"/>
+          <line class="grid" x1="0" y1="60" x2="320" y2="60"/>
+          <line class="grid" x1="0" y1="90" x2="320" y2="90"/>
+          <line class="axis" x1="0" y1="115" x2="320" y2="115"/>
+          <path class="area" d="M0 90 L80 72 L160 80 L240 44 L320 54 L320 115 L0 115 Z"/>
+          <path class="line" d="M0 90 L80 72 L160 80 L240 44 L320 54"/>
+          <circle class="dot" cx="0" cy="90" r="3"/>
+          <circle class="dot" cx="80" cy="72" r="3"/>
+          <circle class="dot" cx="160" cy="80" r="3"/>
+          <circle class="dot" cx="240" cy="44" r="3"/>
+          <circle class="dot" cx="320" cy="54" r="3"/>
+          <text class="tick" x="0" y="128">jan</text>
+          <text class="tick" x="80" y="128">fev</text>
+          <text class="tick" x="160" y="128">mar</text>
+          <text class="tick" x="240" y="128">abr</text>
+          <text class="tick" x="300" y="128">mai</text>
+        </svg>
+        <figcaption class="chart__foot">Linha: SVG inline. Área em <span class="tok">--accent-soft</span>, grade em <span class="tok">--line</span>.</figcaption>
+      </figure>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">mapa · .map</div>
+    <figure class="map">
+      <div class="chart__head">
+        <h3 class="chart__title">Densidade por região</h3>
+        <span class="chart__note">quantil</span>
+      </div>
+      <svg viewBox="0 0 320 160" role="img" aria-label="Mapa esquemático com quatro níveis de densidade.">
+        <rect class="map__region map__region--q1" x="4"   y="4"  width="100" height="70" rx="2"/>
+        <rect class="map__region map__region--q3" x="110" y="4"  width="100" height="70" rx="2"/>
+        <rect class="map__region map__region--q4" x="216" y="4"  width="100" height="70" rx="2"/>
+        <rect class="map__region map__region--q2" x="4"   y="80" width="100" height="70" rx="2"/>
+        <rect class="map__region map__region--q4" x="110" y="80" width="100" height="70" rx="2"/>
+        <rect class="map__region map__region--q1" x="216" y="80" width="100" height="70" rx="2"/>
+        <text class="map__label" x="16" y="44">N</text>
+        <text class="map__label" x="122" y="44">L</text>
+        <text class="map__label" x="228" y="44">S</text>
+        <text class="map__label" x="16" y="120">CO</text>
+        <text class="map__label" x="122" y="120">SE</text>
+        <text class="map__label" x="228" y="120">NE</text>
+      </svg>
+      <div class="map-legend">
+        <span>menos</span>
+        <span class="map-legend__ramp">
+          <span class="map-legend__step map-legend__step--q1"></span>
+          <span class="map-legend__step map-legend__step--q2"></span>
+          <span class="map-legend__step map-legend__step--q3"></span>
+          <span class="map-legend__step map-legend__step--q4"></span>
+        </span>
+        <span>mais</span>
+        <span style="margin-left:auto">categórico troca <span class="tok">--q*</span> por <span class="tok">--s*</span></span>
+      </div>
+      <figcaption class="chart__foot">Rampa do mapa: <span class="tok">color-mix</span> do acento sobre a superfície. Sem hex novo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 10 camadas e mensagens ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">10</div>
       <h2 class="shead__title">Card, alerta, diálogo e aviso</h2>
       <p class="shead__note">Quatro peças de mensagem. Gravidade se escreve no rótulo, nunca em cor.</p>
     </div>
@@ -882,7 +978,7 @@ if(a)document.documentElement.dataset.accent=a;
 <section class="section">
   <div class="wrap">
     <div class="shead">
-      <div class="shead__num">10</div>
+      <div class="shead__num">11</div>
       <h2 class="shead__title">Aplicação</h2>
       <p class="shead__note">As peças juntas, num pedaço de produto. O acento aparece em dois pontos e nada
       mais.</p>
@@ -920,7 +1016,7 @@ if(a)document.documentElement.dataset.accent=a;
 <section class="section">
   <div class="wrap">
     <div class="shead">
-      <div class="shead__num">11</div>
+      <div class="shead__num">12</div>
       <h2 class="shead__title">Regras</h2>
       <p class="shead__note">O que o sistema garante e o que ele proíbe, sem exceção declarada.</p>
     </div>
@@ -954,12 +1050,14 @@ if(a)document.documentElement.dataset.accent=a;
 <section class="section">
   <div class="wrap">
     <div class="shead">
-      <div class="shead__num">12</div>
+      <div class="shead__num">13</div>
       <h2 class="shead__title">Versão e pendências</h2>
       <p class="shead__note">O sistema é versionado por mudança de token, não por redesenho de página.</p>
     </div>
 
     <ul class="pend">
+      <li><span>2.6.0</span><span>Entram os componentes de gráfico e de mapa em <span class="tok">graficos.css</span>: coluna, linha, mapa categórico e de calor, legenda com forma além da cor. A seção Gráficos e mapas mostra os exemplos.</span></li>
+      <li><span>2.5.0</span><span>Leitura longa (<span class="tok">prose.css</span>), série de dados <span class="tok">--series-1..4</span>, tema com persistência (<span class="tok">theme.js</span>), bridge Tailwind, folha de impressão, fonte opt-in, kit de marca e CI.</span></li>
       <li><span>2.4.0</span><span>CNPJ alfanumérico aceito na máscara e no dígito: 12 primeiras posições com letra ou dígito, verificadores numéricos, valor ASCII menos 48 no módulo 11. <span class="tok">cpfcnpj</span> troca ao receber letra.</span></li>
       <li><span>2.3.0</span><span>Correções da auditoria de 2026-12-05: borda de controle em 3:1 ou mais, campo em 16 px, alvos de toque em 36 px, acentos alternativos com tom próprio distinto de <span class="tok">--ok</span> e <span class="tok">--danger</span>, agregador <span class="tok">design.css</span>, portão <span class="tok">npm run check</span> e validação de faixa em data e hora.</span></li>
       <li><span>2.2.0</span><span>Toda cor e todo tamanho passam a vir de token: entram <span class="tok">--ok</span>, <span class="tok">--warn</span>, <span class="tok">--danger</span>, <span class="tok">--overlay</span> e oito degraus de fonte. Versão unificada nos três CSS.</span></li>
