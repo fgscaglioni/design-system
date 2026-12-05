@@ -3,7 +3,7 @@
 Identidade pessoal em código. Acromática com uma cor funcional, mobile first, sem dependência.
 Serve a vários projetos com a mesma moldura: site, produtos, documentos.
 
-Versão atual: **2.6.0**.
+Versão atual: **2.7.0**.
 
 ## O que tem aqui
 
@@ -13,6 +13,7 @@ css/base.css          reset, tipografia, link, foco, layout de documento
 css/componentes.css   dezoito peças: campo, máscara, calendário, tabela, card, alerta, diálogo, aviso
 css/prose.css         leitura longa: título, parágrafo, lista, citação, código, tabela, mídia
 css/graficos.css      gráfico (coluna, linha, legenda) e mapa (região, rampa, legenda)
+css/documento.css     documento A4: capa, sumário, seção, página impressa (opt-in)
 css/print.css         folha de impressão (opt-in, media="print")
 css/fonts.css         carregamento de fonte por conveniência (opt-in)
 css/tailwind.css      bridge Tailwind 4: tokens viram utilitários
@@ -20,6 +21,7 @@ css/design.css        agregador: importa tokens, base, componentes e prose
 js/mascaras.js        máscara e dígito verificador (CPF, CNPJ, telefone, data, hora, CEP)
 js/theme.js           tema e acento com persistência e prefers-color-scheme
 assets/               marca: favicon.svg, mark-icon.svg, og-template.svg
+templates/relatorio/  modelo de relatório técnico A4 (HTML + PDF)
 docs/index.html       especificação viva, que importa os CSS
 docs/DESIGN.md        a especificação em texto
 docs/FONTES.md        fontes, normas e método de medição, com evidência por arquivo
@@ -75,9 +77,9 @@ Chaves: `fgscaglioni-theme` e `fgscaglioni-accent`. Sem o script, o atributo no 
 O repositório é um pacote npm privado. Funciona por git, sem publicar no registro:
 
 ```bash
-pnpm add "github:fgscaglioni/design-system#v2.6.0"
+pnpm add "github:fgscaglioni/design-system#v2.7.0"
 # ou
-npm i "github:fgscaglioni/design-system#v2.6.0"
+npm i "github:fgscaglioni/design-system#v2.7.0"
 ```
 
 Importar no CSS da aplicação:
@@ -157,6 +159,26 @@ local e mantenha a mesma lista de pesos.
   `.map__region--q1..q4`, rampa do `--accent` por `color-mix`. Legenda em `.map-legend`.
 
 Os exemplos vivos estão na seção 09 de `docs/index.html`.
+
+### 10. Documento A4 (relatório)
+
+`css/documento.css` (opt-in) monta documento de página: capa, sumário, seção e página impressa. Junte
+`design.css` com `documento.css` e envolva o conteúdo em `<article class="doc">`:
+
+```html
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="documento.css">
+```
+
+Peças: `.doc` (folha), `.doc-cover` + `__brand`, `__eyebrow`, `__title`, `__subtitle`, `__meta`;
+`.doc-toc` + `__num`, `__label`, `__page`; `.doc-section`. Na tela a folha aparece em A4 com moldura de
+1 px. Na impressão a moldura sai, a capa e o sumário quebram página e cada seção começa em página nova.
+
+Exportar PDF: abra `templates/relatorio/relatorio.html`, clique em Exportar PDF e escolha "Salvar como
+PDF" (A4, margens padrão). Números de página saem automáticos em motor com caixa de margem (WeasyPrint,
+Prince); no Chrome, ligue "Cabeçalho e rodapé" no diálogo de impressão.
+
+Modelo pronto em `templates/relatorio/relatorio.html`.
 
 ## Regras que o sistema garante
 

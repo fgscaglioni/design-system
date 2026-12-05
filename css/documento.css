@@ -1,0 +1,175 @@
+/* ============================================================
+   SCAGLIONI · documento.css · v2.7.0
+   Layout de documento A4: capa, sumário, seção, página impressa.
+   Complementa print.css. Opt-in: carregue junto com design.css
+   só em página de documento.
+
+   Uso:
+     <link rel="stylesheet" href="design.css">
+     <link rel="stylesheet" href="documento.css">
+     <article class="doc"> ... </article>
+
+   Cor e tamanho vêm de token. Nada de hex nem font-size literal.
+   Na tela o documento aparece como uma folha A4 com moldura de
+   1 px (sem sombra, regra do sistema). Na impressão a moldura sai,
+   a capa e o sumário ganham quebra de página e cada seção começa
+   em página nova.
+   ============================================================ */
+
+:root {
+  --doc-page-w: 210mm;
+  --doc-page-h: 297mm;
+  --doc-pad: 18mm;
+}
+
+/* ---------- folha ---------- */
+.doc {
+  width: 100%;
+  max-width: var(--doc-page-w);
+  margin-inline: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* ---------- capa ---------- */
+.doc-cover {
+  min-height: var(--doc-page-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  padding: var(--doc-pad);
+  border-bottom: 1px solid var(--line);
+}
+.doc-cover__brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.doc-cover__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 0 0 var(--sp-3);
+}
+.doc-cover__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-display);
+  color: var(--text);
+  margin: 0;
+  text-wrap: balance;
+}
+.doc-cover__subtitle {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--text-2);
+  max-width: var(--measure);
+  margin: var(--sp-4) 0 0;
+}
+.doc-cover__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-6);
+  margin: 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+.doc-meta__k {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 0;
+}
+.doc-meta__v { margin: var(--sp-1) 0 0; color: var(--text); font-weight: 500; }
+
+/* ---------- sumário ---------- */
+.doc-toc { padding: var(--doc-pad); border-bottom: 1px solid var(--line); }
+.doc-toc__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--sp-4);
+}
+.doc-toc ol { list-style: none; margin: 0; padding: 0; max-width: none; }
+.doc-toc li { border-bottom: 1px dotted var(--line); }
+.doc-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  color: var(--text-2);
+  text-decoration: none;
+  border: 0;
+}
+.doc-toc a:hover { color: var(--text); }
+.doc-toc__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+  min-width: 2.5em;
+}
+.doc-toc__label { flex: 1 1 auto; }
+.doc-toc__page {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+}
+
+/* ---------- seção ---------- */
+.doc-section { padding: var(--doc-pad); }
+.doc-section + .doc-section { border-top: 1px solid var(--line); }
+
+/* ---------- tela ---------- */
+@media screen {
+  .doc + .doc { margin-top: var(--sp-6); }
+}
+
+/* ---------- impressão ---------- */
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm;
+}
+@page :first {
+  margin: var(--doc-pad);
+}
+/* número de página: só motores que suportam caixa de margem
+   (WeasyPrint, Prince). No Chrome, ligue "Cabeçalho e rodapé"
+   no diálogo de impressão. */
+@page {
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+}
+
+@media print {
+  .doc {
+    max-width: none;
+    width: auto;
+    border: 0;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .doc-cover { min-height: auto; border-bottom: 0; break-after: page; }
+  .doc-cover__title { font-size: var(--fs-2xl); }
+  .doc-toc { border-bottom: 0; break-after: page; }
+  .doc-section { padding: 0; border-top: 0; }
+  .doc-section { break-before: page; }
+  .doc-section:first-of-type { break-before: auto; }
+  .no-print { display: none !important; }
+}

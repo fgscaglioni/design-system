@@ -2,6 +2,16 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.7.0] — 2026-12-05
+
+### Adicionado
+- `css/documento.css`: documento A4 (opt-in). `.doc` (folha), `.doc-cover` com marca, título, subtítulo e metadados, `.doc-toc` com líder pontilhado e `.doc-section`. Na tela, folha A4 com moldura de 1 px; na impressão, moldura fora, capa e sumário com quebra de página e cada seção em página nova. `@page` A4 com número de página por caixa de margem onde o motor suporta.
+- `templates/relatorio/relatorio.html`: modelo de relatório técnico com capa, sumário, objetivo, método (tabela), resultados (gráfico) e conclusão. Botão de exportar PDF.
+- `package.json` expõe `./css/documento` e inclui `templates` em `files`.
+
+### Alterado
+- `documento.css` entra no portão de literais; toda cor e todo tamanho vêm de token.
+
 ## [2.6.0] — 2026-12-05
 
 ### Adicionado
