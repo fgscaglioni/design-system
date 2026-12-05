@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · layout.css · v2.8.0
+   SCAGLIONI · layout.css · v2.8.1
    Casca de página: container, barra, menu, abas, shell, auth,
    landing e app com barra inferior. Opt-in, junto de design.css.
 
@@ -138,7 +138,12 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
 }
+/* Ação primária de autenticação ocupa a largura do cartão. */
+.auth__card .form__actions .btn { width: 100%; justify-content: center; }
 .auth__brand {
   font-family: var(--font-display);
   font-size: var(--fs-lg);

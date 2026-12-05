@@ -3,7 +3,7 @@
 Identidade pessoal em código. Acromática com uma cor funcional, mobile first, sem dependência.
 Serve a vários projetos com a mesma moldura: site, produtos, documentos.
 
-Versão atual: **2.8.0**.
+Versão atual: **2.8.1**.
 
 ## O que tem aqui
 
@@ -80,9 +80,9 @@ Chaves: `fgscaglioni-theme` e `fgscaglioni-accent`. Sem o script, o atributo no 
 O repositório é um pacote npm privado. Funciona por git, sem publicar no registro:
 
 ```bash
-pnpm add "github:fgscaglioni/design-system#v2.8.0"
+pnpm add "github:fgscaglioni/design-system#v2.8.1"
 # ou
-npm i "github:fgscaglioni/design-system#v2.8.0"
+npm i "github:fgscaglioni/design-system#v2.8.1"
 ```
 
 Importar no CSS da aplicação:

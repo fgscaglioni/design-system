@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fgscaglioni · sistema 2.4</title>
+<title>fgscaglioni · sistema 2.8.1</title>
 <script>
 (function(){try{
 var t=localStorage.getItem('fgscaglioni-theme');
@@ -20,6 +20,7 @@ if(a)document.documentElement.dataset.accent=a;
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/componentes.css">
 <link rel="stylesheet" href="../css/graficos.css">
+<link rel="stylesheet" href="../css/layout.css">
 <style>
 /* apenas a apresentação desta especificação. Não faz parte do sistema. */
 .code{
@@ -80,7 +81,7 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="lockup">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
-      <span class="lockup__meta">identidade pessoal<br>v2.8.0</span>
+      <span class="lockup__meta">identidade pessoal<br>v2.8.1</span>
     </div>
     <div class="stack" style="gap:var(--sp-4)">
       <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
@@ -1012,11 +1013,92 @@ if(a)document.documentElement.dataset.accent=a;
   </div>
 </section>
 
-<!-- ===================== 07 regras ===================== -->
+<!-- ===================== 12 layout e autenticação ===================== -->
 <section class="section">
   <div class="wrap">
     <div class="shead">
       <div class="shead__num">12</div>
+      <h2 class="shead__title">Layout, menu e autenticação</h2>
+      <p class="shead__note">Casca de página: barra, menu, abas, cartão de acesso e barra inferior.
+      O estado ativo usa o acento no filete.</p>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">barra e menu · .appbar, .nav</div>
+    <div class="panel" style="padding:0;overflow:hidden;margin-bottom:var(--sp-6)">
+      <header class="appbar" style="position:static">
+        <a class="appbar__brand" href="#">fgscaglioni</a>
+        <span class="appbar__spacer"></span>
+        <nav class="nav" aria-label="Exemplo de menu">
+          <a class="nav__link" aria-current="page" href="#">Início</a>
+          <a class="nav__link" href="#">Produto</a>
+          <a class="nav__link" href="#">Docs</a>
+        </nav>
+      </header>
+    </div>
+
+    <div class="mono" style="margin-bottom:var(--sp-3)">abas · .tabs</div>
+    <div class="tabs" role="tablist" style="margin-bottom:var(--sp-6)">
+      <button class="tab" role="tab" aria-selected="true">Visão geral</button>
+      <button class="tab" role="tab" aria-selected="false">Métricas</button>
+      <button class="tab" role="tab" aria-selected="false">Relatórios</button>
+    </div>
+
+    <div class="grid grid--2">
+      <div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">cartão de acesso · .auth__card</div>
+        <form class="auth__card" onsubmit="return false" style="max-width:360px;margin:0">
+          <a class="auth__brand" href="#">fgscaglioni</a>
+          <h3 class="auth__title" style="font-size:var(--fs-h3);margin:var(--sp-3) 0 0">Entrar</h3>
+          <div class="field">
+            <label class="field__label" for="d-email">E-mail</label>
+            <input class="field__input" id="d-email" type="email" placeholder="voce@exemplo.com">
+          </div>
+          <div class="field">
+            <label class="field__label" for="d-senha">Senha</label>
+            <input class="field__input" id="d-senha" type="password" placeholder="••••••••">
+          </div>
+          <div class="check">
+            <input type="checkbox" id="d-lembrar">
+            <label class="check__label" for="d-lembrar">Lembrar de mim</label>
+          </div>
+          <div class="form__actions"><button class="btn" type="submit">Entrar</button></div>
+        </form>
+      </div>
+      <div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">barra inferior · .tabbar</div>
+        <nav class="tabbar" aria-label="Exemplo de barra" style="position:static;max-width:360px;border:1px solid var(--line);border-radius:var(--r)">
+          <a class="tabbar__item" href="#" aria-current="page">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            Início
+          </a>
+          <a class="tabbar__item" href="#">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+            Atividade
+          </a>
+          <a class="tabbar__item" href="#">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/></svg>
+            Carteira
+          </a>
+          <a class="tabbar__item" href="#">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            Perfil
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:var(--sp-6)">Páginas completas em <span class="tok">examples/</span>:
+    <a href="../examples/landing.html">landing</a>, <a href="../examples/login.html">login</a>,
+    <a href="../examples/register.html">register</a>, <a href="../examples/dashboard.html">dashboard</a>,
+    <a href="../examples/app-mobile.html">app mobile</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== 13 regras ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">13</div>
       <h2 class="shead__title">Regras</h2>
       <p class="shead__note">O que o sistema garante e o que ele proíbe, sem exceção declarada.</p>
     </div>
@@ -1050,12 +1132,13 @@ if(a)document.documentElement.dataset.accent=a;
 <section class="section">
   <div class="wrap">
     <div class="shead">
-      <div class="shead__num">13</div>
+      <div class="shead__num">14</div>
       <h2 class="shead__title">Versão e pendências</h2>
       <p class="shead__note">O sistema é versionado por mudança de token, não por redesenho de página.</p>
     </div>
 
     <ul class="pend">
+      <li><span>2.8.1</span><span>Corrige o cartão de autenticação para coluna única (campo e botão na largura do cartão) e adiciona a seção Layout, menu e autenticação à especificação.</span></li>
       <li><span>2.8.0</span><span>Entra <span class="tok">layout.css</span>: container, barra, menu, abas, shell, autenticação, landing e app com barra inferior. E as páginas de exemplo em <span class="tok">examples/</span>: landing, login, register, dashboard e app mobile por abas.</span></li>
       <li><span>2.7.0</span><span>Entra <span class="tok">documento.css</span>: documento A4 com capa, sumário, seção e página impressa, mais o modelo <span class="tok">templates/relatorio/relatorio.html</span>. Exporta PDF pelo navegador.</span></li>
       <li><span>2.6.0</span><span>Entram os componentes de gráfico e de mapa em <span class="tok">graficos.css</span>: coluna, linha, mapa categórico e de calor, legenda com forma além da cor. A seção Gráficos e mapas mostra os exemplos.</span></li>
@@ -1081,7 +1164,7 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="lockup">
       <span class="wordmark wordmark--sm">fgscaglioni</span>
       <span class="lockup__sep" style="height:12px"></span>
-      <span class="lockup__meta">sistema 2.4.0</span>
+      <span class="lockup__meta">sistema 2.8.1</span>
     </div>
     <span class="mono">página que consome o sistema, não o redefine</span>
   </div>

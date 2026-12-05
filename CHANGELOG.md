@@ -2,6 +2,15 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.8.1] — 2026-12-05
+
+### Corrigido
+- `.auth__card` deixa de herdar a grade de duas colunas de `.form` e passa a coluna única (flex), com campo e botão na largura do cartão. Antes, em `login` e `register`, e-mail, senha e botão se intercalavam em duas colunas a partir de 640 px.
+- `examples/login.html` e `examples/register.html` não usam mais a classe `.form` no cartão de acesso.
+
+### Adicionado
+- Seção 12 "Layout, menu e autenticação" na especificação viva (`docs/index.html`): barra e menu, abas, cartão de acesso e barra inferior, com links para as páginas de exemplo.
+
 ## [2.8.0] — 2026-12-05
 
 ### Adicionado
