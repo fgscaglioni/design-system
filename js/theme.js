@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · theme.js · v2.9.0
+   SCAGLIONI · theme.js
    Tema e acento com persistência e detecção de preferência.
    Sem dependência. Roda antes da primeira pintura quando carregado
    de forma síncrona no <head>, antes dos CSS.
