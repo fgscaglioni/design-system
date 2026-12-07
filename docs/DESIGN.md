@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.8.1
+# fgscaglioni · sistema de design 2.9.0
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -168,6 +168,7 @@ Foco: anel de `--focus-w: 2px` com `--focus-o: 2px`.
 | legenda de gráfico | `.chart-legend` + `.marker` | cor `--s1..s4`, forma `--square`, `--circle`, `--triangle`, `--diamond` |
 | mapa | `.map` + `.map__region`, `.map__label`, `.map-legend` + `__step` | categórico `--s1..s4`, calor `--q1..q4` |
 | documento | `.doc`, `.doc-cover` + `__brand`, `__eyebrow`, `__title`, `__subtitle`, `__meta`; `.doc-toc`; `.doc-section` | A4, capa, sumário, seção |
+| link de conteúdo | `.link-plain` (base.css) | na cor de texto, acento no hover |
 | casca | `.container`, `.appbar`, `.nav` + `__link`, `.shell` + `.sidenav`, `.site-footer` | ativo por `aria-current="page"` |
 | abas | `.tabs` + `.tab` | ativo por `aria-selected="true"` |
 | autenticação | `.auth` + `__card`, `__brand`, `__title`, `__lead`, `__foot` | login, registro |
@@ -178,9 +179,22 @@ Foco: anel de `--focus-w: 2px` com `--focus-o: 2px`.
 
 `.prose` é o contêiner de artigo. Uma medida (`--measure-read`), uma entrelinha (`--lh-read`) e
 hierarquia com o resto do sistema: título em display, parágrafo em corpo, lista com marcador de
-`--text-3`. Cor de texto e de fundo vêm de token. Bloco de código usa `--sunken` e aceita realce de
+`--text-3`. Dentro do artigo o subtítulo sobe um degrau — h2 28 px, h3 24 px (`--fs-xl`), h4 18 px —
+porque `--fs-h3` (16 px) é tamanho de título de interface e ficaria menor que o corpo de 17 px. O
+ritmo entre blocos vale para parágrafo, lista, código, citação, tabela e figura, não só para
+título: as regras que zeram `margin` nesses elementos têm a mesma especificidade do seletor de
+ritmo e o repetem no fim do arquivo. Cor de texto e de fundo vêm de token. Bloco de código usa `--sunken` e aceita realce de
 sintaxe por custom property (`--code-fg`, `--code-bg`), então Shiki e Prism aplicam cor sem hex no CSS
 do sistema. Tabela dentro de artigo herda a linha de 1 px e o cabeçalho em `--text`.
+
+## Impressão
+
+`print.css` é opt-in (`media="print"`). Na folha os tokens de cor são remapeados para as cores de
+sistema: `--bg`, `--surface` e `--sunken` viram `Canvas`, `--text*` viram `CanvasText`, `--line*`
+viram `GrayText`. Papel não tem tema escuro, e sem o remapeamento quem imprime a partir do escuro
+leva texto cinza-claro para a folha branca. Some na folha só a casca de fora (`body > header`,
+`body > nav`, `body > footer`, `[role="banner"]`): um `header` genérico apagaria também o cabeçalho
+do artigo. Link sai por extenso, bloco que não se parte fica inteiro, `--fs-print` assume o corpo.
 
 ## Série de dados
 
@@ -314,6 +328,10 @@ tabela de contraste atualizada no mesmo commit.
 - `2.8.0` acrescenta `layout.css`: container, barra superior, menu horizontal e lateral, abas, shell,
   autenticação, landing e app com barra inferior. Entram as páginas de exemplo em `examples/`:
   landing, login, register, dashboard e app mobile com navegação por abas.
+- `2.9.0` corrige o consumidor real de novo: ritmo do `.prose` (parágrafo, lista e código colados
+  depois de um bloco), h3/h4 da leitura acima do corpo, impressão remapeando os tokens para as cores
+  de sistema e escondendo só a casca de fora. Entra `.link-plain`, para link que carrega conteúdo
+  (título, nome de tecnologia) não sair na cor de acento.
 
 ## Pendências
 

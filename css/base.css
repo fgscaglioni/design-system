@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · base.css · v2.8.1
+   SCAGLIONI · base.css · v2.9.0
    Reset, tipografia, layout de documento e link.
    Depende de tokens.css.
    ============================================================ */
@@ -121,6 +121,16 @@ a {
 }
 a:hover { border-bottom-color: var(--accent); }
 a:visited { border-bottom-color: color-mix(in srgb, var(--text-3) 40%, transparent); }
+
+/* Link que carrega conteúdo, não convite: título de item, nome de tecnologia,
+   item de lista. Fica na cor de texto e o acento só aparece no hover, senão
+   todo título de página vira link azul. Acento é do link que o leitor segue. */
+.link-plain,
+a.link-plain {
+  color: var(--text);
+  border-bottom: 0;
+}
+.link-plain:hover { color: var(--accent); }
 
 /* ---------- foco e seleção ---------- */
 :focus-visible {

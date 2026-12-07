@@ -2,6 +2,18 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.9.0] — 2026-12-07
+
+### Corrigido
+- Ritmo do `.prose`: `.prose p`, `ul/ol`, `pre`, `blockquote` e as regras de tabela e figura zeram `margin` com especificidade (0,1,1) e venciam o seletor de ritmo `.prose > * + *` (0,1,0). Parágrafo, lista e bloco de código logo depois de um bloco saíam colados nele. O respiro passa a ser declarado com a mesma especificidade, depois das regras de margem.
+- Hierarquia de leitura: `.prose h3` usava `--fs-h3` (16 px) e ficava menor que o corpo (17 px). Agora h3 é `--fs-xl` (24 px) e h4 é `--fs-lg` (18 px), mantendo h2 em 28 px.
+- Impressão a partir do tema escuro: `print.css` trocava `html/body` para `Canvas`/`CanvasText`, mas os elementos que leem `--text-*` continuavam com as cores do tema escuro e saíam cinza-claro sobre a folha branca. Os tokens passam a ser remapeados dentro de `@media print`.
+- Impressão escondia todo `header`, inclusive o cabeçalho do artigo. A regra passa a valer só para a casca de fora (`body > header`, `body > nav`, `body > footer`, `[role="banner"]`).
+- `js/theme.js` trazia a sequência de fechamento de `<script>` dentro do comentário de uso, o que quebra a página de quem injeta o arquivo inline (build que importa o arquivo como texto). O comentário foi reescrito e o contrato de escape ficou documentado.
+
+### Adicionado
+- `.link-plain` em `base.css`: link que carrega conteúdo (título de item, nome de tecnologia) fica na cor de texto, com acento no hover. Antes, todo link herdava o acento do `a` global e título virava link azul.
+
 ## [2.8.1] — 2026-12-05
 
 ### Corrigido
