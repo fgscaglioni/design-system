@@ -320,6 +320,6 @@ tabela de contraste atualizada no mesmo commit.
 1. Acento oficial: hoje `tinta`.
 2. Família oficial: hoje Inter Tight + Inter + JetBrains Mono. Source Sans 3 e Geist continuam
    candidatas, e trocar significa mexer em três variáveis.
-3. Distribuição: pacote privado por git com agregador `design.css`. Publicar em registro quando houver um segundo consumidor fora dos projetos pessoais.
+3. Distribuição: repositório público para leitura, com licença de uso restrito e agregador `design.css`. O pacote não vai ao registro npm.
 4. Registro de marca: decisão pessoal, sem empresa envolvida. Se acontecer, é em nome de pessoa física,
    classes 09 e 42.

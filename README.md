@@ -77,7 +77,8 @@ Chaves: `fgscaglioni-theme` e `fgscaglioni-accent`. Sem o script, o atributo no 
 
 ### 2. Instalar como pacote
 
-O repositório é um pacote npm privado. Funciona por git, sem publicar no registro:
+O repositório é público para leitura. O pacote não é publicado no registro npm; a instalação por git
+serve aos meus projetos, sob a licença de uso restrito (ver `LICENSE`).
 
 ```bash
 pnpm add "github:fgscaglioni/design-system#v2.8.1"
@@ -229,6 +230,6 @@ Fontes, normas e método de medição, com evidência por arquivo, estão em `do
 
 ## Licença
 
-Sem licença aberta. Código e marca são pessoais e todos os direitos são reservados. O sistema é feito
-para os meus projetos, não para distribuição. Se um dia fizer sentido abrir, a decisão vem com uma
-licença escrita e um commit marcado, não por omissão.
+Uso restrito. Código e marca são pessoais e todos os direitos são reservados. O repositório é público
+apenas para leitura e referência; copiar, modificar, distribuir ou usar, no todo ou em parte, exige
+autorização prévia e escrita do autor. O texto completo está em `LICENSE`.
