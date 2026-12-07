@@ -22,12 +22,10 @@ if(a)document.documentElement.dataset.accent=a;
 <link rel="stylesheet" href="../css/graficos.css">
 <link rel="stylesheet" href="../css/layout.css">
 <style>
-/* apenas a apresentação desta especificação. Não faz parte do sistema. */
-.code{
-  font-family:var(--font-mono);font-size:.75rem;line-height:1.7;color:var(--text-2);
+/* ---- apresentação desta especificação; não faz parte do sistema ---- */
+.code{font-family:var(--font-mono);font-size:.75rem;line-height:1.7;color:var(--text-2);
   background:var(--sunken);border:1px solid var(--line);border-radius:var(--r);
-  padding:var(--sp-4);overflow-x:auto;margin:0 0 var(--sp-4);
-}
+  padding:var(--sp-4);overflow-x:auto;margin:0 0 var(--sp-4)}
 .code b{color:var(--text);font-weight:500}
 .sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
 @media(min-width:900px){.sw-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -36,8 +34,7 @@ if(a)document.documentElement.dataset.accent=a;
 .swatch__meta{display:flex;justify-content:space-between;gap:6px;padding:6px var(--sp-2);
   font-family:var(--font-mono);font-size:.625rem;letter-spacing:.04em;color:var(--text-3)}
 .swatch__meta b{color:var(--text);font-weight:500}
-.spec-row{border-top:1px solid var(--line);padding:var(--sp-4) 0;
-  display:grid;grid-template-columns:1fr;gap:var(--sp-2)}
+.spec-row{border-top:1px solid var(--line);padding:var(--sp-4) 0;display:grid;grid-template-columns:1fr;gap:var(--sp-2)}
 @media(min-width:640px){.spec-row{grid-template-columns:9rem 1fr;gap:var(--sp-5);align-items:baseline}}
 .spec-row__key{font-family:var(--font-mono);font-size:var(--fs-mono);letter-spacing:.05em;
   text-transform:uppercase;color:var(--text-3);line-height:1.7}
@@ -49,64 +46,226 @@ if(a)document.documentElement.dataset.accent=a;
 .dodont li{font-size:var(--fs-sm);line-height:1.6}
 .pend{list-style:none;padding:0;margin:0}
 .pend li{display:flex;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)}
-.pend li span:first-child{font-family:var(--font-mono);font-size:var(--fs-mono);color:var(--text-4);flex:0 0 1.5rem}
+.pend li span:first-child{font-family:var(--font-mono);font-size:var(--fs-mono);color:var(--text-4);flex:0 0 4rem}
 
 /* tabela de contraste: lista em telas estreitas, tabela a partir de 640 px */
 @media (max-width: 639px) {
   #ctable thead { display: none; }
   #ctable, #ctable tbody { display: block; }
-  #ctable tr {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px var(--sp-3);
-    padding: var(--sp-3) 0;
-    border-bottom: 1px solid var(--line);
-  }
-  #ctable td { border: 0; padding: 0; }
-  #ctable td:nth-child(1) { grid-column: 1; grid-row: 1; }
-  #ctable td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: var(--fs-xs); color: var(--text-3); }
-  #ctable td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
-  /* no celular vale a norma (AAA/AA), não o registro interno */
-  #ctable td:nth-child(4) { display: none; }
-  #ctable td:nth-child(6) { display: none; }
-  #ctable td:nth-child(5) { grid-column: 2; grid-row: 2; justify-self: end; }
+  #ctable tr { display:grid; grid-template-columns:1fr auto; gap:2px var(--sp-3);
+    padding:var(--sp-3) 0; border-bottom:1px solid var(--line); }
+  #ctable td { border:0; padding:0; }
+  #ctable td:nth-child(1){grid-column:1;grid-row:1}
+  #ctable td:nth-child(2){grid-column:1;grid-row:2;font-size:var(--fs-xs);color:var(--text-3)}
+  #ctable td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+  #ctable td:nth-child(4){display:none}
+  #ctable td:nth-child(6){display:none}
+  #ctable td:nth-child(5){grid-column:2;grid-row:2;justify-self:end}
 }
+
+/* ---- casca da especificação ---- */
+[hidden]{display:none !important}
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);padding:var(--sp-2) var(--sp-3);z-index:60}
+.skip:focus{left:var(--sp-3);top:var(--sp-3)}
+.spec-top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.spec-top__in{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;
+  max-width:1360px;margin:0 auto;padding:var(--sp-3) var(--gutter)}
+.spec-top a.lockup{border:0}
+.spec-search{position:relative;flex:1 1 180px;min-width:140px;max-width:320px}
+.spec-search input{width:100%;height:34px;padding:0 var(--sp-3);font-family:var(--font-body);
+  font-size:var(--fs-sm);color:var(--text);background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:var(--r)}
+.spec-search input::placeholder{color:var(--text-4)}
+.spec-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.spec-search__count{position:absolute;right:var(--sp-2);top:9px;color:var(--text-4);pointer-events:none}
+.spec-top__controls{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.spec-ctl{display:none}
+@media(min-width:1000px){.spec-ctl{display:inline}}
+.spec-navbtn{display:none}
+@media(max-width:999px){.spec-navbtn{display:inline-flex}
+  .spec-top{position:static}
+  .spec-top__in{padding-block:var(--sp-3)} }
+
+.spec-shell{display:grid;grid-template-columns:1fr;max-width:1360px;margin:0 auto;
+  padding-inline:var(--gutter)}
+@media(min-width:1000px){
+  .spec-shell{grid-template-columns:220px minmax(0,1fr);gap:var(--sp-7)}
+}
+
+.spec-nav{padding-block:var(--sp-5) var(--sp-8);
+  scrollbar-width:thin;scrollbar-color:transparent transparent}
+.spec-nav:hover{scrollbar-color:var(--line-strong) transparent}
+.spec-nav::-webkit-scrollbar{width:8px}
+.spec-nav::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:var(--r)}
+.spec-nav::-webkit-scrollbar-track{background:transparent}
+.spec-nav__group{margin-bottom:var(--sp-4)}
+.spec-nav__label{display:block;font-family:var(--font-mono);font-size:var(--fs-mono);
+  letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--text-3);
+  padding:0 0 var(--sp-2) var(--sp-3);margin:0}
+.spec-nav__sub{margin:0}
+.spec-nav__sub .spec-nav__label{color:var(--text-4);padding-left:var(--sp-3);padding-top:var(--sp-2)}
+.spec-nav a{display:block;padding:4px 0 4px var(--sp-3);font-size:var(--fs-sm);color:var(--text-2);
+  border:0;border-left:2px solid transparent;line-height:1.45}
+.spec-nav a:hover{color:var(--text);border-left-color:var(--line-strong)}
+.spec-nav a.is-active{color:var(--text);border-left-color:var(--accent)}
+.spec-nav__empty{padding:0 var(--sp-3);color:var(--text-4)}
+@media(min-width:1000px){
+  .spec-nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+    padding-top:76px;padding-bottom:var(--sp-6)}
+}
+@media(max-width:999px){
+  .spec-nav{display:none;border-bottom:1px solid var(--line);padding-block:var(--sp-3)}
+  .spec-nav.is-open{display:block}
+}
+
+.spec-main{padding-block:var(--sp-5) var(--sp-8);min-width:0}
+.spec-hero{padding-block:var(--sp-6) var(--sp-5);border-bottom:1px solid var(--line)}
+.spec-hero .stack{margin-top:var(--sp-4)}
+.spec-hero .display{margin:var(--sp-2) 0 var(--sp-3)}
+
+.group{padding-top:var(--sp-6);border-top:1px solid var(--line);margin-top:var(--sp-7)}
+.group:first-of-type{border-top:0;margin-top:0}
+.group__head{margin-bottom:var(--sp-5)}
+.group__head h2{margin:var(--sp-1) 0 var(--sp-2)}
+.group__note{font-size:var(--fs-sm);color:var(--text-3);max-width:56ch;margin:0}
+
+.subhead{margin:var(--sp-6) 0 0;padding-top:var(--sp-4);border-top:1px solid var(--line);
+  letter-spacing:var(--tr-label)}
+.group__head + .subhead{border-top:0;padding-top:0;margin-top:0}
+
+.entry{padding-block:var(--sp-5);border-top:1px solid var(--line);scroll-margin-top:84px}
+.subhead + .entry{border-top:0}
+.entry:first-of-type{border-top:0}
+.entry__head{display:grid;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.entry__title{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap;margin:0}
+.entry__class{font-family:var(--font-mono);font-size:var(--fs-mono);font-weight:400;
+  letter-spacing:0;color:var(--text-3)}
+.entry__note{font-size:var(--fs-sm);color:var(--text-3);max-width:56ch;margin:0;line-height:1.55}
+
+.contract{margin-top:var(--sp-4);border:1px solid var(--line);border-radius:var(--r)}
+.contract > summary{cursor:pointer;padding:var(--sp-2) var(--sp-3);
+  font-family:var(--font-mono);font-size:var(--fs-mono);letter-spacing:var(--tr-label);
+  text-transform:uppercase;color:var(--text-3);list-style:none}
+.contract > summary::-webkit-details-marker{display:none}
+.contract > summary::after{content:" +";letter-spacing:0}
+.contract[open] > summary::after{content:" −"}
+.contract > summary:hover{color:var(--text)}
+.contract__body{padding:0 var(--sp-3) var(--sp-2)}
+.contract .table td{border-bottom:0;padding-block:var(--sp-2)}
+.contract .table td:first-child{width:7.5rem;font-family:var(--font-mono);font-size:var(--fs-mono);
+  text-transform:uppercase;letter-spacing:var(--tr-label);color:var(--text-3)}
+[id]{scroll-margin-top:84px}
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">ir para o conteúdo</a>
 
-<!-- ===================== cabeçalho ===================== -->
-<header class="wrap" style="padding-top:var(--sp-6);padding-bottom:var(--sp-5)">
-  <div class="row-between" style="margin-bottom:var(--sp-5)">
-    <div class="lockup">
+<header class="spec-top">
+  <div class="spec-top__in">
+    <a class="lockup" href="#topo" aria-label="fgscaglioni, sistema 2.8.1">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
       <span class="lockup__meta">identidade pessoal<br>v2.8.1</span>
+    </a>
+    <div class="spec-search">
+      <input id="q" type="search" placeholder="filtrar o sumário" aria-label="Filtrar o sumário" autocomplete="off" spellcheck="false">
+      <span class="spec-search__count mono" id="qcount" aria-live="polite"></span>
     </div>
-    <div class="stack" style="gap:var(--sp-4)">
-      <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
-        <span class="mono">tema</span>
-        <span class="seg" id="segTheme">
-          <button class="seg__btn" data-v="light" aria-pressed="true">claro</button>
-          <button class="seg__btn" data-v="dark" aria-pressed="false">escuro</button>
-        </span>
+    <div class="spec-top__controls">
+      <span class="mono spec-ctl">tema</span>
+      <span class="seg" id="segTheme" aria-label="Tema">
+        <button class="seg__btn" data-v="light" aria-pressed="true">claro</button>
+        <button class="seg__btn" data-v="dark" aria-pressed="false">escuro</button>
       </span>
-      <span class="stack" style="gap:var(--sp-2);flex-wrap:nowrap">
-        <span class="mono">acento</span>
-        <span class="seg" id="segAccent">
-          <button class="seg__btn" data-v="tinta" aria-pressed="true">tinta</button>
-          <button class="seg__btn" data-v="brasa" aria-pressed="false">brasa</button>
-          <button class="seg__btn" data-v="verde" aria-pressed="false">verde</button>
-          <button class="seg__btn" data-v="grafite" aria-pressed="false">grafite</button>
-        </span>
+      <span class="mono spec-ctl">acento</span>
+      <span class="seg" id="segAccent" aria-label="Acento">
+        <button class="seg__btn" data-v="tinta" aria-pressed="true">tinta</button>
+        <button class="seg__btn" data-v="brasa" aria-pressed="false">brasa</button>
+        <button class="seg__btn" data-v="verde" aria-pressed="false">verde</button>
+        <button class="seg__btn" data-v="grafite" aria-pressed="false">grafite</button>
       </span>
+      <button class="btn btn--quiet spec-navbtn" id="navBtn" aria-expanded="false" aria-controls="nav">sumário</button>
     </div>
   </div>
+</header>
 
-  <h1 class="display" style="margin-bottom:var(--sp-4)">Sistema de design</h1>
-  <p class="lead">Identidade pessoal acromática com uma cor funcional. Os arquivos desta pasta são a fonte de
-  verdade. Esta página não define cor, espaço nem tipo: ela importa o sistema e mostra o que ele entrega.</p>
-  <div class="stack" style="margin-top:var(--sp-4)">
+<div class="spec-shell">
+<aside class="spec-nav" id="nav" aria-label="Sumário da especificação">
+<nav>
+<div class="spec-nav__group"><p class="spec-nav__label">Começar</p>
+<a href="#instalacao" data-kw="Instalação design.css · mascaras.js começar ">Instalação</a>
+<a href="#tema" data-kw="Tema e acento data-theme · data-accent começar ">Tema e acento</a>
+</div>
+<div class="spec-nav__group"><p class="spec-nav__label">Fundamentos</p>
+<a href="#cor" data-kw="Cor --bg · --surface · --text-* · --accent fundamentos ">Cor</a>
+<a href="#tipografia" data-kw="Tipografia --font-display · --font-body · --font-mono fundamentos ">Tipografia</a>
+<a href="#espaco" data-kw="Espaço, forma e movimento --sp-1..8 · --r · --dur fundamentos ">Espaço, forma e movimento</a>
+<a href="#foco" data-kw="Foco e toque :focus-visible · 36 px / 40 px fundamentos ">Foco e toque</a>
+</div>
+<div class="spec-nav__group"><p class="spec-nav__label">Componentes</p>
+<div class="spec-nav__sub"><p class="spec-nav__label">ação</p>
+<a href="#botao" data-kw="Botão .btn componentes ação">Botão</a>
+<a href="#segmentado" data-kw="Segmentado .seg componentes ação">Segmentado</a>
+<a href="#abas" data-kw="Abas .tabs componentes ação">Abas</a>
+</div>
+<div class="spec-nav__sub"><p class="spec-nav__label">entrada</p>
+<a href="#campo" data-kw="Campo, seleção e área de texto .field componentes entrada">Campo</a>
+<a href="#erro" data-kw="Estado de erro .field--error componentes entrada">Estado de erro</a>
+<a href="#mascara" data-kw="Máscara e validação data-mask · data-validate componentes entrada">Máscara e validação</a>
+<a href="#grupo" data-kw="Grupo de campo .input-group componentes entrada">Grupo de campo</a>
+<a href="#check" data-kw="Caixa de marcação e escolha única .check componentes entrada">Caixa de seleção</a>
+<a href="#calendario" data-kw="Calendário .datepicker componentes entrada">Calendário</a>
+<a href="#datahora" data-kw="Data e hora digitadas data-mask="data" · "hora" componentes entrada">Data e hora</a>
+</div>
+<div class="spec-nav__sub"><p class="spec-nav__label">dados</p>
+<a href="#tabela" data-kw="Tabela .table componentes dados">Tabela</a>
+<a href="#grafico" data-kw="Gráfico .chart componentes dados">Gráfico</a>
+<a href="#mapa" data-kw="Mapa .map componentes dados">Mapa</a>
+<a href="#metrica" data-kw="Card de métrica .card componentes dados">Card de métrica</a>
+</div>
+<div class="spec-nav__sub"><p class="spec-nav__label">feedback</p>
+<a href="#tag" data-kw="Etiqueta .tag componentes feedback">Etiqueta</a>
+<a href="#badge" data-kw="Selo .badge componentes feedback">Selo</a>
+<a href="#note" data-kw="Aviso .note componentes feedback">Aviso</a>
+<a href="#alerta" data-kw="Alerta .alert componentes feedback">Alerta</a>
+<a href="#dialogo" data-kw="Diálogo .dialog componentes feedback">Diálogo</a>
+<a href="#toast" data-kw="Aviso passageiro .toast componentes feedback">Aviso passageiro</a>
+<a href="#skeleton" data-kw="Esqueleto .skeleton componentes feedback">Esqueleto</a>
+</div>
+<div class="spec-nav__sub"><p class="spec-nav__label">marca</p>
+<a href="#marca" data-kw="Assinatura .wordmark · .lockup componentes marca">Assinatura</a>
+</div>
+<div class="spec-nav__sub"><p class="spec-nav__label">navegação</p>
+<a href="#appbar" data-kw="Barra e menu .appbar · .nav componentes navegação">Barra e menu</a>
+<a href="#tabbar" data-kw="Barra inferior .tabbar componentes navegação">Barra inferior</a>
+</div>
+</div>
+<div class="spec-nav__group"><p class="spec-nav__label">Padrões</p>
+<a href="#form-completo" data-kw="Formulário completo .form padrões ">Formulário</a>
+<a href="#auth" data-kw="Autenticação .auth__card padrões ">Autenticação</a>
+<a href="#aplicacao" data-kw="Aplicação composição padrões ">Aplicação</a>
+</div>
+<div class="spec-nav__group"><p class="spec-nav__label">Regras</p>
+<a href="#regras" data-kw="Uso e proibição sem exceção declarada regras ">Uso e proibição</a>
+<a href="#acessibilidade" data-kw="Piso de acessibilidade por peça regras ">Piso de acessibilidade</a>
+</div>
+<div class="spec-nav__group"><p class="spec-nav__label">Referência</p>
+<a href="#arquivos" data-kw="Arquivos css/ · js/ referência ">Arquivos</a>
+<a href="#exemplos" data-kw="Páginas de exemplo examples/ referência ">Páginas de exemplo</a>
+<a href="#versao" data-kw="Versão e pendências semver por token referência ">Versão e pendências</a>
+</div>
+<p class="small spec-nav__empty" id="navEmpty" hidden>Nenhuma peça com esse nome.</p>
+</nav>
+</aside>
+<main class="spec-main" id="conteudo">
+
+<header class="spec-hero" id="topo">
+  <p class="mono">especificação · sistema 2.8.1</p>
+  <h1 class="display">Sistema de design</h1>
+  <p class="lead">Identidade pessoal acromática com uma cor funcional. Os arquivos desta pasta são a
+  fonte de verdade. Esta página não define cor, espaço nem tipo: ela importa o sistema e mostra o que
+  ele entrega, uma peça por ficha.</p>
+  <div class="stack">
     <span class="tag">tokens.css</span>
     <span class="tag">base.css</span>
     <span class="tag">componentes.css</span>
@@ -114,19 +273,19 @@ if(a)document.documentElement.dataset.accent=a;
     <span class="tag tag--on">4 arquivos</span>
   </div>
 </header>
-
-<!-- ===================== 01 instalação ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">01</div>
-      <h2 class="shead__title">Instalação</h2>
-      <p class="shead__note">Duas linhas no &lt;head&gt;, nesta ordem. O script é o último. Fontes e tema padrão vêm antes, ver README.</p>
-    </div>
-
-<pre class="code">&lt;link rel="stylesheet" href="<b>design.css</b>"&gt;
-&lt;script src="<b>mascaras.js</b>" defer&gt;&lt;/script&gt;</pre>
-
+<section class="group" id="grupo-comecar">
+  <div class="group__head">
+    <p class="mono">começar</p>
+    <h2>Começar</h2>
+    <p class="group__note">O mínimo para carregar o sistema numa página.</p>
+  </div>
+<article class="entry" id="instalacao">
+  <div class="entry__head">
+    <h3 class="entry__title">Instalação <span class="entry__class">design.css · mascaras.js</span></h3>
+    <p class="entry__note">Um link de CSS e um script. Sem build, sem dependência, nesta ordem.</p>
+  </div>
+<pre class="code">&lt;link rel="stylesheet" href="design.css"&gt;
+&lt;script src="mascaras.js" defer&gt;&lt;/script&gt;</pre>
     <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-2)">tokens.css</div>
@@ -141,7 +300,13 @@ if(a)document.documentElement.dataset.accent=a;
         <p class="small">Dezoito peças: formulário, calendário, tabela, mensagem e sobreposição. Nenhuma define valor próprio.</p>
       </div>
     </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>arquivos</td><td><span class="tok">design.css</span> importa tokens, base, componentes, prose e gráficos.</td></tr><tr><td>opt-in</td><td><span class="tok">layout</span>, <span class="tok">documento</span>, <span class="tok">print</span>, <span class="tok">fonts</span>, <span class="tok">tailwind</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="tema">
+  <div class="entry__head">
+    <h3 class="entry__title">Tema e acento <span class="entry__class">data-theme · data-accent</span></h3>
+    <p class="entry__note">Troca por atributo no &lt;html&gt;. Nada de CSS reescrito. O padrão é claro e tinta.</p>
+  </div>
     <div class="grid grid--2">
       <div>
 <pre class="code">/* tema escuro */
@@ -160,21 +325,21 @@ if(a)document.documentElement.dataset.accent=a;
         <span class="tok">var(--accent)</span>.</p>
       </div>
     </div>
-  </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>atributo</td><td><span class="tok">data-theme="light|dark"</span> · <span class="tok">data-accent="tinta|brasa|verde|grafite"</span></td></tr><tr><td>persistência</td><td><span class="tok">theme.js</span> ou script inline no head, antes do CSS pintar.</td></tr><tr><td>tokens</td><td>cada componente lê <span class="tok">var(--accent)</span>. Nenhum sabe qual acento está ativo.</td></tr></tbody></table></div></details>
+</article>
 </section>
-
-<!-- ===================== 02 cor ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">02</div>
-      <h2 class="shead__title">Cor</h2>
-      <p class="shead__note">Dez tokens neutros e um acento. Os valores abaixo são lidos do CSS no
-      carregamento, não digitados nesta página.</p>
-    </div>
-
+<section class="group" id="grupo-fundamentos">
+  <div class="group__head">
+    <p class="mono">fundamentos</p>
+    <h2>Fundamentos</h2>
+    <p class="group__note">As decisões que toda peça herda: cor, tipo, espaço, forma e foco.</p>
+  </div>
+<article class="entry" id="cor">
+  <div class="entry__head">
+    <h3 class="entry__title">Cor <span class="entry__class">--bg · --surface · --text-* · --accent</span></h3>
+    <p class="entry__note">Dez neutros e um acento. Os valores são lidos do CSS no carregamento, não digitados aqui.</p>
+  </div>
     <div class="sw-grid" id="swatches"></div>
-
     <h3 style="margin-bottom:var(--sp-3)">Contraste conferido</h3>
     <table class="table" id="ctable">
       <thead>
@@ -189,24 +354,18 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="note" style="margin-top:var(--sp-5)">O cinza <span class="tok">--text-4</span> reprova em
     contraste por projeto: ele só existe para placeholder e dado desativado. Texto que alguém precisa ler
     nunca usa esse token.</div>
-
     <h3 style="margin:var(--sp-6) 0 var(--sp-3)">Série de dados</h3>
     <p class="small" style="margin:0 0 var(--sp-4)">Quatro matizes para gráfico, distintos sob as três
     simulações de daltonismo. Os valores também são lidos do CSS: a configuração vive em
     <span class="tok">css/tokens.css</span>, nunca nesta página.</p>
     <div class="sw-grid" id="series-swatches"></div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>tokens</td><td><span class="tok">--bg --surface --sunken --line --line-strong --text --text-2 --text-3 --text-4 --accent</span></td></tr><tr><td>regra</td><td>superfície se separa por filete de 1 px ou degrau de tom. Nunca sombra.</td></tr><tr><td>proibido</td><td><span class="tok">--text-4</span> em conteúdo. Ele só serve a placeholder e dado desativado.</td></tr><tr><td>série</td><td><span class="tok">--series-1..4</span> com marcador de forma por série, para não depender só de cor.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="tipografia">
+  <div class="entry__head">
+    <h3 class="entry__title">Tipografia <span class="entry__class">--font-display · --font-body · --font-mono</span></h3>
+    <p class="entry__note">Uma família para ler, uma mono para rotular. Duas funções, duas vozes.</p>
   </div>
-</section>
-
-<!-- ===================== 03 tipografia ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">03</div>
-      <h2 class="shead__title">Tipografia</h2>
-      <p class="shead__note">Uma família para ler, uma mono para rotular. Duas funções, duas vozes.</p>
-    </div>
-
     <div class="grid grid--2">
       <div>
         <div class="spec-row"><div class="spec-row__key"><b>display</b>34 → 76<br>−0,045 em</div>
@@ -243,19 +402,14 @@ if(a)document.documentElement.dataset.accent=a;
         </div>
       </div>
     </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>escala</td><td><span class="tok">--fs-display --fs-h1 --fs-h2 --fs-h3 --fs-body --fs-lead --fs-sm --fs-mono</span></td></tr><tr><td>leitura</td><td>medida de 62 a 64 caracteres, entrelinha 1,68, corpo de 18 px.</td></tr><tr><td>proibido</td><td>mono em parágrafo. Mono é rótulo, código e número.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="espaco">
+  <div class="entry__head">
+    <h3 class="entry__title">Espaço, forma e movimento <span class="entry__class">--sp-1..8 · --r · --dur</span></h3>
+    <p class="entry__note">Base 4 com degraus de 8. Um raio de 2 px. Duas durações.</p>
   </div>
-</section>
-
-<!-- ===================== 04 espaço, forma, movimento ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">04</div>
-      <h2 class="shead__title">Espaço, forma, movimento</h2>
-      <p class="shead__note">Base 4 com degraus de 8. Um raio. Duas durações. Nada além disso.</p>
-    </div>
-
-    <div class="grid grid--3">
+<div class="grid grid--2">
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">espaço</div>
         <table class="table">
@@ -287,6 +441,14 @@ if(a)document.documentElement.dataset.accent=a;
           </tbody>
         </table>
       </div>
+</div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>espaço</td><td><span class="tok">--sp-1..--sp-8</span>: 4, 8, 12, 16, 24, 32, 48, 64 px.</td></tr><tr><td>raio</td><td><span class="tok">--r</span> 2 px em controle e cartão. Zero em tabela e mídia. <span class="tok">--r-pill</span> só em etiqueta.</td></tr><tr><td>movimento</td><td><span class="tok">--dur-fast</span> 120 ms, <span class="tok">--dur</span> 180 ms. Respeita <span class="tok">prefers-reduced-motion</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="foco">
+  <div class="entry__head">
+    <h3 class="entry__title">Foco e toque <span class="entry__class">:focus-visible · 36 px / 40 px</span></h3>
+    <p class="entry__note">O anel segue o acento ativo e nunca depende da cor de fundo. O alvo tem piso, não sugestão.</p>
+  </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">foco e toque</div>
         <p class="small" style="margin-bottom:var(--sp-3)">Anel de 2 px no acento, deslocado 2 px. Alvo mínimo
@@ -294,22 +456,23 @@ if(a)document.documentElement.dataset.accent=a;
         <button class="btn" style="margin-bottom:var(--sp-3)">Focar aqui</button>
         <p class="small">Contorno sempre visível no teclado, nunca dependente de cor de fundo.</p>
       </div>
-    </div>
-  </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>foco</td><td><span class="tok">outline: var(--focus-w) solid var(--accent)</span>, offset 2 px. Nunca depende da cor de fundo.</td></tr><tr><td>toque</td><td>36 px em botão e ícone de fechar. 40 px em campo.</td></tr><tr><td>verificação</td><td>o portão <span class="tok">npm run check</span> mede contraste, não tamanho de alvo.</td></tr></tbody></table></div></details>
+</article>
 </section>
-
-<!-- ===================== 05 componentes ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">05</div>
-      <h2 class="shead__title">Componentes</h2>
-      <p class="shead__note">As peças base. Cada uma traz o nome da classe em mono, para copiar sem consultar o CSS.</p>
-    </div>
-
-    <div class="grid grid--2" style="margin-bottom:var(--sp-5)">
+<section class="group" id="grupo-componentes">
+  <div class="group__head">
+    <p class="mono">componentes</p>
+    <h2>Componentes</h2>
+    <p class="group__note">Uma peça por ficha, agrupada pelo que ela faz. Cada ficha traz o demo e o contrato: classe, estado, token e acessibilidade.</p>
+  </div>
+<p class="mono subhead" id="sub-acao">ação</p>
+<article class="entry" id="botao">
+  <div class="entry__head">
+    <h3 class="entry__title">Botão <span class="entry__class">.btn</span></h3>
+    <p class="entry__note">Ação primária é tinta, não acento. Rótulo curto e em voz ativa.</p>
+  </div>
       <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">1 · ação · .btn</div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">ação · .btn</div>
         <div class="stack" style="margin-bottom:var(--sp-3)">
           <button class="btn">Primária</button>
           <button class="btn btn--ghost">Secundária</button>
@@ -319,113 +482,39 @@ if(a)document.documentElement.dataset.accent=a;
           <button class="btn" disabled>Desativada</button>
         </div>
       </div>
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">2 · campo · .field</div>
-        <div class="field" style="margin-bottom:var(--sp-3)">
-          <label class="field__label" for="f1">nome do recurso</label>
-          <input class="field__input" id="f1" placeholder="ex.: leitura de dados">
-          <span class="field__hint">Identificador estável, sem espaço.</span>
-        </div>
-        <div class="field">
-          <label class="field__label" for="f2">com erro</label>
-          <input class="field__input" id="f2" value="leitura de dados" aria-invalid="true">
-          <span class="field__error">Use apenas letras e hífen.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid grid--4" style="margin-bottom:var(--sp-5)">
-      <div class="card"><div class="card__label">registros</div><div class="card__value">12 480</div><div class="card__note">+3,2% no período</div></div>
-      <div class="card"><div class="card__label">latência p95</div><div class="card__value">184<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">ms</span></div><div class="card__note">últimas 24 h</div></div>
-      <div class="card"><div class="card__label">erros</div><div class="card__value">0,04<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">%</span></div><div class="card__note">janela de 7 dias</div></div>
-      <div class="card"><div class="card__label">custo</div><div class="card__value">R$ 38</div><div class="card__note">mês corrente</div></div>
-    </div>
-
-    <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">3 · etiqueta · .tag</div>
-        <div class="stack">
-          <span class="tag">rascunho</span>
-          <span class="tag tag--on">em execução</span>
-          <span class="tag tag--pill">concluído</span>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">4 · selo · .badge</div>
-        <div class="stack">
-          <span class="badge badge--pass">AAA</span>
-          <span class="badge badge--warn">AA</span>
-          <span class="badge badge--fail">reprova</span>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">5 · aviso · .note</div>
-        <div class="note">Aviso usa barra à esquerda, não fundo colorido.</div>
-      </div>
-    </div>
-
-    <div class="panel" style="margin-bottom:var(--sp-5)">
-      <div class="mono" style="margin-bottom:var(--sp-3)">6 · tabela · .table</div>
-      <table class="table">
-        <thead><tr><th>execução</th><th>hora</th><th>estado</th></tr></thead>
-        <tbody>
-          <tr><td>importação de catálogo</td><td class="num">18:42:03</td><td><span class="tag">concluído</span></td></tr>
-          <tr><td>reconciliação de títulos</td><td class="num">18:12:51</td><td><span class="tag tag--on">rodando</span></td></tr>
-          <tr><td>normalização de endereços</td><td class="num">17:40:09</td><td><span class="tag">falhou</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="grid grid--2" style="margin-bottom:var(--sp-5)">
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">7 · assinatura · .wordmark</div>
-        <div class="lockup" style="margin-bottom:var(--sp-4)">
-          <span class="wordmark wordmark--lg">fgscaglioni</span>
-        </div>
-        <div class="lockup" style="margin-bottom:var(--sp-4)">
-          <span class="wordmark">fgscaglioni</span>
-          <span class="lockup__sep"></span>
-          <span class="lockup__meta">software<br>e método</span>
-        </div>
-        <div class="lockup" style="margin-bottom:var(--sp-4)">
-          <span class="wordmark" style="font-size:1.0625rem;font-weight:500">sifter</span>
-          <span class="lockup__sep"></span>
-          <span class="lockup__meta">fgscaglioni</span>
-        </div>
-        <div class="stack">
-          <span class="mark-icon">fg</span>
-          <span class="mark-icon mark-icon--sm">fg</span>
-          <span class="small">símbolo reduzido: 32 px e 16 px, só ícone de app e favicon</span>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">8 · esqueleto · .skeleton</div>
-        <div style="display:flex;flex-direction:column;gap:var(--sp-2);margin-bottom:var(--sp-4)">
-          <div class="skeleton skeleton--line" style="width:52%"></div>
-          <div class="skeleton skeleton--line" style="width:78%"></div>
-          <div class="skeleton skeleton--box"></div>
-        </div>
-        <div class="mono" style="margin-bottom:var(--sp-3)">9 · segmentado · .seg</div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.btn</span> <span class="tok">.btn--ghost</span> <span class="tok">.btn--quiet</span></td></tr><tr><td>estados</td><td>padrão, hover, foco, desativado (atributo <span class="tok">disabled</span>).</td></tr><tr><td>a11y</td><td>alvo de 36 px; texto diz o que faz: "Salvar", "Atualizar".</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="segmentado">
+  <div class="entry__head">
+    <h3 class="entry__title">Segmentado <span class="entry__class">.seg</span></h3>
+    <p class="entry__note">Escolha entre poucos estados, sempre visível. Um aceso por vez.</p>
+  </div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">segmentado · .seg</div>
         <div class="seg">
           <button class="seg__btn" aria-pressed="true">7 dias</button>
           <button class="seg__btn" aria-pressed="false">30 dias</button>
           <button class="seg__btn" aria-pressed="false">ano</button>
         </div>
-      </div>
-    </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.seg</span> <span class="tok">.seg__btn</span></td></tr><tr><td>estado</td><td><span class="tok">aria-pressed="true"</span> no botão aceso; um só.</td></tr><tr><td>a11y</td><td>é botão, não link. O atributo carrega o estado, a cor só reforça.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="abas">
+  <div class="entry__head">
+    <h3 class="entry__title">Abas <span class="entry__class">.tabs</span></h3>
+    <p class="entry__note">Troca de visão dentro da mesma página. A aba ativa usa o filete do acento.</p>
   </div>
-</section>
-
-<!-- ===================== 06 formulários ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">06</div>
-      <h2 class="shead__title">Formulários</h2>
-      <p class="shead__note">Campo, máscara, validação e layout. Erro não usa cor: a borda engrossa e o texto diz o que houve.</p>
+    <div class="tabs" role="tablist" style="margin-bottom:var(--sp-6)">
+      <button class="tab" role="tab" aria-selected="true">Visão geral</button>
+      <button class="tab" role="tab" aria-selected="false">Métricas</button>
+      <button class="tab" role="tab" aria-selected="false">Relatórios</button>
     </div>
-
-    <div class="grid grid--2" style="margin-bottom:var(--sp-5)">
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.tabs</span> <span class="tok">.tab</span></td></tr><tr><td>estado</td><td><span class="tok">role="tab"</span> e <span class="tok">aria-selected</span> em cada aba.</td></tr><tr><td>a11y</td><td>teclado: setas movem, Enter ativa.</td></tr></tbody></table></div></details>
+</article>
+<p class="mono subhead" id="sub-entrada">entrada</p>
+<article class="entry" id="campo">
+  <div class="entry__head">
+    <h3 class="entry__title">Campo, seleção e área de texto <span class="entry__class">.field</span></h3>
+    <p class="entry__note">Rótulo, entrada e dica. Erro engrossa a borda e escreve o motivo em texto.</p>
+  </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">campo de texto</div>
         <div class="field" style="margin-bottom:var(--sp-4)">
@@ -455,8 +544,28 @@ if(a)document.documentElement.dataset.accent=a;
           <span class="field__hint">Texto simples. Sem HTML, sem anexo.</span>
         </div>
       </div>
-    </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.field .field__label .field__input .field__select .field__textarea .field__hint</span></td></tr><tr><td>tamanho</td><td><span class="tok">--fs-field</span> 16 px. Abaixo disso o iOS dá zoom ao focar.</td></tr><tr><td>a11y</td><td><span class="tok">label for</span> sempre; dica e erro com <span class="tok">id</span> ligado por <span class="tok">aria-describedby</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="erro">
+  <div class="entry__head">
+    <h3 class="entry__title">Estado de erro <span class="entry__class">.field--error</span></h3>
+    <p class="entry__note">Erro não usa cor sozinho: a borda engrossa, o texto diz o que houve e o campo recebe aria-invalid.</p>
+  </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">estado de erro</div>
+        <div class="field field--error">
+          <label class="field__label" for="f-erro">CPF</label>
+          <input class="field__input field__input--mono" id="f-erro" value="123.456.789-00" aria-invalid="true">
+          <span class="field__error">Dígito verificador não confere.</span>
+        </div>
+      </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.field--error</span> no ancestral, <span class="tok">.field__error</span> para o texto.</td></tr><tr><td>atributo</td><td><span class="tok">aria-invalid="true"</span> no input.</td></tr><tr><td>regra</td><td>validação ao sair do campo, nunca a cada tecla.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="mascara">
+  <div class="entry__head">
+    <h3 class="entry__title">Máscara e validação <span class="entry__class">data-mask · data-validate</span></h3>
+    <p class="entry__note">O CSS desenha o campo; mascaras.js aplica o padrão e confere o dígito.</p>
+  </div>
     <div class="panel" style="margin-bottom:var(--sp-5)">
       <div class="mono" style="margin-bottom:var(--sp-4)">campo mascarado · valor de máquina em mono, padrão no placeholder</div>
       <div class="form">
@@ -497,16 +606,18 @@ if(a)document.documentElement.dataset.accent=a;
         </div>
       </div>
     </div>
-
-    <div class="grid grid--3" style="margin-bottom:var(--sp-5)">
-      <div class="panel">
-        <div class="mono" style="margin-bottom:var(--sp-3)">estado de erro</div>
-        <div class="field field--error">
-          <label class="field__label" for="f-erro">CPF</label>
-          <input class="field__input field__input--mono" id="f-erro" value="123.456.789-00" aria-invalid="true">
-          <span class="field__error">Dígito verificador não confere.</span>
-        </div>
-      </div>
+    <div class="note" style="margin-top:var(--sp-5)">Máscara é comportamento, não estilo: o CSS desenha o campo,
+    <span class="tok">mascaras.js</span> aplica o padrão e confere o dígito. O contrato é
+    <span class="tok">data-mask</span> para o formato e <span class="tok">data-validate</span> para a checagem.
+    O campo inválido recebe <span class="tok">aria-invalid</span> e a classe
+    <span class="tok">.field--error</span> no ancestral.</div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>atributos</td><td><span class="tok">data-mask</span> para o formato, <span class="tok">data-validate</span> para a checagem.</td></tr><tr><td>máscaras</td><td>cpf, cnpj, cpfcnpj, telefone, cep, data, hora.</td></tr><tr><td>a11y</td><td><span class="tok">inputmode</span> numérico ou de telefone; padrão no placeholder.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="grupo">
+  <div class="entry__head">
+    <h3 class="entry__title">Grupo de campo <span class="entry__class">.input-group</span></h3>
+    <p class="entry__note">Prefixo e sufixo dentro do mesmo controle: R$, kg, %.</p>
+  </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">campo composto</div>
         <div class="field" style="margin-bottom:var(--sp-4)">
@@ -524,6 +635,13 @@ if(a)document.documentElement.dataset.accent=a;
           </div>
         </div>
       </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.input-group .input-group__addon--prefix .input-group__addon--suffix</span></td></tr><tr><td>regra</td><td>o addon é rótulo, não campo. Não recebe foco.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="check">
+  <div class="entry__head">
+    <h3 class="entry__title">Caixa de marcação e escolha única <span class="entry__class">.check</span></h3>
+    <p class="entry__note">Mesmo desenho para marcar várias opções e para escolher uma.</p>
+  </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">caixa de seleção</div>
         <label class="check">
@@ -547,65 +665,13 @@ if(a)document.documentElement.dataset.accent=a;
           <input class="field__input" id="f-off" value="herdado do cadastro" disabled>
         </div>
       </div>
-    </div>
-
-    <div class="panel panel--flush">
-      <div style="padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line)">
-        <div class="mono">formulário completo · .form</div>
-      </div>
-      <div style="padding:var(--sp-5)">
-        <form class="form" onsubmit="return false">
-          <div class="field">
-            <label class="field__label" for="g-nome">nome</label>
-            <input class="field__input" id="g-nome" placeholder="quem escreve">
-          </div>
-          <div class="field">
-            <label class="field__label" for="g-mail">e-mail</label>
-            <input class="field__input" id="g-mail" type="email" placeholder="nome@dominio.com">
-          </div>
-          <div class="field">
-            <label class="field__label" for="g-tel">telefone</label>
-            <input class="field__input field__input--mono" id="g-tel" data-mask="telefone" inputmode="tel" placeholder="(00) 00000-0000">
-          </div>
-          <div class="field">
-            <label class="field__label" for="g-doc">CPF ou CNPJ</label>
-            <input class="field__input field__input--mono" id="g-doc" data-mask="cpfcnpj" data-validate="cpfcnpj" inputmode="text" placeholder="documento">
-          </div>
-          <div class="field form__full">
-            <label class="field__label" for="g-msg">recado</label>
-            <textarea class="field__textarea" id="g-msg" placeholder="uma linha basta"></textarea>
-          </div>
-          <label class="check form__full">
-            <input type="checkbox">
-            <span class="check__label">Autorizo o contato sobre este assunto</span>
-          </label>
-          <div class="form__actions">
-            <button class="btn" type="submit">Enviar</button>
-            <button class="btn btn--ghost" type="reset">Limpar</button>
-            <span class="field__hint">sem captcha, sem cadastro</span>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div class="note" style="margin-top:var(--sp-5)">Máscara é comportamento, não estilo: o CSS desenha o campo,
-    <span class="tok">mascaras.js</span> aplica o padrão e confere o dígito. O contrato é
-    <span class="tok">data-mask</span> para o formato e <span class="tok">data-validate</span> para a checagem.
-    O campo inválido recebe <span class="tok">aria-invalid</span> e a classe
-    <span class="tok">.field--error</span> no ancestral.</div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.check</span> <span class="tok">.check__label</span></td></tr><tr><td>a11y</td><td>input nativo dentro do label. Sem div clicável.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="calendario">
+  <div class="entry__head">
+    <h3 class="entry__title">Calendário <span class="entry__class">.datepicker</span></h3>
+    <p class="entry__note">Hoje é contorno, seleção é bloco. Nenhuma cor de destaque.</p>
   </div>
-</section>
-
-<!-- ===================== 07 data e hora ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">07</div>
-      <h2 class="shead__title">Calendário, data e hora</h2>
-      <p class="shead__note">Hoje é contorno, seleção é bloco. Data digitada tem máscara; data escolhida tem calendário.</p>
-    </div>
-
-    <div class="grid grid--2">
       <div>
         <div class="mono" style="margin-bottom:var(--sp-3)">calendário · .datepicker</div>
         <div class="datepicker">
@@ -664,7 +730,13 @@ if(a)document.documentElement.dataset.accent=a;
         <p class="small" style="margin-top:var(--sp-3)">Célula de 36 px, contorno para hoje, bloco em tinta para o
         dia escolhido, cinza para dia fora do mês e para dia indisponível. Nenhuma cor de destaque.</p>
       </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.datepicker .datepicker__head .datepicker__month .datepicker__nav .dp-nav .datepicker__grid .datepicker__dow .dp-day .dp-day--out</span></td></tr><tr><td>estado</td><td><span class="tok">aria-current="date"</span> em hoje, <span class="tok">aria-selected</span> no dia escolhido.</td></tr><tr><td>a11y</td><td>célula de 36 px; navegação por botão com <span class="tok">aria-label</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="datahora">
+  <div class="entry__head">
+    <h3 class="entry__title">Data e hora digitadas <span class="entry__class">data-mask="data" · "hora"</span></h3>
+    <p class="entry__note">Data digitada tem máscara. O par de datas é dois campos, não um intervalo inventado.</p>
+  </div>
       <div>
         <div class="mono" style="margin-bottom:var(--sp-3)">data e hora digitadas</div>
         <div class="field" style="margin-bottom:var(--sp-4)">
@@ -689,19 +761,14 @@ if(a)document.documentElement.dataset.accent=a;
           <span class="field__hint">dois campos lado a lado, cada um com a sua máscara</span>
         </div>
       </div>
-    </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>máscara</td><td><span class="tok">data-mask="data"</span> dd/mm/aaaa · <span class="tok">data-mask="hora"</span> hh:mm 24 h.</td></tr><tr><td>regra</td><td>faixa conferida ao sair do campo.</td></tr><tr><td>a11y</td><td><span class="tok">aria-label</span> quando o campo não tem rótulo visível.</td></tr></tbody></table></div></details>
+</article>
+<p class="mono subhead" id="sub-dados">dados</p>
+<article class="entry" id="tabela">
+  <div class="entry__head">
+    <h3 class="entry__title">Tabela <span class="entry__class">.table</span></h3>
+    <p class="entry__note">Quatro formatos e um comportamento. A densidade muda, a linha de 1 px não.</p>
   </div>
-</section>
-
-<!-- ===================== 08 tabelas ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">08</div>
-      <h2 class="shead__title">Tabelas</h2>
-      <p class="shead__note">Três formatos e um comportamento. A densidade muda, a linha de 1 px não.</p>
-    </div>
-
     <div class="mono" style="margin-bottom:var(--sp-3)">padrão</div>
     <div class="table-scroll" style="margin-bottom:var(--sp-5)">
     <table class="table">
@@ -765,20 +832,13 @@ if(a)document.documentElement.dataset.accent=a;
     </table>
     <p class="small" style="margin-top:var(--sp-3)">Abaixo de 640 px, quatro colunas não cabem: a linha vira bloco e o
     rótulo da coluna vem de <span class="tok">data-label</span>. A primeira coluna não repete rótulo.</p>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.table .table--compact .table--num .table--stack .table-scroll .table__toolbar .table__count</span></td></tr><tr><td>número</td><td><span class="tok">.num</span> alinha à direita e usa tabular-nums.</td></tr><tr><td>a11y</td><td>abaixo de 640 px a linha vira bloco e o rótulo vem de <span class="tok">data-label</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="grafico">
+  <div class="entry__head">
+    <h3 class="entry__title">Gráfico <span class="entry__class">.chart</span></h3>
+    <p class="entry__note">Coluna e linha sobre a série de dados. A legenda junta cor e forma.</p>
   </div>
-</section>
-
-<!-- ===================== 09 gráficos e mapas ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">09</div>
-      <h2 class="shead__title">Gráficos e mapas</h2>
-      <p class="shead__note">Cor de série vem de <span class="tok">--series-1..4</span>. A forma do marcador repete a
-      série, então a leitura não depende só de cor.</p>
-    </div>
-
-    <div class="mono" style="margin-bottom:var(--sp-3)">coluna e linha · .chart</div>
     <div class="grid grid--2" style="margin-bottom:var(--sp-6)">
       <figure class="chart">
         <div class="chart__head">
@@ -826,7 +886,13 @@ if(a)document.documentElement.dataset.accent=a;
         <figcaption class="chart__foot">Linha: SVG inline. Área em <span class="tok">--accent-soft</span>, grade em <span class="tok">--line</span>.</figcaption>
       </figure>
     </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.chart .chart__head .chart__title .chart__note .chart-bars .chart-bar--s1..4 .chart-bar__fill .chart-legend .marker--square|circle|triangle|diamond .chart-line .grid .axis .area .line .dot .tick</span></td></tr><tr><td>tokens</td><td><span class="tok">--series-1..4</span>, <span class="tok">--accent-soft</span>, <span class="tok">--line</span>.</td></tr><tr><td>a11y</td><td><span class="tok">role="img"</span> com <span class="tok">aria-label</span> que diz os valores.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="mapa">
+  <div class="entry__head">
+    <h3 class="entry__title">Mapa <span class="entry__class">.map</span></h3>
+    <p class="entry__note">Rampa sequencial do acento sobre a superfície. Nenhum hex novo.</p>
+  </div>
     <div class="mono" style="margin-bottom:var(--sp-3)">mapa · .map</div>
     <figure class="map">
       <div class="chart__head">
@@ -860,47 +926,68 @@ if(a)document.documentElement.dataset.accent=a;
       </div>
       <figcaption class="chart__foot">Rampa do mapa: <span class="tok">color-mix</span> do acento sobre a superfície. Sem hex novo.</figcaption>
     </figure>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.map .map__region--q1..4 .map__label .map-legend .map-legend__ramp .map-legend__step</span></td></tr><tr><td>escala</td><td><span class="tok">color-mix</span> do acento sobre a superfície.</td></tr><tr><td>categórico</td><td>troca <span class="tok">--q*</span> por <span class="tok">--s*</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="metrica">
+  <div class="entry__head">
+    <h3 class="entry__title">Card de métrica <span class="entry__class">.card</span></h3>
+    <p class="entry__note">Número grande, rótulo mono e uma nota de contexto. Sem ornamento.</p>
   </div>
-</section>
-
-<!-- ===================== 10 camadas e mensagens ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">10</div>
-      <h2 class="shead__title">Card, alerta, diálogo e aviso</h2>
-      <p class="shead__note">Quatro peças de mensagem. Gravidade se escreve no rótulo, nunca em cor.</p>
+    <div class="grid grid--4" style="margin-bottom:var(--sp-5)">
+      <div class="card"><div class="card__label">registros</div><div class="card__value">12 480</div><div class="card__note">+3,2% no período</div></div>
+      <div class="card"><div class="card__label">latência p95</div><div class="card__value">184<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">ms</span></div><div class="card__note">últimas 24 h</div></div>
+      <div class="card"><div class="card__label">erros</div><div class="card__value">0,04<span style="font-size:.875rem;color:var(--text-3);margin-left:3px">%</span></div><div class="card__note">janela de 7 dias</div></div>
+      <div class="card"><div class="card__label">custo</div><div class="card__value">R$ 38</div><div class="card__note">mês corrente</div></div>
     </div>
-
-    <div class="mono" style="margin-bottom:var(--sp-3)">card de conteúdo · .card</div>
-    <div class="grid grid--3" style="margin-bottom:var(--sp-6)">
-      <div class="card">
-        <h3 class="card__title">Prancheta</h3>
-        <div class="card__body">
-          <p>Identidade de desenho técnico, papel quente e cota na margem. Documento de posição e tokens.</p>
-        </div>
-        <div class="card__foot">
-          <button class="btn btn--ghost">Abrir</button>
-          <span class="small">05.12.26</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3 class="card__title">sifter</h3>
-        <div class="card__body">
-          <p>Leitura e conciliação de catálogo, em produção. Tela de execuções que cabe em 820 px.</p>
-        </div>
-        <div class="card__foot">
-          <span class="tag tag--on">em uso</span>
-          <span class="small">v0.4.2</span>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.card .card__label .card__value .card__note</span></td></tr><tr><td>número</td><td><span class="tok">--fs-2xl</span> e <span class="tok">.num</span>; unidade menor e em <span class="tok">--text-3</span>.</td></tr><tr><td>regra</td><td>a nota diz o período: "24 h", "7 dias", "mês corrente".</td></tr></tbody></table></div></details>
+</article>
+<p class="mono subhead" id="sub-feedback">feedback</p>
+<article class="entry" id="tag">
+  <div class="entry__head">
+    <h3 class="entry__title">Etiqueta <span class="entry__class">.tag</span></h3>
+    <p class="entry__note">Estado escrito. A pílula só existe aqui e no selo.</p>
+  </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">etiqueta · .tag</div>
+        <div class="stack">
+          <span class="tag">rascunho</span>
+          <span class="tag tag--on">em execução</span>
+          <span class="tag tag--pill">concluído</span>
         </div>
       </div>
-      <div class="card">
-        <div class="card__label">latência p95</div>
-        <div class="card__value">184<span style="font-size:.8125rem;color:var(--text-3);margin-left:3px">ms</span></div>
-        <div class="card__note">métrica usa a mesma caixa do card de conteúdo</div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.tag .tag--on .tag--pill</span></td></tr><tr><td>regra</td><td>o texto carrega o estado; a cor não é canal de informação.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="badge">
+  <div class="entry__head">
+    <h3 class="entry__title">Selo <span class="entry__class">.badge</span></h3>
+    <p class="entry__note">Grau de conformidade em norma: AAA, AA, reprova.</p>
+  </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">selo · .badge</div>
+        <div class="stack">
+          <span class="badge badge--pass">AAA</span>
+          <span class="badge badge--warn">AA</span>
+          <span class="badge badge--fail">reprova</span>
+        </div>
       </div>
-    </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.badge--pass .badge--warn .badge--fail</span></td></tr><tr><td>uso</td><td>medida técnica, não estado de produto.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="note">
+  <div class="entry__head">
+    <h3 class="entry__title">Aviso <span class="entry__class">.note</span></h3>
+    <p class="entry__note">Barra à esquerda, nunca fundo colorido.</p>
+  </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">aviso · .note</div>
+        <div class="note">Aviso usa barra à esquerda, não fundo colorido.</div>
+      </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.note</span></td></tr><tr><td>regra</td><td>uma frase de contexto. Se precisa de título e ação, é alerta.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="alerta">
+  <div class="entry__head">
+    <h3 class="entry__title">Alerta <span class="entry__class">.alert</span></h3>
+    <p class="entry__note">Gravidade no rótulo e na espessura da barra: 2 px informa, 3 px pede atenção ou erra.</p>
+  </div>
     <div class="mono" style="margin-bottom:var(--sp-3)">alerta · .alert</div>
     <div class="grid" style="margin-bottom:var(--sp-3)">
       <div class="alert alert--ok">
@@ -928,8 +1015,13 @@ if(a)document.documentElement.dataset.accent=a;
     </div>
     <p class="small" style="margin-bottom:var(--sp-6)">Barra de 2 px é informação, de 3 px é atenção ou erro. O
     rótulo em mono diz o que é. Nenhum vermelho, nenhum amarelo: a mesma regra do resto do sistema.</p>
-
-    <div class="grid grid--2" style="align-items:start">
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.alert--ok .alert--atencao .alert--erro</span> e <span class="tok">__label __title __body __actions</span></td></tr><tr><td>regra</td><td>sem vermelho e sem amarelo. A palavra diz a gravidade.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="dialogo">
+  <div class="entry__head">
+    <h3 class="entry__title">Diálogo <span class="entry__class">.dialog</span></h3>
+    <p class="entry__note">Elemento dialog nativo: foco preso, ESC fecha, fundo escurecido. Sem biblioteca.</p>
+  </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">diálogo · .dialog</div>
         <p class="small" style="margin-bottom:var(--sp-4)">Elemento <span class="tok">&lt;dialog&gt;</span> nativo: foco
@@ -952,7 +1044,13 @@ if(a)document.documentElement.dataset.accent=a;
           </div>
         </dialog>
       </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.dialog .dialog__head .dialog__title .dialog__close .dialog__body .dialog__foot</span></td></tr><tr><td>a11y</td><td><span class="tok">showModal()</span> cuida do foco e do ESC; <span class="tok">aria-labelledby</span> aponta o título.</td></tr><tr><td>regra</td><td>confirmação de ação destrutiva: diz o que sai e se volta.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="toast">
+  <div class="entry__head">
+    <h3 class="entry__title">Aviso passageiro <span class="entry__class">.toast</span></h3>
+    <p class="entry__note">Canto inferior direito, no máximo dois por vez, sai sozinho em 4,5 s.</p>
+  </div>
       <div class="panel">
         <div class="mono" style="margin-bottom:var(--sp-3)">aviso passageiro · .toast</div>
         <p class="small" style="margin-bottom:var(--sp-4)">Canto inferior direito, no máximo dois por vez, sai
@@ -969,22 +1067,179 @@ if(a)document.documentElement.dataset.accent=a;
           <button class="toast__close" type="button" aria-label="Fechar">×</button>
         </div>
       </div>
-    </div>
-
-    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.toast .toast__body .toast__title .toast__text .toast__close .toasts</span></td></tr><tr><td>a11y</td><td>contêiner com <span class="tok">aria-live="polite"</span>. No celular ocupa a largura acima do dedo.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="skeleton">
+  <div class="entry__head">
+    <h3 class="entry__title">Esqueleto <span class="entry__class">.skeleton</span></h3>
+    <p class="entry__note">Marca o espaço antes de o dado chegar. Sem giro e sem pulso colorido.</p>
   </div>
-</section>
-
-<!-- ===================== 10 aplicação ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">11</div>
-      <h2 class="shead__title">Aplicação</h2>
-      <p class="shead__note">As peças juntas, num pedaço de produto. O acento aparece em dois pontos e nada
-      mais.</p>
+        <div class="mono" style="margin-bottom:var(--sp-3)">esqueleto · .skeleton</div>
+        <div style="display:flex;flex-direction:column;gap:var(--sp-2);margin-bottom:var(--sp-4)">
+          <div class="skeleton skeleton--line" style="width:52%"></div>
+          <div class="skeleton skeleton--line" style="width:78%"></div>
+          <div class="skeleton skeleton--box"></div>
+        </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.skeleton--line .skeleton--box</span></td></tr><tr><td>regra</td><td>a largura da linha aproxima o texto que vem. Some quando o dado chega.</td></tr></tbody></table></div></details>
+</article>
+<p class="mono subhead" id="sub-marca">marca</p>
+<article class="entry" id="marca">
+  <div class="entry__head">
+    <h3 class="entry__title">Assinatura <span class="entry__class">.wordmark · .lockup</span></h3>
+    <p class="entry__note">Palavra em minúsculas e um filete. O símbolo fg só em ícone de app e favicon.</p>
+  </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">assinatura · .wordmark</div>
+        <div class="lockup" style="margin-bottom:var(--sp-4)">
+          <span class="wordmark wordmark--lg">fgscaglioni</span>
+        </div>
+        <div class="lockup" style="margin-bottom:var(--sp-4)">
+          <span class="wordmark">fgscaglioni</span>
+          <span class="lockup__sep"></span>
+          <span class="lockup__meta">software<br>e método</span>
+        </div>
+        <div class="lockup" style="margin-bottom:var(--sp-4)">
+          <span class="wordmark" style="font-size:1.0625rem;font-weight:500">sifter</span>
+          <span class="lockup__sep"></span>
+          <span class="lockup__meta">fgscaglioni</span>
+        </div>
+        <div class="stack">
+          <span class="mark-icon">fg</span>
+          <span class="mark-icon mark-icon--sm">fg</span>
+          <span class="small">símbolo reduzido: 32 px e 16 px, só ícone de app e favicon</span>
+        </div>
+      </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.wordmark .wordmark--lg .wordmark--sm .lockup .lockup__sep .lockup__meta .mark-icon .mark-icon--sm</span></td></tr><tr><td>regra</td><td>sem monograma na página. Sem segundo elemento gráfico.</td></tr></tbody></table></div></details>
+</article>
+<p class="mono subhead" id="sub-navegacao">navegação</p>
+<article class="entry" id="appbar">
+  <div class="entry__head">
+    <h3 class="entry__title">Barra e menu <span class="entry__class">.appbar · .nav</span></h3>
+    <p class="entry__note">Barra de página, menu horizontal e estado ativo no filete do acento.</p>
+  </div>
+    <div class="panel" style="padding:0;overflow:hidden;margin-bottom:var(--sp-6)">
+      <header class="appbar" style="position:static">
+        <a class="appbar__brand" href="#">fgscaglioni</a>
+        <span class="appbar__spacer"></span>
+        <nav class="nav" aria-label="Exemplo de menu">
+          <a class="nav__link" aria-current="page" href="#">Início</a>
+          <a class="nav__link" href="#">Produto</a>
+          <a class="nav__link" href="#">Docs</a>
+        </nav>
+      </header>
     </div>
-
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.appbar .appbar__brand .appbar__spacer .nav .nav__link</span></td></tr><tr><td>estado</td><td><span class="tok">aria-current="page"</span> no destino atual.</td></tr><tr><td>mobile</td><td>abaixo de 640 px o menu vira <span class="tok">.tabbar</span>.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="tabbar">
+  <div class="entry__head">
+    <h3 class="entry__title">Barra inferior <span class="entry__class">.tabbar</span></h3>
+    <p class="entry__note">Quatro destinos no máximo, com ícone e rótulo. Só no celular.</p>
+  </div>
+      <div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">barra inferior · .tabbar</div>
+        <nav class="tabbar" aria-label="Exemplo de barra" style="position:static;max-width:360px;border:1px solid var(--line);border-radius:var(--r)">
+          <a class="tabbar__item" href="#" aria-current="page">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            Início
+          </a>
+          <a class="tabbar__item" href="#">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+            Atividade
+          </a>
+          <a class="tabbar__item" href="#">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/></svg>
+            Carteira
+          </a>
+          <a class="tabbar__item" href="#">
+            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            Perfil
+          </a>
+        </nav>
+      </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.tabbar .tabbar__item .tabbar__icon</span></td></tr><tr><td>a11y</td><td><span class="tok">aria-current="page"</span> e <span class="tok">aria-label</span> na barra.</td></tr><tr><td>regra</td><td>ícone sozinho não basta: o rótulo fica sempre visível.</td></tr></tbody></table></div></details>
+</article>
+</section>
+<section class="group" id="grupo-padroes">
+  <div class="group__head">
+    <p class="mono">padrões</p>
+    <h2>Padrões</h2>
+    <p class="group__note">Composições de mais de uma peça, na ordem real de uso.</p>
+  </div>
+<article class="entry" id="form-completo">
+  <div class="entry__head">
+    <h3 class="entry__title">Formulário completo <span class="entry__class">.form</span></h3>
+    <p class="entry__note">As peças de entrada na ordem em que a pessoa preenche.</p>
+  </div>
+    <div class="panel panel--flush">
+      <div style="padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line)">
+        <div class="mono">formulário completo · .form</div>
+      </div>
+      <div style="padding:var(--sp-5)">
+        <form class="form" onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="g-nome">nome</label>
+            <input class="field__input" id="g-nome" placeholder="quem escreve">
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-mail">e-mail</label>
+            <input class="field__input" id="g-mail" type="email" placeholder="nome@dominio.com">
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-tel">telefone</label>
+            <input class="field__input field__input--mono" id="g-tel" data-mask="telefone" inputmode="tel" placeholder="(00) 00000-0000">
+          </div>
+          <div class="field">
+            <label class="field__label" for="g-doc">CPF ou CNPJ</label>
+            <input class="field__input field__input--mono" id="g-doc" data-mask="cpfcnpj" data-validate="cpfcnpj" inputmode="text" placeholder="documento">
+          </div>
+          <div class="field form__full">
+            <label class="field__label" for="g-msg">recado</label>
+            <textarea class="field__textarea" id="g-msg" placeholder="uma linha basta"></textarea>
+          </div>
+          <label class="check form__full">
+            <input type="checkbox">
+            <span class="check__label">Autorizo o contato sobre este assunto</span>
+          </label>
+          <div class="form__actions">
+            <button class="btn" type="submit">Enviar</button>
+            <button class="btn btn--ghost" type="reset">Limpar</button>
+            <span class="field__hint">sem captcha, sem cadastro</span>
+          </div>
+        </form>
+      </div>
+    </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.form .form__full .form__actions</span></td></tr><tr><td>regra</td><td>o formulário é grade de duas colunas a partir de 640 px; <span class="tok">.form__full</span> ocupa a linha.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="auth">
+  <div class="entry__head">
+    <h3 class="entry__title">Autenticação <span class="entry__class">.auth__card</span></h3>
+    <p class="entry__note">Cartão em coluna única: campo e botão na largura do cartão.</p>
+  </div>
+        <div class="mono" style="margin-bottom:var(--sp-3)">cartão de acesso · .auth__card</div>
+        <form class="auth__card" onsubmit="return false" style="max-width:360px;margin:0">
+          <a class="auth__brand" href="#">fgscaglioni</a>
+          <h3 class="auth__title" style="font-size:var(--fs-h3);margin:var(--sp-3) 0 0">Entrar</h3>
+          <div class="field">
+            <label class="field__label" for="d-email">E-mail</label>
+            <input class="field__input" id="d-email" type="email" placeholder="voce@exemplo.com">
+          </div>
+          <div class="field">
+            <label class="field__label" for="d-senha">Senha</label>
+            <input class="field__input" id="d-senha" type="password" placeholder="••••••••">
+          </div>
+          <div class="check">
+            <input type="checkbox" id="d-lembrar">
+            <label class="check__label" for="d-lembrar">Lembrar de mim</label>
+          </div>
+          <div class="form__actions"><button class="btn" type="submit">Entrar</button></div>
+        </form>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>classes</td><td><span class="tok">.auth__card .auth__brand .auth__title</span></td></tr><tr><td>armadilha</td><td>não empilhe <span class="tok">.form</span> no cartão: a grade intercala e-mail, senha e botão.</td></tr><tr><td>a11y</td><td>rótulo visível em cada campo; "lembrar de mim" é checkbox nativo.</td></tr></tbody></table></div></details>
+</article>
+<article class="entry" id="aplicacao">
+  <div class="entry__head">
+    <h3 class="entry__title">Aplicação <span class="entry__class">composição</span></h3>
+    <p class="entry__note">As peças juntas num pedaço de produto. O acento aparece em dois pontos e nada mais.</p>
+  </div>
     <div class="panel panel--flush">
       <div class="row-between" style="padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--line);background:var(--sunken)">
         <span class="mono">scaglioni / sifter / execuções</span>
@@ -1010,99 +1265,20 @@ if(a)document.documentElement.dataset.accent=a;
         </div>
       </div>
     </div>
-  </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>compõe</td><td>barra, card de métrica, tabela, etiqueta e botão.</td></tr><tr><td>regra</td><td>nenhuma cor nova. Nenhum espaçamento fora da escala.</td></tr></tbody></table></div></details>
+</article>
 </section>
-
-<!-- ===================== 12 layout e autenticação ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">12</div>
-      <h2 class="shead__title">Layout, menu e autenticação</h2>
-      <p class="shead__note">Casca de página: barra, menu, abas, cartão de acesso e barra inferior.
-      O estado ativo usa o acento no filete.</p>
-    </div>
-
-    <div class="mono" style="margin-bottom:var(--sp-3)">barra e menu · .appbar, .nav</div>
-    <div class="panel" style="padding:0;overflow:hidden;margin-bottom:var(--sp-6)">
-      <header class="appbar" style="position:static">
-        <a class="appbar__brand" href="#">fgscaglioni</a>
-        <span class="appbar__spacer"></span>
-        <nav class="nav" aria-label="Exemplo de menu">
-          <a class="nav__link" aria-current="page" href="#">Início</a>
-          <a class="nav__link" href="#">Produto</a>
-          <a class="nav__link" href="#">Docs</a>
-        </nav>
-      </header>
-    </div>
-
-    <div class="mono" style="margin-bottom:var(--sp-3)">abas · .tabs</div>
-    <div class="tabs" role="tablist" style="margin-bottom:var(--sp-6)">
-      <button class="tab" role="tab" aria-selected="true">Visão geral</button>
-      <button class="tab" role="tab" aria-selected="false">Métricas</button>
-      <button class="tab" role="tab" aria-selected="false">Relatórios</button>
-    </div>
-
-    <div class="grid grid--2">
-      <div>
-        <div class="mono" style="margin-bottom:var(--sp-3)">cartão de acesso · .auth__card</div>
-        <form class="auth__card" onsubmit="return false" style="max-width:360px;margin:0">
-          <a class="auth__brand" href="#">fgscaglioni</a>
-          <h3 class="auth__title" style="font-size:var(--fs-h3);margin:var(--sp-3) 0 0">Entrar</h3>
-          <div class="field">
-            <label class="field__label" for="d-email">E-mail</label>
-            <input class="field__input" id="d-email" type="email" placeholder="voce@exemplo.com">
-          </div>
-          <div class="field">
-            <label class="field__label" for="d-senha">Senha</label>
-            <input class="field__input" id="d-senha" type="password" placeholder="••••••••">
-          </div>
-          <div class="check">
-            <input type="checkbox" id="d-lembrar">
-            <label class="check__label" for="d-lembrar">Lembrar de mim</label>
-          </div>
-          <div class="form__actions"><button class="btn" type="submit">Entrar</button></div>
-        </form>
-      </div>
-      <div>
-        <div class="mono" style="margin-bottom:var(--sp-3)">barra inferior · .tabbar</div>
-        <nav class="tabbar" aria-label="Exemplo de barra" style="position:static;max-width:360px;border:1px solid var(--line);border-radius:var(--r)">
-          <a class="tabbar__item" href="#" aria-current="page">
-            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-            Início
-          </a>
-          <a class="tabbar__item" href="#">
-            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
-            Atividade
-          </a>
-          <a class="tabbar__item" href="#">
-            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/></svg>
-            Carteira
-          </a>
-          <a class="tabbar__item" href="#">
-            <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-            Perfil
-          </a>
-        </nav>
-      </div>
-    </div>
-
-    <p class="small" style="margin-top:var(--sp-6)">Páginas completas em <span class="tok">examples/</span>:
-    <a href="../examples/landing.html">landing</a>, <a href="../examples/login.html">login</a>,
-    <a href="../examples/register.html">register</a>, <a href="../examples/dashboard.html">dashboard</a>,
-    <a href="../examples/app-mobile.html">app mobile</a>.</p>
+<section class="group" id="grupo-regras">
+  <div class="group__head">
+    <p class="mono">regras</p>
+    <h2>Regras</h2>
+    <p class="group__note">O que o sistema garante e o que ele proíbe.</p>
   </div>
-</section>
-
-<!-- ===================== 13 regras ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">13</div>
-      <h2 class="shead__title">Regras</h2>
-      <p class="shead__note">O que o sistema garante e o que ele proíbe, sem exceção declarada.</p>
-    </div>
-
+<article class="entry" id="regras">
+  <div class="entry__head">
+    <h3 class="entry__title">Uso e proibição <span class="entry__class">sem exceção declarada</span></h3>
+    <p class="entry__note">O que o sistema garante e o que ele proíbe.</p>
+  </div>
     <div class="dodont">
       <div>
         <h4>Use</h4>
@@ -1125,18 +1301,68 @@ if(a)document.documentElement.dataset.accent=a;
         </ul>
       </div>
     </div>
+
+</article>
+<article class="entry" id="acessibilidade">
+  <div class="entry__head">
+    <h3 class="entry__title">Piso de acessibilidade <span class="entry__class">por peça</span></h3>
+    <p class="entry__note">Cada item tem um número ou um atributo que o verifica.</p>
   </div>
+<div class="table-scroll"><table class="table table--compact"><thead><tr><th>piso</th><th>regra</th><th>verificação</th></tr></thead><tbody>
+<tr><td>texto</td><td>4,5:1 sobre o fundo; 3:1 só em borda de controle</td><td class="num">npm run check</td></tr>
+<tr><td>fonte</td><td>campo em 16 px, abaixo disso o iOS dá zoom</td><td class="num">--fs-field</td></tr>
+<tr><td>alvo</td><td>36 px em botão e ícone, 40 px em campo</td><td>medida no navegador</td></tr>
+<tr><td>foco</td><td>anel de 2 px no acento, sempre visível no teclado</td><td>:focus-visible</td></tr>
+<tr><td>erro</td><td>borda engrossa, texto explica, aria-invalid no campo</td><td>aria-invalid</td></tr>
+<tr><td>tabela</td><td>abaixo de 640 px a linha vira bloco com data-label</td><td>data-label</td></tr>
+<tr><td>movimento</td><td>durações caem para zero sem animação</td><td>prefers-reduced-motion</td></tr>
+</tbody></table></div>
+
+</article>
 </section>
+<section class="group" id="grupo-referencia">
+  <div class="group__head">
+    <p class="mono">referência</p>
+    <h2>Referência</h2>
+    <p class="group__note">Arquivos, páginas de exemplo e versão.</p>
+  </div>
+<article class="entry" id="arquivos">
+  <div class="entry__head">
+    <h3 class="entry__title">Arquivos <span class="entry__class">css/ · js/</span></h3>
+    <p class="entry__note">O que cada arquivo entrega. O agregador importa o núcleo.</p>
+  </div>
+<div class="table-scroll"><table class="table table--compact"><thead><tr><th>arquivo</th><th>papel</th><th>carga</th></tr></thead><tbody>
+<tr><td class="num">tokens.css</td><td>cor, tipo, espaço, raio, movimento, foco</td><td>núcleo</td></tr>
+<tr><td class="num">base.css</td><td>reset, títulos, parágrafo, link, foco, listas, layout de documento</td><td>núcleo</td></tr>
+<tr><td class="num">componentes.css</td><td>dezoito peças: formulário, calendário, tabela, mensagem, sobreposição</td><td>núcleo</td></tr>
+<tr><td class="num">prose.css</td><td>leitura longa</td><td>núcleo</td></tr>
+<tr><td class="num">graficos.css</td><td>coluna, linha, mapa, legenda</td><td>núcleo</td></tr>
+<tr><td class="num">layout.css</td><td>container, barra, menu, abas, shell, autenticação, app</td><td>opt-in</td></tr>
+<tr><td class="num">documento.css</td><td>documento A4 com capa, sumário e seção</td><td>opt-in</td></tr>
+<tr><td class="num">print.css</td><td>folha de impressão</td><td>opt-in</td></tr>
+<tr><td class="num">fonts.css</td><td>Inter Tight, Inter e JetBrains Mono</td><td>opt-in</td></tr>
+<tr><td class="num">tailwind.css</td><td>ponte de tema para Tailwind</td><td>opt-in</td></tr>
+<tr><td class="num">mascaras.js</td><td>formato e dígito de CPF, CNPJ, telefone, CEP, data e hora</td><td>opt-in</td></tr>
+<tr><td class="num">theme.js</td><td>tema e acento com persistência</td><td>opt-in</td></tr>
+</tbody></table></div>
 
-<!-- ===================== 08 versão ===================== -->
-<section class="section">
-  <div class="wrap">
-    <div class="shead">
-      <div class="shead__num">14</div>
-      <h2 class="shead__title">Versão e pendências</h2>
-      <p class="shead__note">O sistema é versionado por mudança de token, não por redesenho de página.</p>
-    </div>
+</article>
+<article class="entry" id="exemplos">
+  <div class="entry__head">
+    <h3 class="entry__title">Páginas de exemplo <span class="entry__class">examples/</span></h3>
+    <p class="entry__note">Páginas completas que consomem o sistema sem redefinir. Caminho relativo: ../css/.</p>
+  </div>
+    <p class="small" style="margin-top:var(--sp-6)">Páginas completas em <span class="tok">examples/</span>:
+    <a href="../examples/landing.html">landing</a>, <a href="../examples/login.html">login</a>,
+    <a href="../examples/register.html">register</a>, <a href="../examples/dashboard.html">dashboard</a>,
+    <a href="../examples/app-mobile.html">app mobile</a>.</p>
 
+</article>
+<article class="entry" id="versao">
+  <div class="entry__head">
+    <h3 class="entry__title">Versão e pendências <span class="entry__class">semver por token</span></h3>
+    <p class="entry__note">MINOR entra token ou peça; PATCH muda valor; MAJOR renomeia papel. O histórico fica no CHANGELOG.</p>
+  </div>
     <ul class="pend">
       <li><span>2.8.1</span><span>Corrige o cartão de autenticação para coluna única (campo e botão na largura do cartão) e adiciona a seção Layout, menu e autenticação à especificação.</span></li>
       <li><span>2.8.0</span><span>Entra <span class="tok">layout.css</span>: container, barra, menu, abas, shell, autenticação, landing e app com barra inferior. E as páginas de exemplo em <span class="tok">examples/</span>: landing, login, register, dashboard e app mobile por abas.</span></li>
@@ -1155,10 +1381,10 @@ if(a)document.documentElement.dataset.accent=a;
       <li><span>p2</span><span>Família oficial: Inter Tight + Inter, ou Source Sans 3, ou Geist. Troca em <span class="tok">--font-*</span>.</span></li>
       <li><span>p3</span><span>Distribuição: pacote privado por git com agregador <span class="tok">design.css</span>. Publicar em registro quando houver um segundo consumidor fora dos projetos pessoais.</span></li>
     </ul>
-  </div>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>histórico</td><td><a href="../CHANGELOG.md">CHANGELOG.md</a> — a lista completa, versão a versão.</td></tr><tr><td>pendências</td><td>p1 acento oficial · p2 família oficial · p3 distribuição por git.</td></tr></tbody></table></div></details>
+</article>
 </section>
-
-<footer class="wrap" style="padding-block:var(--sp-6) var(--sp-8)">
+<footer class="spec-main" style="padding-block:var(--sp-6) var(--sp-8)">
   <hr class="rule" style="margin-bottom:var(--sp-4)">
   <div class="row-between">
     <div class="lockup">
@@ -1169,13 +1395,16 @@ if(a)document.documentElement.dataset.accent=a;
     <span class="mono">página que consome o sistema, não o redefine</span>
   </div>
 </footer>
+</main>
+</div>
 
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 <script src="../js/mascaras.js" defer></script>
 <script>
 /* ---------- controles de leitura (só desta página) ---------- */
 function bindSeg(id, attr) {
   const el = document.getElementById(id);
-  /* sincroniza o botão aceso com o atributo que o script do head declarou */
+  if (!el) return;
   const atual = document.documentElement.getAttribute(attr);
   [...el.querySelectorAll('button')].forEach((x) =>
     x.setAttribute('aria-pressed', x.dataset.v === atual ? 'true' : 'false'));
@@ -1186,7 +1415,7 @@ function bindSeg(id, attr) {
     document.documentElement.setAttribute(attr, b.dataset.v);
     try {
       localStorage.setItem(attr === 'data-theme' ? 'fgscaglioni-theme' : 'fgscaglioni-accent', b.dataset.v);
-    } catch (err) { /* armazenamento indisponível: a troca vale até recarregar */ }
+    } catch (err) { }
     render();
   });
 }
@@ -1240,20 +1469,20 @@ const USO = {
 };
 
 function render() {
-  /* amostras */
   const host = document.getElementById('swatches');
-  host.innerHTML = '';
-  TOKENS.forEach((t) => {
-    const v = css('--' + t);
-    const el = document.createElement('div');
-    el.className = 'swatch';
-    el.innerHTML =
-      '<div class="swatch__chip" style="background:var(--' + t + ')"></div>' +
-      '<div class="swatch__meta"><b>' + t + '</b><span>' + (/^#/.test(v) ? v.toUpperCase() : 'rgba') + '</span></div>';
-    host.appendChild(el);
-  });
+  if (host) {
+    host.innerHTML = '';
+    TOKENS.forEach((t) => {
+      const v = css('--' + t);
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.innerHTML =
+        '<div class="swatch__chip" style="background:var(--' + t + ')"></div>' +
+        '<div class="swatch__meta"><b>' + t + '</b><span>' + (/^#/.test(v) ? v.toUpperCase() : 'rgba') + '</span></div>';
+      host.appendChild(el);
+    });
+  }
 
-  /* amostras da série de dados (mesma leitura do CSS) */
   const sHost = document.getElementById('series-swatches');
   if (sHost) {
     sHost.innerHTML = '';
@@ -1268,20 +1497,18 @@ function render() {
     });
   }
 
-  /* tabela de contraste */
+  const tb = document.querySelector('#ctable tbody');
+  if (!tb) return;
   const tema = document.documentElement.getAttribute('data-theme') || 'light';
   const acento = document.documentElement.getAttribute('data-accent') || 'tinta';
   const exp = REGISTRADO[tema];
-  const tb = document.querySelector('#ctable tbody');
   tb.innerHTML = '';
   Object.keys(USO).forEach((par) => {
     const [fg, bg] = par.split('|');
     const r = ratio(css('--' + fg), css('--' + bg));
     const ref = exp[par];
     const bate = Math.abs(r - ref) <= 0.05;
-    /* o registro cobre o acento padrão; outro acento é variação declarada, não quebra */
     const foraDoRegistro = par === 'accent|bg' && acento !== 'tinta';
-    /* borda de controle é contraste não textual: o piso é 3:1, não 4,5:1 */
     let cls = 'badge--fail', txt = 'reprova';
     if (par === 'line-strong|bg') {
       if (r >= 3) { cls = 'badge--pass'; txt = '3:1 não textual'; }
@@ -1298,8 +1525,8 @@ function render() {
       '<td class="num">' + ref.toFixed(2) + ':1</td>' +
       '<td><span class="badge ' + cls + '">' + txt + '</span></td>' +
       '<td>' + (foraDoRegistro ? '<span class="badge">acento alternativo</span>'
-                 : bate ? '<span class="badge badge--pass">conferido</span>'
-                        : '<span class="badge badge--fail">divergente</span>') + '</td>';
+               : bate ? '<span class="badge badge--pass">conferido</span>'
+                      : '<span class="badge badge--fail">divergente</span>') + '</td>';
     tb.appendChild(tr);
   });
 }
@@ -1343,6 +1570,119 @@ function render() {
 })();
 
 render();
+
+/* ---------- sumário: abrir no celular, filtrar, marcar o item atual ---------- */
+(function () {
+  var nav = document.getElementById('nav');
+  var btn = document.getElementById('navBtn');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  var q = document.getElementById('q');
+  var count = document.getElementById('qcount');
+  var empty = document.getElementById('navEmpty');
+  var links = [].slice.call(document.querySelectorAll('.spec-nav a[href^="#"]'));
+  var norm = function (s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  };
+  var base = links.map(function (a) {
+    return { a: a, text: norm(a.textContent + ' ' + (a.dataset.kw || '')) };
+  });
+
+  function filter() {
+    if (!q) return;
+    var v = norm(q.value.trim());
+    var n = 0;
+    base.forEach(function (o) {
+      var hit = !v || o.text.indexOf(v) > -1;
+      o.a.hidden = !hit;
+      if (hit) n++;
+    });
+    [].forEach.call(document.querySelectorAll('.spec-nav__group, .spec-nav__sub'), function (g) {
+      var any = [].some.call(g.querySelectorAll('a[href^="#"]'), function (a) { return !a.hidden; });
+      g.hidden = !any;
+    });
+    if (count) count.textContent = v ? n + '/' + base.length : '';
+    if (empty) empty.hidden = !(v && n === 0);
+  }
+  if (q) q.addEventListener('input', filter);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+      e.preventDefault(); q.focus();
+    }
+  });
+
+  /* item atual: o último alvo que passou da linha de leitura */
+  var targets = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) targets.push({ a: a, el: el });
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (nav) { nav.classList.remove('is-open'); if (btn) btn.setAttribute('aria-expanded', 'false'); }
+      /* o sumário aberto no celular empurra o conteúdo: fecha antes de medir */
+      requestAnimationFrame(function () {
+        var topo = document.querySelector('.spec-top');
+        var off = topo && getComputedStyle(topo).position === 'sticky' ? topo.offsetHeight + 12 : 12;
+        window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - off));
+        try { history.replaceState(null, '', '#' + id); } catch (err) { }
+        mark();
+      });
+    });
+  });
+  var tick = false;
+  function mark() {
+    tick = false;
+    var linha = Math.round(Math.min(240, window.innerHeight * 0.28)), atual = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i].el.getBoundingClientRect().top <= linha) atual = targets[i];
+      else if (atual) break;
+    }
+    if (!atual) atual = targets[0];
+    links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+    if (atual) {
+      atual.a.classList.add('is-active');
+      atual.a.setAttribute('aria-current', 'location');
+      /* mantém o item atual dentro da janela do sumário, sem mover a página */
+      if (nav && nav.scrollHeight > nav.clientHeight) {
+        var topo = atual.a.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop;
+        if (topo < nav.scrollTop || topo > nav.scrollTop + nav.clientHeight - 40) {
+          nav.scrollTop = Math.max(0, topo - Math.round(nav.clientHeight / 2));
+        }
+      }
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!tick) { tick = true; requestAnimationFrame(mark); }
+  }, { passive: true });
+  window.addEventListener('resize', mark);
+
+  /* link direto: o salto do navegador acontece antes de a fonte assentar.
+     Reaplica o destino depois do load, com o deslocamento do cabeçalho. */
+  function irParaHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    var topo = document.querySelector('.spec-top');
+    var off = topo && getComputedStyle(topo).position === 'sticky' ? topo.offsetHeight + 12 : 12;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'instant' });
+    mark();
+  }
+  window.addEventListener('load', function () {
+    irParaHash();
+    setTimeout(irParaHash, 300);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { setTimeout(irParaHash, 60); });
+    }
+  });
+  if (document.readyState === 'complete') irParaHash();
+  mark();
+})();
 </script>
 </body>
 </html>
