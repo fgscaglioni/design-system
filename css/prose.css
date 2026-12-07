@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · prose.css · v2.5.0
+   SCAGLIONI · prose.css · v2.9.0
    Tipografia de leitura longa: artigo, post, documentação.
    Uma medida, uma entrelinha, hierarquia com o resto do sistema.
    Depende de tokens.css e base.css.
@@ -34,10 +34,15 @@
 }
 .prose h1 { font-size: var(--fs-h1); }
 .prose h2 { font-size: var(--fs-h2); }
-.prose h3 { font-size: var(--fs-h3); }
-.prose h4 { font-size: var(--fs-h3); }
+/* Subtítulo dentro de artigo sobe um degrau: --fs-h3 (16 px) é tamanho de
+   título de interface e ficaria MENOR que o corpo (17 px), invertendo a
+   hierarquia do texto. h2 28 · h3 24 · h4 18. */
+.prose h3 { font-size: var(--fs-xl); }
+.prose h4 { font-size: var(--fs-lg); }
+.prose > * + h1 { margin-top: var(--sp-8); }
 .prose > * + h2 { margin-top: var(--sp-8); }
 .prose > * + h3 { margin-top: var(--sp-6); }
+.prose > * + h4 { margin-top: var(--sp-5); }
 
 /* ---------- texto ---------- */
 .prose p { margin: 0; max-width: var(--measure-read); }
@@ -143,6 +148,22 @@
   margin-top: var(--sp-2);
   font-size: var(--fs-sm);
   color: var(--text-3);
+}
+
+/* ---------- ritmo entre blocos ----------
+   `.prose p`, `.prose ul/ol`, `.prose pre`, `.prose blockquote` e as regras de
+   tabela e figura zeram margin (0,1,1) e vencem `.prose > * + *` (0,1,0), então
+   parágrafo, lista, código, citação, tabela ou figura logo depois de um bloco
+   saíam colados nele. Mesma especificidade, declarada depois: o respiro vale.
+   Título tem regra própria (`> * + h2/h3`, com respiro maior). */
+.prose > * + p,
+.prose > * + ul,
+.prose > * + ol,
+.prose > * + pre,
+.prose > * + blockquote,
+.prose > * + table,
+.prose > * + figure {
+  margin-top: var(--sp-4);
 }
 
 /* ---------- primeiro e último bloco sem respiro ---------- */

@@ -1,11 +1,12 @@
 /* ============================================================
-   SCAGLIONI · print.css · v2.5.0
+   SCAGLIONI · print.css · v2.9.0
    Folha de impressão. Opcional: carregue com media="print".
    Depende de tokens.css e base.css.
 
    Uso: <link rel="stylesheet" href="print.css" media="print">
-   Cor de impressão vem dos tokens; só o fundo da folha usa a cor
-   de sistema Canvas, para não gastar tinta com fundo de página.
+   No papel os tokens são remapeados para as cores de sistema (Canvas,
+   CanvasText, GrayText): papel não tem tema escuro, e texto de tema escuro
+   sobre folha branca sai cinza-claro ilegível.
    ============================================================ */
 
 @page {
@@ -13,6 +14,23 @@
 }
 
 @media print {
+  /* Papel não tem tema escuro: os tokens viram as cores de sistema. Sem isso,
+     quem imprime a partir do tema escuro leva --text-2 (cinza-claro) para a
+     folha branca, porque o `color` do body não alcança quem lê token. */
+  :root,
+  [data-theme="dark"] {
+    --bg: Canvas;
+    --surface: Canvas;
+    --sunken: Canvas;
+    --line: GrayText;
+    --line-strong: CanvasText;
+    --text: CanvasText;
+    --text-2: CanvasText;
+    --text-3: GrayText;
+    --text-4: GrayText;
+    --accent: CanvasText;
+  }
+
   html,
   body {
     background: Canvas;
@@ -20,10 +38,12 @@
     font-size: var(--fs-print);
   }
 
-  /* Nada de navegação, tema ou controle na folha. */
-  header,
-  nav,
-  footer,
+  /* Nada de navegação, tema ou controle na folha. Só a casca de fora:
+     `header` genérico apagaria também o cabeçalho de um artigo. */
+  body > header,
+  body > nav,
+  body > footer,
+  [role="banner"],
   .no-print,
   [data-no-print] { display: none !important; }
 

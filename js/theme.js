@@ -1,11 +1,16 @@
 /* ============================================================
-   SCAGLIONI · theme.js · v2.5.0
+   SCAGLIONI · theme.js · v2.9.0
    Tema e acento com persistência e detecção de preferência.
    Sem dependência. Roda antes da primeira pintura quando carregado
    de forma síncrona no <head>, antes dos CSS.
 
    Uso:
-     <script src="theme.js"></script>   (no <head>, sem defer)
+     carregue js/theme.js no <head>, sem defer, antes dos CSS.
+
+   Também pode ser injetado inline (build que importa o arquivo como texto,
+   ex.: `?raw` no Vite). Nesse caso o consumidor precisa escapar a sequência de
+   fechamento de tag que aparecer no conteúdo: este arquivo não a contém, mas o
+   HTML fecha o <script> na primeira ocorrência, inclusive dentro de comentário.
 
    Contrato:
      chave de tema   fgscaglioni-theme   valor "light" | "dark"
