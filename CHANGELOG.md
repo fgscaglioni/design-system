@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.10.0] — 2026-12-07
+
+### Mudado
+- Cabeçalho de cada arquivo de CSS e JS deixa de carregar o número da versão (`SCAGLIONI · base.css`, sem `· vX.Y.Z`). O número repetido em treze arquivos envelhecia sozinho — no dia da mudança, `graficos.css` estava em 2.6.0, `layout.css` e `design.css` em 2.8.1 e `fonts.css` e `tailwind.css` em 2.5.0 — e transformava cada release em treze edições sem efeito no conteúdo.
+- `scripts/check-tokens.mjs` deixa de exigir a versão nos arquivos de CSS/JS; a verificação de versão fica restrita a `package.json`, `README.md`, `docs/DESIGN.md`, `docs/index.html` e à prosa de `docs/FONTES.md`. O restante do portão (hex, `font-size` literal, contraste, ΔE, daltonismo, acentos) não muda.
+
 ## [2.9.0] — 2026-12-07
 
 ### Corrigido

@@ -1,5 +1,5 @@
 /* ============================================================
-   SCAGLIONI · mascaras.js · v2.9.0
+   SCAGLIONI · mascaras.js
    Máscara e dígito verificador de campo brasileiro, sem dependência.
 
    Uso:

@@ -2,7 +2,11 @@
 /* check-tokens.mjs: portão do sistema sem dependências.
    Reprova: hex fora de tokens.css, font-size literal, contraste abaixo
    do piso nos dois temas, colisão de acento alternativo com token
-   semântico, e versão divergente entre os arquivos. */
+   semântico, e versão divergente na documentação.
+   Arquivo de CSS/JS não declara versão no cabeçalho de propósito: um número repetido
+   em treze arquivos envelhece (dois estavam três versões atrás) e transforma cada
+   release em treze edições sem efeito. A versão vive em package.json, README,
+   docs/DESIGN.md e no lockup do índice. */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -164,14 +168,11 @@ for (const name of ['brasa', 'verde', 'grafite']) {
   }
 }
 
-/* ---------- versão unificada ---------- */
+/* ---------- versão unificada ----------
+   Só documentação e pacote declaram versão; CSS/JS fica fora (ver cabeçalho). */
 const pkg = JSON.parse(read('package.json'));
 const version = pkg.version;
 for (const [file, re] of [
-  ['css/tokens.css', new RegExp(`v${version.replace(/\./g, '\\.')}`)],
-  ['css/base.css', new RegExp(`v${version.replace(/\./g, '\\.')}`)],
-  ['css/componentes.css', new RegExp(`v${version.replace(/\./g, '\\.')}`)],
-  ['js/mascaras.js', new RegExp(`v${version.replace(/\./g, '\\.')}`)],
   ['README.md', new RegExp(`Versão atual:\\s+\\*\\*${version.replace(/\./g, '\\.')}\\*\\*`)],
   ['docs/DESIGN.md', new RegExp(`sistema de design ${version.replace(/\./g, '\\.')}`)],
   ['docs/index.html', new RegExp(`v${version.replace(/\./g, '\\.')}`)],
