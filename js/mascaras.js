@@ -12,7 +12,13 @@
      <input data-mask="cpf" data-validate="cpf">
      <input data-mask="data" data-validate="data">
      <input data-mask="hora" data-validate="hora">
+     <input data-mask="cep" data-validate="cep">
+     <input data-mask="telefone" data-validate="telefone">
    data e hora conferem faixa: dia real no mês, hora de 00 a 23.
+   cep confere oito dígitos e telefone confere 10 ou 11 com DDD a partir
+   de 11. Os dois reprovam sequência de dígito repetido.
+   Apagar o campo desfaz a marca de erro: aria-invalid sai e
+   .field--error é removida, sem evento.
 
    CNPJ aceita o formato numérico e o alfanumérico da IN RFB 2.229/2024:
    12 primeiras posições com dígito ou letra maiúscula, os 2 verificadores
@@ -148,6 +154,17 @@
     return dia <= diasNoMes[mes - 1];
   }
 
+  function validaCEP(d) {
+    if (d.length !== 8) return false;
+    return !/^(\d)\1{7}$/.test(d);
+  }
+
+  function validaTelefone(d) {
+    if (d.length !== 10 && d.length !== 11) return false;
+    if (/^(\d)\1+$/.test(d)) return false;
+    return parseInt(d.slice(0, 2), 10) >= 11;
+  }
+
   function validaHora(d) {
     if (d.length !== 4) return false;
     var hh = parseInt(d.slice(0, 2), 10);
@@ -165,6 +182,8 @@
     if (kind === 'cpf') return validaCPF(d);
     if (kind === 'data') return validaData(d);
     if (kind === 'hora') return validaHora(d);
+    if (kind === 'cep') return validaCEP(d);
+    if (kind === 'telefone') return validaTelefone(d);
     return true;
   }
 
@@ -202,10 +221,16 @@
     el.addEventListener('blur', function () {
       var check = el.getAttribute('data-validate');
       var d = isAlnumKind(check) ? alnum(el.value) : digits(el.value);
-      if (!check || d.length === 0) return;
+      if (!check) return;
+      var field = el.closest('.field');
+      if (d.length === 0) {
+        /* campo apagado desfaz o erro: a marca não pode ficar presa */
+        el.removeAttribute('aria-invalid');
+        if (field) field.classList.remove('field--error');
+        return;
+      }
       var ok = valida(check, el.value);
       el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      var field = el.closest('.field');
       if (field) field.classList.toggle('field--error', !ok);
       el.dispatchEvent(new CustomEvent(ok ? 'mascara:valid' : 'mascara:invalid', { bubbles: true, detail: { valid: ok } }));
     });

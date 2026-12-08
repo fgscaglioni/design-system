@@ -2,6 +2,32 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico por token.
 
+## [2.10.1] — 2026-12-07
+
+### Corrigido
+- `js/mascaras.js`: campo com `data-validate` que o usuário apagava ficava marcado com
+  `aria-invalid="true"` e `.field--error` até a próxima digitação válida. Ao sair do campo vazio, a marca
+  agora sai, sem disparar evento.
+- `data-validate="cep"` e `"telefone"` não conferiam nada: a função `valida()` devolvia `true` para
+  qualquer tipo fora de cpf, cnpj, cpfcnpj, data e hora. Agora `cep` exige oito dígitos e `telefone` exige
+  10 ou 11 com DDD a partir de 11. Os dois reprovam sequência de dígito repetido.
+- `.input-group .field__input` tinha `min-height: 38px` literal. Passa a `calc(var(--h-field) - 2px)`,
+  que mantém os 38 px atuais e acompanha o token se ele mudar.
+- `.table--stack td` não quebrava palavra longa: hash e URL sem espaço passavam de `max-width: 46ch` e
+  estouravam o painel no celular. Entra `overflow-wrap: anywhere`.
+- `css/tailwind.css`: o bloco `@theme inline` só expunha cor. Entram `--radius-xs` e `--radius-sm`
+  apontando para `--r`. Fonte fica de fora de propósito: a chave do Tailwind e o token têm o mesmo nome,
+  então `--font-sans: var(--font-sans)` é referência circular e resolve para valor inválido.
+- `css/design.css` passa a declarar as camadas `tokens, base, components, prose, charts` e a importar cada
+  arquivo na sua camada, para o utilitário do Tailwind v4 vencer o componente sem `!important`. A ordem de
+  camada depende da primeira declaração: importe `design.css` antes de `tailwindcss`.
+- `docs/DESIGN.md`: `--accent` dizia "ação" no uso, contra o Princípio 2 (botão primário é tinta). Passa a
+  "foco, link, ativo, caixa marcada". A tabela de tipografia recebe os degraus que faltavam (`--fs-2xs` a
+  `--fs-3xl`) e as alturas `--h-ctl` e `--h-field`. A seção de validação documenta `cep`, `telefone` e a
+  limpeza de erro ao esvaziar.
+- `scripts/check-mascaras.mjs` cobre CEP, telefone e o blur de campo apagado, com campo falso no lugar do
+  DOM.
+
 ## [2.10.0] — 2026-12-07
 
 ### Mudado

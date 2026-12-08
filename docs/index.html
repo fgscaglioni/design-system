@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fgscaglioni · sistema 2.10.0</title>
+<title>fgscaglioni · sistema 2.10.1</title>
 <script>
 (function(){try{
 var t=localStorage.getItem('fgscaglioni-theme');
@@ -72,7 +72,7 @@ if(a)document.documentElement.dataset.accent=a;
   max-width:1360px;margin:0 auto;padding:var(--sp-3) var(--gutter)}
 .spec-top a.lockup{border:0}
 .spec-search{position:relative;flex:1 1 180px;min-width:140px;max-width:320px}
-.spec-search input{width:100%;height:34px;padding:0 var(--sp-3);font-family:var(--font-body);
+.spec-search input{width:100%;height:34px;padding:0 var(--sp-3);font-family:var(--font-sans);
   font-size:var(--fs-sm);color:var(--text);background:var(--surface);
   border:1px solid var(--line-strong);border-radius:var(--r)}
 .spec-search input::placeholder{color:var(--text-4)}
@@ -162,10 +162,10 @@ if(a)document.documentElement.dataset.accent=a;
 
 <header class="spec-top">
   <div class="spec-top__in">
-    <a class="lockup" href="#topo" aria-label="fgscaglioni, sistema 2.10.0">
+    <a class="lockup" href="#topo" aria-label="fgscaglioni, sistema 2.10.1">
       <span class="wordmark">fgscaglioni</span>
       <span class="lockup__sep"></span>
-      <span class="lockup__meta">identidade pessoal<br>v2.10.0</span>
+      <span class="lockup__meta">identidade pessoal<br>v2.10.1</span>
     </a>
     <div class="spec-search">
       <input id="q" type="search" placeholder="filtrar o sumário" aria-label="Filtrar o sumário" autocomplete="off" spellcheck="false">
@@ -198,7 +198,7 @@ if(a)document.documentElement.dataset.accent=a;
 </div>
 <div class="spec-nav__group"><p class="spec-nav__label">Fundamentos</p>
 <a href="#cor" data-kw="Cor --bg · --surface · --text-* · --accent fundamentos ">Cor</a>
-<a href="#tipografia" data-kw="Tipografia --font-display · --font-body · --font-mono fundamentos ">Tipografia</a>
+<a href="#tipografia" data-kw="Tipografia --font-display · --font-sans · --font-mono fundamentos ">Tipografia</a>
 <a href="#espaco" data-kw="Espaço, forma e movimento --sp-1..8 · --r · --dur fundamentos ">Espaço, forma e movimento</a>
 <a href="#foco" data-kw="Foco e toque :focus-visible · 36 px / 40 px fundamentos ">Foco e toque</a>
 </div>
@@ -260,7 +260,7 @@ if(a)document.documentElement.dataset.accent=a;
 <main class="spec-main" id="conteudo">
 
 <header class="spec-hero" id="topo">
-  <p class="mono">especificação · sistema 2.10.0</p>
+  <p class="mono">especificação · sistema 2.10.1</p>
   <h1 class="display">Sistema de design</h1>
   <p class="lead">Identidade pessoal acromática com uma cor funcional. Os arquivos desta pasta são a
   fonte de verdade. Esta página não define cor, espaço nem tipo: ela importa o sistema e mostra o que
@@ -363,7 +363,7 @@ if(a)document.documentElement.dataset.accent=a;
 </article>
 <article class="entry" id="tipografia">
   <div class="entry__head">
-    <h3 class="entry__title">Tipografia <span class="entry__class">--font-display · --font-body · --font-mono</span></h3>
+    <h3 class="entry__title">Tipografia <span class="entry__class">--font-display · --font-sans · --font-mono</span></h3>
     <p class="entry__note">Uma família para ler, uma mono para rotular. Duas funções, duas vozes.</p>
   </div>
     <div class="grid grid--2">
@@ -611,7 +611,7 @@ if(a)document.documentElement.dataset.accent=a;
     <span class="tok">data-mask</span> para o formato e <span class="tok">data-validate</span> para a checagem.
     O campo inválido recebe <span class="tok">aria-invalid</span> e a classe
     <span class="tok">.field--error</span> no ancestral.</div>
-<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>atributos</td><td><span class="tok">data-mask</span> para o formato, <span class="tok">data-validate</span> para a checagem.</td></tr><tr><td>máscaras</td><td>cpf, cnpj, cpfcnpj, telefone, cep, data, hora.</td></tr><tr><td>a11y</td><td><span class="tok">inputmode</span> numérico ou de telefone; padrão no placeholder.</td></tr></tbody></table></div></details>
+<details class="contract"><summary>contrato</summary><div class="contract__body"><table class="table"><tbody><tr><td>atributos</td><td><span class="tok">data-mask</span> para o formato, <span class="tok">data-validate</span> para a checagem.</td></tr><tr><td>máscaras</td><td>cpf, cnpj, cpfcnpj, telefone, cep, data, hora.</td></tr><tr><td>validação</td><td>cpf, cnpj, cpfcnpj, data, hora, cep e telefone. Apagar o campo desfaz a marca de erro.</td></tr><tr><td>a11y</td><td><span class="tok">inputmode</span> numérico ou de telefone; padrão no placeholder.</td></tr></tbody></table></div></details>
 </article>
 <article class="entry" id="grupo">
   <div class="entry__head">
@@ -1391,7 +1391,7 @@ if(a)document.documentElement.dataset.accent=a;
     <div class="lockup">
       <span class="wordmark wordmark--sm">fgscaglioni</span>
       <span class="lockup__sep" style="height:12px"></span>
-      <span class="lockup__meta">sistema 2.10.0</span>
+      <span class="lockup__meta">sistema 2.10.1</span>
     </div>
     <span class="mono">página que consome o sistema, não o redefine</span>
   </div>

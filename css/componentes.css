@@ -141,7 +141,8 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  min-height: 38px;
+  /* 2 px a menos que o campo solto: a borda do grupo já desenha a caixa */
+  min-height: calc(var(--h-field) - 2px);
 }
 .input-group .field__input:focus { outline: 0; }
 .input-group__addon {
@@ -356,6 +357,8 @@
     border: 0;
     padding: 0 0 var(--sp-1);
     max-width: 46ch;
+    /* hash, URL e nome sem espaço não podem estourar o painel */
+    overflow-wrap: anywhere;
   }
   .table--stack td:first-child { font-weight: 500; }
   .table--stack td:last-child { padding-bottom: 0; }

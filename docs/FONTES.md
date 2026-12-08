@@ -16,16 +16,37 @@ Três tipos de item convivem:
 | Fonte | Para que o sistema usa | Evidência no repositório |
 |---|---|---|
 | **WCAG 2.1** (W3C Recommendation, 2018), critérios 1.4.3 (contraste de texto), 1.4.11 (contraste não textual), 2.4.7 (foco visível) | Piso de contraste 4,5:1 para texto, 3:1 para borda de controle e foco; tabela de contraste publicada | `docs/DESIGN.md` §"Contraste medido (WCAG 2.1)"; `README.md` §Contraste; `docs/index.html` (razão `(L1+0,05)/(L2+0,05)`) |
-| **WCAG 2.2** (W3C Recommendation, 2023), critério 2.5.8 (tamanho do alvo) | Alvo mínimo de 24 px (AA) e recomendação de 44 px; o sistema adota 36 px em botão, 40 px em campo | `docs/AUDIT-2026-12-05.md` (P1, alvos de toque) |
+| **WCAG 2.2** (W3C Recommendation, 2023), critério 2.5.8 (tamanho do alvo) | Alvo mínimo de 24 px (AA) e recomendação de 44 px; o sistema adota 36 px em botão/ícone (`--h-ctl`) e 40 px em campo (`--h-field`), acima do mínimo | `css/tokens.css`; `docs/AUDIT-2026-12-05.md` (P1). Garantido por token, **sem verificação automática**: o portão mede contraste e distância de cor, não alvo |
 | **IN RFB nº 2.229/2024** (Receita Federal do Brasil) | Formato do CNPJ alfanumérico: 12 primeiras posições com letra ou dígito, 2 verificadores numéricos; valor no módulo 11 = código ASCII menos 48 | `js/mascaras.js` (cabeçalho, bloco cnpj); `docs/DESIGN.md` §Máscara; `CHANGELOG.md` 2.4.0 |
 | **HTTP/Living Standard** e **CSS Color 5** (`color-mix`) | Uso de `color-mix()` em componentes e na rampa de mapa, sem hex literal | `css/componentes.css`, `css/graficos.css` |
+| **Design Tokens Format Module** (Design Tokens Community Group, versão 2025.10) | Conceito de token e de referência entre tokens | `css/tokens.css` usa custom properties de CSS, **não** o formato JSON da especificação — o vocabulário é adotado, o formato não. O documento é *Draft Community Group Report*: declara não ser padrão do W3C nem estar na trilha de padronização, e avisa para não ser citado como autoritativo |
 
 Referências canônicas (URL):
 - WCAG 2.1: https://www.w3.org/TR/WCAG21/
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - IN RFB 2.229/2024: https://www.gov.br/receitafederal/ (buscar "Instrução Normativa 2.229")
 
-## 2. Fórmulas e métodos de medição
+## 2. Vocabulário de arquitetura
+
+A divisão do CSS em arquivos não nasceu aqui. Os nomes vêm de dois métodos publicados, adotados de forma
+parcial — o sistema usa o vocabulário e a ordem por especificidade, não a metodologia inteira:
+
+| Método | O que o sistema adotou | O que não adotou |
+|---|---|---|
+| **ITCSS** (Harry Roberts), camadas *settings, tools, generic, elements, objects, components, utilities* | ordem por especificidade: token antes de base, base antes de componente, componente antes de página | as sete camadas. `tokens.css` faz o papel de *settings* e `base.css` junta *generic* e *elements*; não há *objects* nem *utilities* |
+| **SMACSS** (Jonathan Snook), categorias *base, layout, module, state, theme* | a separação de **layout** em arquivo próprio (`layout.css`) e a ideia de categoria por papel, não por tecnologia | as categorias *state* e *theme*: estado mora no seletor (`[aria-current]`, `[data-theme]`), tema mora em `tokens.css` |
+
+O que **não** tem método por trás e é decisão de autor: `prose.css` (leitura longa), `documento.css`
+(folha A4), `graficos.css` (série de dados) e `print.css`. Nenhum dos dois métodos trata de texto longo,
+de impressão ou de dado, e é justamente onde o sistema resolve problemas que eles não resolvem.
+
+Referências:
+- ITCSS: https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/ (o método não tem
+  documentação aberta; este artigo, escrito por Harry Roberts com a Xfive, é a referência publicada)
+- SMACSS: http://smacss.com/book/categorizing
+- Design Tokens Format Module: https://www.designtokens.org/tr/drafts/format/
+
+## 3. Fórmulas e métodos de medição
 
 O portão `scripts/check-tokens.mjs` recalcula tudo a cada execução. Os métodos:
 
@@ -47,12 +68,14 @@ deutan: [0.625 0.375 0] [0.700 0.300 0] [0 0.300 0.700]
 tritan: [0.950 0.050 0] [0.000 0.433 0.567] [0 0.475 0.525]
 ```
 
-PENDÊNCIA DE CONFIRMAÇÃO: o código não cita a origem dessas matrizes. A família canônica é a de
-Viénot, Brettel & Mollon (1999), "Digital video colourmaps for checking the legibility of displays by
-dichromats". Os valores acima batem com essa família, mas confirme na fonte antes de publicar a citação
-como definitiva.
+PENDÊNCIA DE CONFIRMAÇÃO: o código não cita a origem dessas matrizes. O método de simulação por
+projeção no espaço LMS é o de Brettel, Viénot & Mollon (1997), "Computerized simulation of color
+appearance for dichromats", que descreve a geometria da confusão de cor para cada tipo de dicromacia.
+O artigo não publica matrizes RGB→RGB prontas como as do script: elas derivam da projeção LMS descrita
+ali, e a conferência dos coeficientes continua aberta. Não cite 1999 nem trate os valores como
+autoritativos antes de comparar com a fonte primária.
 
-## 3. Tipografia
+## 4. Tipografia
 
 | Fonte | Licença | Onde o sistema usa |
 |---|---|---|
@@ -72,18 +95,21 @@ Referências:
 - JetBrains Mono: https://www.jetbrains.com/lp/mono/
 - Google Fonts: https://fonts.google.com/
 
-## 4. Formato e versionamento
+## 5. Formato e versionamento
 
-| Fonte | Uso | Evidência |
-|---|---|---|
-| **Semantic Versioning 2.0.0** | MAJOR troca nome/papel de token ou marca, MINOR entra token/componente, PATCH muda valor | `README.md` §Versionamento; `docs/DESIGN.md` §Versionamento |
-| **Keep a Changelog 1.1.0** | Estrutura de `CHANGELOG.md` (Adicionado/Alterado/Corrigido) | `CHANGELOG.md` (cabeçalho) |
+São **convenções de engenharia**, não normas de acessibilidade: valem porque o projeto as adota, não
+porque uma autoridade as impõe.
+
+| Fonte | Natureza | Uso | Evidência |
+|---|---|---|---|
+| **Semantic Versioning 2.0.0** | especificação contratual, escrita pelos autores do SemVer | MAJOR troca nome/papel de token ou marca, MINOR entra token/componente, PATCH muda valor; exige API pública documentada e proíbe alterar versão já publicada | `README.md` §Versionamento; `docs/DESIGN.md` §Versionamento |
+| **Keep a Changelog 1.1.0** | convenção de opinião, declarada como tal pelo autor | Estrutura de `CHANGELOG.md` (Adicionado/Alterado/Corrigido), data em formato ISO 8601 e seção para o que ainda não foi lançado | `CHANGELOG.md` (cabeçalho) |
 
 Referências:
 - Semver: https://semver.org/lang/pt-BR/
 - Keep a Changelog: https://keepachangelog.com/pt-BR/1.1.0/
 
-## 5. Plataforma e ferramentas citadas
+## 6. Plataforma e ferramentas citadas
 
 | Item | Uso | Evidência |
 |---|---|---|
@@ -94,7 +120,7 @@ Referências:
 | **Safari iOS: zoom ao focar campo abaixo de 16 px** | Piso de 16 px em `--fs-field` | `css/tokens.css`; `docs/DESIGN.md` §Tipografia |
 | **GitHub Actions** | CI que roda o portão em push e pull request | `.github/workflows/check.yml` |
 
-## 6. Decisões de autor sem fonte externa
+## 7. Decisões de autor sem fonte externa
 
 Estes pontos definem a identidade e **não têm citação** no repositório. São escolha, não norma:
 
@@ -108,10 +134,10 @@ Estes pontos definem a identidade e **não têm citação** no repositório. Sã
 Se um dia esses pontos forem justificados por leitura externa (livro, artigo, guia de marca), a citação
 entra aqui, com o trecho e a página. Até então ficam como decisão de autor.
 
-## 7. Como manter este documento
+## 8. Como manter este documento
 
 1. Toda norma ou fonte nova que entrar no código entra aqui na mesma alteração.
 2. Toda citação duvidoso fica marcada como PENDÊNCIA DE CONFIRMAÇÃO até ter a referência primária.
 3. Fonte removida do código sai daqui no mesmo commit, para o documento não virar catálogo morto.
 
-Última revisão: 2026-12-07 · sistema 2.10.0
+Última revisão: 2026-12-07 · sistema 2.10.1

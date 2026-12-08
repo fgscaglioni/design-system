@@ -1,4 +1,4 @@
-# fgscaglioni · sistema de design 2.10.0
+# fgscaglioni · sistema de design 2.10.1
 
 Identidade **pessoal**. Não é marca de empresa, produto ou negócio: é a assinatura de uma pessoa que
 constrói software. Quando houver empresa, ela vem depois e não muda este sistema.
@@ -86,7 +86,7 @@ Acentos: `tinta` (padrão), `brasa`, `verde`, `grafite`.
 | `--text-2` | `#4B4B53` | `#B6B5AE` | corpo de texto |
 | `--text-3` | `#6E6E78` | `#8A8A92` | metadado e nota |
 | `--text-4` | `#A2A2AA` | `#5E5E66` | placeholder, nunca conteúdo |
-| `--accent` | `#1B44D6` | `#7E97FF` | foco, link, ativo, ação |
+| `--accent` | `#1B44D6` | `#7E97FF` | foco, link, ativo, caixa marcada |
 | `--series-1` | `#A63D00` | `#7FC4F0` | série de dado 1 |
 | `--series-2` | `#00664D` | `#E88A8A` | série de dado 2 |
 | `--series-3` | `#8E5A96` | `#E8B44A` | série de dado 3 |
@@ -131,6 +131,17 @@ tinta azul sem mudar o resto do sistema.
 | `--fs-lead` | 18 px / 1,68 | leitura |
 | `--fs-sm` | 14 px | nota |
 | `--fs-mono` | 11,5 px | rótulo |
+| `--fs-2xs` | 9 px | último degrau: recorte do calendário e rótulo da barra inferior |
+| `--fs-xs` | 12 px | dica, erro, legenda e nota de cartão |
+| `--fs-cmd` | 14,5 px | texto de botão |
+| `--fs-base` | 15 px | título de diálogo e de alerta, mês do calendário |
+| `--fs-md` | 17 px | título de card (igual a `--fs-body`) |
+| `--fs-lg` | 18 px | título de acesso e de aviso passageiro, `h4` de leitura |
+| `--fs-xl` | 24 px | assinatura `fgscaglioni` e `h3` de leitura |
+| `--fs-2xl` | 32 px | valor de métrica |
+| `--fs-3xl` | 40 px | assinatura grande |
+| `--h-ctl` | 36 px | alvo mínimo de botão, ícone de fechar e dia do calendário |
+| `--h-field` | 40 px | altura mínima de campo, `select` e área de texto |
 | `--measure` | 62ch | medida de parágrafo |
 | `--tr-display` | −0,045 em | tracking só acima de 32 px |
 
@@ -222,15 +233,19 @@ posição do cursor.
 
 ### Validação
 
-`data-validate` confere ao sair do campo. Aceita `cpf`, `cnpj`, `cpfcnpj`, `data` e `hora`.
+`data-validate` confere ao sair do campo. Aceita `cpf`, `cnpj`, `cpfcnpj`, `data`, `hora`,
+`cep` e `telefone`.
 `data` confere dia real no mês, com ano bissexto. `hora` confere 00 a 23 e 00 a 59.
+`cep` exige oito dígitos. `telefone` exige 10 ou 11 dígitos com DDD a partir de 11. Os dois
+reprovam sequência de dígito repetido, como `00000000`.
 `cnpj` aceita o formato alfanumérico da IN RFB 2.229/2024: letras maiúsculas de A a Z ou dígitos
 nas 12 primeiras posições, verificadores numéricos nas duas últimas. O valor de cada caractere no
 módulo 11 é o código ASCII menos 48, então A vale 17 e Z vale 42. O formato numérico antigo é o
 mesmo cálculo, sem caso especial. Letra nos verificadores, caractere repetido nos 14 e DV trocado
 reprovam. `cpfcnpj` joga para CNPJ ao receber letra ou passar de 11 caracteres.
 O campo válido dispara `mascara:valid`. O inválido dispara `mascara:invalid`, recebe
-`aria-invalid="true"` e o ancestral `.field` recebe `.field--error`. `init()` é idempotente:
+`aria-invalid="true"` e o ancestral `.field` recebe `.field--error`. Apagar o campo desfaz a
+marca: `aria-invalid` sai e `.field--error` é removida, sem evento. `init()` é idempotente:
 chamar de novo não duplica o ouvinte.
 
 ### Regras
@@ -332,6 +347,11 @@ tabela de contraste atualizada no mesmo commit.
   depois de um bloco), h3/h4 da leitura acima do corpo, impressão remapeando os tokens para as cores
   de sistema e escondendo só a casca de fora. Entra `.link-plain`, para link que carrega conteúdo
   (título, nome de tecnologia) não sair na cor de acento.
+- `2.10.0` tira o número da versão do cabeçalho de cada CSS e JS: treze arquivos repetiam o número e
+  envelheciam sozinhos. A versão fica em `package.json`, `README`, nesta especificação e no índice.
+- `2.10.1` fecha lacunas de campo e de casca: `cep` e `telefone` passam a conferir comprimento e DDD,
+  apagar o campo desfaz a marca de erro, o grupo de campo acompanha `--h-field`, a tabela em bloco
+  quebra palavra longa, o bridge Tailwind expõe raio e `design.css` entra em camadas.
 
 ## Pendências
 

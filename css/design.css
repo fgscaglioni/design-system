@@ -3,11 +3,24 @@
    Agregador: importa os arquivos na ordem do sistema.
    Quem consome o pacote aponta para este arquivo só.
 
+   Cada arquivo entra numa camada CSS. A camada existe para o
+   utilitário vencer o componente sem `!important`: um utilitário
+   do Tailwind v4 mora em `utilities`, que fica depois destas.
+
+   A ordem de camada é fixada pela primeira declaração. Importe
+   este arquivo ANTES de `tailwindcss`; na ordem inversa
+   `utilities` entra primeiro e o utilitário perde para o
+   componente. Dentro do primeiro arquivo carregado, a regra
+   `@layer` vem antes dos `@import` de propósito.
+
    print.css e fonts.css ficam de fora: são opt-in, por causa de
-   media="print" e da chamada de fonte.
+   media="print" e da chamada de fonte. Fora de camada, eles
+   vencem o resto por definição, que é o que se quer na folha.
    ============================================================ */
-@import "./tokens.css";
-@import "./base.css";
-@import "./componentes.css";
-@import "./prose.css";
-@import "./graficos.css";
+@layer tokens, base, components, prose, charts;
+
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+@import "./componentes.css" layer(components);
+@import "./prose.css" layer(prose);
+@import "./graficos.css" layer(charts);

@@ -10,6 +10,12 @@
    O `inline` mantém a custom property como ponte: o utilitário
    `bg-bg` lê var(--bg), que o tema escuro reescreve sem recompilar
    nenhuma classe. Sem `inline`, o Tailwind congela o valor do claro.
+
+   Fonte fica de fora: a chave do Tailwind e o token têm o mesmo
+   nome (--font-sans, --font-display, --font-mono). Mapear
+   `--font-sans: var(--font-sans)` é uma referência circular, que
+   resolve para valor inválido. Para trocar a fonte, o consumidor
+   define --font-sans no próprio tema, apontando para outro token.
    ============================================================ */
 
 @import "./tokens.css";
@@ -31,4 +37,8 @@
   --color-series-2: var(--series-2);
   --color-series-3: var(--series-3);
   --color-series-4: var(--series-4);
+
+  /* um raio só no sistema: os dois degraus do Tailwind apontam para --r */
+  --radius-xs: var(--r);
+  --radius-sm: var(--r);
 }

@@ -3,7 +3,7 @@
 Identidade pessoal em código. Acromática com uma cor funcional, mobile first, sem dependência.
 Serve a vários projetos com a mesma moldura: site, produtos, documentos.
 
-Versão atual: **2.10.0**.
+Versão atual: **2.10.1**.
 
 ## O que tem aqui
 
@@ -81,9 +81,9 @@ O repositório é público para leitura. O pacote não é publicado no registro 
 serve aos meus projetos, sob a licença de uso restrito (ver `LICENSE`).
 
 ```bash
-pnpm add "github:fgscaglioni/design-system#v2.10.0"
+pnpm add "github:fgscaglioni/design-system#v2.10.1"
 # ou
-npm i "github:fgscaglioni/design-system#v2.10.0"
+npm i "github:fgscaglioni/design-system#v2.10.1"
 ```
 
 Importar no CSS da aplicação:
