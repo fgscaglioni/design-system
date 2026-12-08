@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaglioni — índice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* =============================================================
+   SCAGLIONI — documento
+   base móvel · só texto, link e um monograma
+   ============================================================= */
+:root{
+  --paper:#F7F4EE;
+  --ink:#14120F;
+  --ink-2:#4A453B;
+  --ink-3:#736D60;
+  --ink-4:#A39C8B;
+  --line:#E4DED1;
+  --accent:#17456B;
+
+  --f:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --m:'Martian Mono',ui-monospace,'SFMono-Regular',monospace;
+
+  /* base móvel */
+  --t-body:17px;
+  --t-lh:1.65;
+  --t-small:13.5px;
+  --t-label:9px;
+  --t-title:30px;
+  --gutter:20px;
+  --sec:40px;
+  --measure:34rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f);
+  font-size:var(--t-body);
+  line-height:var(--t-lh);
+  font-optical-sizing:auto;
+  font-feature-settings:"tnum" 0;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- medida e respiro ---------- */
+.page{
+  max-width:var(--measure);
+  margin:0 auto;
+  padding:40px var(--gutter) 56px;
+}
+
+/* ---------- tipografia ---------- */
+h1{
+  font-size:var(--t-title);
+  font-weight:600;
+  letter-spacing:-.035em;
+  line-height:1.06;
+  margin:0 0 6px;
+  text-wrap:balance;
+}
+.sub{
+  font-family:var(--m);
+  font-size:var(--t-label);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 34px;
+}
+p{
+  margin:0 0 1.15em;
+  color:var(--ink-2);
+  text-wrap:pretty;
+}
+p.intro{color:var(--ink)}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+
+/* rótulo de seção, no lugar de subtítulo */
+.label{
+  font-family:var(--m);
+  font-size:var(--t-label);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 14px;
+}
+
+hr{
+  border:0;
+  border-top:1px solid var(--line);
+  margin:var(--sec) 0;
+}
+
+/* ---------- links ---------- */
+a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);
+  transition:text-decoration-color .12s ease,background .12s ease;
+}
+a:hover{text-decoration-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+a:visited{color:var(--ink-3);text-decoration-color:color-mix(in srgb,var(--ink-3) 40%,transparent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px}
+::selection{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+
+/* ---------- índice de páginas ---------- */
+ul.index{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+ul.index li{
+  padding:0 0 18px;
+}
+ul.index li:last-child{padding-bottom:0}
+ul.index .t{
+  display:block;
+  line-height:1.45;
+}
+ul.index .d{
+  display:block;
+  font-size:var(--t-small);
+  line-height:1.5;
+  color:var(--ink-3);
+  margin-top:2px;
+  max-width:32rem;
+}
+ul.index .date{
+  display:none;
+}
+
+/* lista simples de fora */
+ul.plain{
+  list-style:none;
+  margin:0;
+  padding:0;
+  font-size:var(--t-small);
+  line-height:1.9;
+  color:var(--ink-3);
+}
+ul.plain li::before{
+  content:"·";
+  color:var(--ink-4);
+  margin-right:9px;
+}
+
+/* ---------- monograma ---------- */
+figure{
+  margin:0 0 26px;
+  width:38px;
+  height:38px;
+  color:var(--ink);
+}
+figure svg{display:block;width:100%;height:100%}
+figcaption{
+  position:absolute;
+  width:1px;height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+/* ---------- rodapé ---------- */
+footer{
+  margin-top:var(--sec);
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-family:var(--m);
+  font-size:var(--t-label);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  line-height:2.1;
+}
+footer a{color:var(--ink-3);text-decoration-color:var(--line)}
+footer a:hover{color:var(--accent);background:transparent;text-decoration-color:currentColor}
+
+/* =============================================================
+   degraus de tela
+   ============================================================= */
+@media (min-width:600px){
+  :root{
+    --t-body:17.5px;
+    --t-title:34px;
+    --gutter:28px;
+    --sec:52px;
+    --measure:36rem;
+  }
+  .page{padding-top:56px}
+  ul.index li{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+  }
+}
+
+@media (min-width:820px){
+  :root{
+    --t-body:18px;
+    --t-lh:1.7;
+    --t-title:38px;
+    --gutter:40px;
+    --sec:64px;
+    --measure:38rem;
+  }
+  .page{padding-top:84px}
+  /* coluna de data à esquerda, pendurada, como índice de livro */
+  ul.index li{
+    display:grid;
+    grid-template-columns:74px 1fr;
+    column-gap:18px;
+    padding-bottom:22px;
+  }
+  ul.index .date{
+    display:block;
+    grid-row:1 / span 2;
+    font-family:var(--m);
+    font-size:var(--t-label);
+    letter-spacing:.1em;
+    color:var(--ink-3);
+    padding-top:.42em;
+    font-variant-numeric:tabular-nums;
+  }
+  body{background-image:none}
+}
+
+/* impressão: documento continua documento */
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .page{max-width:none;padding:0}
+  a{color:#000;text-decoration:none}
+  a::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
+  footer{border-top:1px solid #000}
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+
+  <figure>
+    <svg viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="mk">
+      <title id="mk">Monograma FS</title>
+      <path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="1.5"/>
+      <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
+            font-family="Instrument Sans" font-weight="600" font-size="22"
+            letter-spacing="-1.1" fill="currentColor">FS</text>
+    </svg>
+    <figcaption>Monograma FS em cota aberta.</figcaption>
+  </figure>
+
+  <h1>Scaglioni</h1>
+  <p class="sub">prancheta de software · pelotas, rs</p>
+
+  <p class="intro">Faço ferramentas pequenas e páginas que carregam rápido. Este é o índice do que existe
+  hoje. Tudo aqui é mantido à mão, por uma pessoa.</p>
+
+  <hr>
+
+  <p class="label">páginas</p>
+
+  <ul class="index">
+    <li>
+      <span class="date">05.12.26</span>
+      <span class="t"><a href="#">Prancheta</a></span>
+      <span class="d">Identidade de desenho técnico: papel quente, cota na margem, um azul de prumo.</span>
+    </li>
+    <li>
+      <span class="date">04.12.26</span>
+      <span class="t"><a href="#">sifter</a></span>
+      <span class="d">Leitura e conciliação de catálogo. Em produção, com tela de execuções que cabe em 820 px.</span>
+    </li>
+    <li>
+      <span class="date">28.11.26</span>
+      <span class="t"><a href="#">Wireframe é material, não rascunho</a></span>
+      <span class="d">Nota de método. Por que o esqueleto vira linguagem final quando se constrói sozinho.</span>
+    </li>
+    <li>
+      <span class="date">12.11.26</span>
+      <span class="t"><a href="#">Ícones em traço de 1,5</a></span>
+      <span class="d">Grade de 24, canto reto, sem preenchimento. O conjunto inteiro, para copiar.</span>
+    </li>
+  </ul>
+
+  <hr>
+
+  <p class="label">texto</p>
+
+  <p>Escrevo sobre o que faço, sem promessa que não se mede. <a href="#">Método</a> reúne as regras que
+  uso: escopo curto, entrega verificável, número na mão antes do adjetivo. <a href="#">Arquivo</a> guarda
+  o que saiu de uso, com data e motivo.</p>
+
+  <p>Recuso painel decorativo, gráfico que não muda decisão e texto que enfeita. Se uma tela não
+  sobrevive a essa régua, ela não entra.</p>
+
+  <hr>
+
+  <p class="label">fora daqui</p>
+
+  <ul class="plain">
+    <li><a href="#">lattes</a>, <a href="#">github</a>, <a href="#">código público</a></li>
+    <li><a href="#">sifter em produção</a>, <a href="#">painel de experimentos</a></li>
+  </ul>
+
+  <hr>
+
+  <p class="label">contato</p>
+
+  <p>Escreva para <a href="mailto:contato@fgscaglioni.dev.br">contato@fgscaglioni.dev.br</a>.
+  Respondo em até dois dias úteis, com frase curta.</p>
+
+  <footer>
+    <div>última atualização · 05.12.2026</div>
+    <div>documento estático · sem script · sem cookie</div>
+    <div><a href="#">voltar ao topo</a></div>
+  </footer>
+
+</main>
+
+</body>
+</html>

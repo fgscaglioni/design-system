@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="tinta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaglioni · auditoria de semelhança</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/componentes.css">
+<style>
+/* apresentação desta auditoria. Não faz parte do sistema. */
+.sib{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:var(--sp-4)}
+.sib__top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.sib__name{font-family:var(--font-display);font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;margin:0}
+.sib__lic{font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.04em;color:var(--text-3)}
+.sib p{font-size:var(--fs-sm);margin:0 0 var(--sp-2);max-width:none}
+.sib p:last-child{margin-bottom:0}
+.sib b{color:var(--text);font-weight:600}
+.test{display:grid;grid-template-columns:1fr;gap:var(--sp-2);padding:var(--sp-4) 0;border-top:1px solid var(--line)}
+@media(min-width:640px){.test{grid-template-columns:1.6rem 1fr auto;gap:var(--sp-4);align-items:start}}
+.test__n{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-4)}
+.test__q{font-size:var(--fs-sm);color:var(--text-2);margin:0;max-width:52ch}
+.test__q b{color:var(--text)}
+.test .tag{justify-self:start;align-self:start}
+.src{font-size:var(--fs-xs);color:var(--text-3);line-height:1.6}
+.src a{color:var(--text-3);border-bottom-color:var(--line-strong)}
+</style>
+</head>
+<body>
+
+<header class="wrap" style="padding-top:var(--sp-6);padding-bottom:var(--sp-6)">
+  <div class="row-between" style="margin-bottom:var(--sp-5)">
+    <div class="lockup">
+      <span class="wordmark">fgscaglioni</span>
+      <span class="lockup__sep"></span>
+      <span class="lockup__meta">identidade pessoal<br>auditoria 05.12.2026</span>
+    </div>
+    <span class="tag tag--on">semelhança e licença</span>
+  </div>
+
+  <h1 class="display" style="margin-bottom:var(--sp-4)">Não é plágio.<br>É vocabulário.</h1>
+  <p class="lead">Dez sistemas foram comparados. Nenhum deles pode acusar este sistema de cópia pelo
+  desenho: acromático com um acento, linha de 1 px, tracking negativo e mono em rótulo são ideia e
+  convenção, não expressão protegida. O que gera acusação é outra coisa, e está na seção 04.</p>
+</header>
+
+<!-- 01 -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">01</div>
+      <h2 class="shead__title">Veredito em uma linha</h2>
+      <p class="shead__note">Separação entre o que é estilo, o que é código e o que é marca.</p>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-2)">estilo</div>
+        <p class="small" style="margin-bottom:var(--sp-2)">Risco de plágio: <strong>nulo</strong>.</p>
+        <p class="small">Aparência de interface não é protegida por direito autoral. Seria preciso trade
+        dress registrado e distintivo, que sistema neutro não alcança.</p>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-2)">código</div>
+        <p class="small" style="margin-bottom:var(--sp-2)">Risco de cópia: <strong>nulo até agora</strong>.</p>
+        <p class="small">O CSS é autoral. Nenhum trecho de MIT ou Apache foi colado, então não há aviso de
+        copyright a manter.</p>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-2)">marca</div>
+        <p class="small" style="margin-bottom:var(--sp-2)">Risco residual: <strong>baixo</strong>.</p>
+        <p class="small">A sigla FS saiu. A marca é o nome próprio em minúsculas, a forma mais defensável
+        para identidade pessoal sem empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">02</div>
+      <h2 class="shead__title">Os dez irmãos</h2>
+      <p class="shead__note">O que cada um compartilha com este sistema, o que só ele tem, e a licença que
+      permite o quê.</p>
+    </div>
+
+    <div class="grid grid--2">
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">Vercel Geist</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> quase tudo o que é visual. Branco, texto quase preto, borda de 1 px, tracking
+        negativo em título, mono para rótulo.</p>
+        <p><b>Só dele:</b> a fonte Geist, a escala de cinza de 100 a 1000, as cores de fluxo. <span class="sib__lic">fonte OFL 1.1</span></p>
+        <p><b>Por que não acusa:</b> o site e os tokens não são publicados como sistema licenciável, e
+        aparência não é protegida.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">Linear</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> interface quase monocromática com um único acento de alta croma, e elevação por
+        tom, não por sombra.</p>
+        <p><b>Só dele:</b> fundo <span class="tok">#08090a</span> e a escala de luminância em degraus.
+        <span class="sib__lic">produto fechado</span></p>
+        <p><b>Por que não acusa:</b> mesma razão. Nada foi copiado, e o vocabulário é comum em ferramenta de
+        desenvolvimento desde 2023.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">Radix Themes</h3>
+          <span class="tag tag--on">mais próximo</span>
+        </div>
+        <p><b>Compartilha:</b> a arquitetura, não o desenho. O tema é configurado por
+        <span class="tok">accentColor</span> + <span class="tok">grayColor</span> +
+        <span class="tok">radius</span> + <span class="tok">scaling</span>: um acento, uma escala neutra, um
+        raio, uma escala de tamanho.</p>
+        <p><b>Só dele:</b> escala de 12 passos por matiz e biblioteca de 40 componentes.
+        <span class="sib__lic">MIT</span></p>
+        <p><b>Por que importa:</b> é o sistema com quem a arquitetura de tokens mais se parece. Vale citar como
+        referência de arquitetura, como já se cita o Geist como referência de forma.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">Radix Colors</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> a ideia de escala neutra com contraste garantido por degrau.</p>
+        <p><b>Só dele:</b> 12 passos por cor, com garantia de 4,5:1 e 7:1 em passos definidos.
+        <span class="sib__lic">MIT</span></p>
+        <p><b>Diferença que protege:</b> este sistema tem dez tokens semânticos, sem escala numerada. A
+        estrutura é outra.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">shadcn/ui</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> tema por variável CSS, base neutra, token de raio.</p>
+        <p><b>Só dele:</b> componentes copiados para dentro do projeto, em React. <span class="sib__lic">MIT</span></p>
+        <p><b>Por que não acusa:</b> é biblioteca de componente, não sistema de identidade. Usar a mesma
+        abordagem de token não é copiar código.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">IBM Carbon</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> tokens semânticos de superfície, texto e borda, com nome por papel.</p>
+        <p><b>Só dele:</b> paleta azul IBM, grade de 16 colunas, 60 componentes.
+        <span class="sib__lic">Apache 2.0</span></p>
+        <p><b>Por que não acusa:</b> nomenclatura por papel é o padrão da indústria desde 2015.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">GOV.UK Design System</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> documento, uma coluna, link sublinhado, acessibilidade como critério antes do
+        gosto.</p>
+        <p><b>Só dele:</b> o padrão de serviço público britânico e a tipografia Transport.
+        <span class="sib__lic">código MIT, documentação © Crown</span></p>
+        <p><b>Por que não acusa:</b> é a linhagem mais próxima do discurso, e a mais permissiva.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">USWDS</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> sistema público, tokens, ênfase em contraste e alvo de toque.</p>
+        <p><b>Só dele:</b> a estrutura de serviço federal americano.
+        <span class="sib__lic">domínio público, CC0</span></p>
+        <p><b>Por que não acusa:</b> está em domínio público. Não há titular para reclamar.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">Pico CSS</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> <span class="tok">data-theme="light|dark"</span> no elemento raiz e um único
+        <span class="tok">--pico-primary</span> como acento. É exatamente o mesmo mecanismo de troca de tema.</p>
+        <p><b>Só dele:</b> ser classless, aplicando estilo direto em HTML sem classe.
+        <span class="sib__lic">MIT</span></p>
+        <p><b>Por que não acusa:</b> o atributo <span class="tok">data-theme</span> é convenção da web, não
+        invenção de ninguém.</p>
+      </div>
+
+      <div class="sib">
+        <div class="sib__top">
+          <h3 class="sib__name">Simple.css</h3>
+          <span class="tag">risco nulo</span>
+        </div>
+        <p><b>Compartilha:</b> documento primeiro, sem componente, com uma cor de destaque.</p>
+        <p><b>Só dele:</b> simplicidade declarada como produto. <span class="sib__lic">MIT</span></p>
+        <p><b>Por que não acusa:</b> mesma família de intenção, nenhum elemento copiado.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">03</div>
+      <h2 class="shead__title">Os quatro testes de semelhança substancial</h2>
+      <p class="shead__note">É assim que um advogado olha para o caso, não por “parece igual”.</p>
+    </div>
+
+    <div class="test">
+      <div class="test__n">1</div>
+      <p class="test__q"><b>Alguém confundiria os dois produtos?</b> Nenhum dos dez sistemas entrega página
+      pública parecida com esta. O que se parece é o vocabulário, não a peça.</p>
+      <span class="tag">passa</span>
+    </div>
+    <div class="test">
+      <div class="test__n">2</div>
+      <p class="test__q"><b>Existe trecho de código copiado?</b> O CSS foi escrito aqui, sem colar arquivo de
+      terceiro. Nenhuma linha de MIT ou Apache entrou, então não há aviso a manter.</p>
+      <span class="tag">passa</span>
+    </div>
+    <div class="test">
+      <div class="test__n">3</div>
+      <p class="test__q"><b>Existe marca parecida?</b> A sigla FS, que era o ponto fraco, saiu do sistema.
+      Ficou o nome próprio em minúsculas, que não colide com sigla de software.</p>
+      <span class="tag">passa</span>
+    </div>
+    <div class="test">
+      <div class="test__n">4</div>
+      <p class="test__q"><b>Existe alegação plausível de trade dress?</b> Exigiria que o visual fosse
+      distintivo e reconhecido como origem. Sistema neutro, de um produto ainda não publicado, não alcança
+      isso.</p>
+      <span class="tag">passa</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">04</div>
+      <h2 class="shead__title">O risco que existia e saiu</h2>
+      <p class="shead__note">A sigla FS era o único ponto aberto. A decisão foi tirá-la em vez de defendê-la.</p>
+    </div>
+
+    <div class="note" style="margin-bottom:var(--sp-5)">“FS” como monograma de software é escolha comum, e
+    sigla de duas letras nasce disputada. O desenho dentro da moldura era original; a sigla não era. A marca
+    agora é <span class="tok">fgscaglioni</span>, em minúsculas, sem monograma. Isso resolve a confusão por um
+    caminho mais barato do que registrar uma sigla e defendê-la.</div>
+
+    <div class="grid grid--2">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">por que nome próprio, minúsculo</div>
+        <ul style="margin:0;padding-left:1.1em;font-size:var(--fs-sm)">
+          <li>Identidade pessoal se apresenta pelo nome, não por sigla.</li>
+          <li>Minúscula é forma de escrita, não reivindicação de exclusividade.</li>
+          <li>Sem empresa, não há classe de produto a proteger agora.</li>
+          <li>Sigla de duas letras teria de ser defendida em cada projeto. Nome próprio não.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:var(--sp-3)">o que isso custa e o que não resolve</div>
+        <p class="small" style="margin-bottom:var(--sp-2)">Ícone de app e favicon perdem o monograma e usam
+        <span class="tok">fg</span> em bloco. É a única derivação do nome, e ela não aparece em página.</p>
+        <p class="small">Nome próprio não é exclusivo: outra pessoa com o mesmo nome pode assinar
+        <span class="tok">fgscaglioni</span> em outro campo. O que se protege é o conjunto visual, não a
+        palavra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">05</div>
+      <h2 class="shead__title">O que a lei protege</h2>
+      <p class="shead__note">Quatro instrumentos. Nenhum deles cobre “parece com o Vercel”.</p>
+    </div>
+
+    <table class="table table--stack">
+      <thead><tr><th>Instrumento</th><th>Cobre</th><th>Não cobre</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="Instrumento">Direito autoral</td>
+          <td data-label="Cobre">o código, o texto, os elementos gráficos originais</td>
+          <td data-label="Não cobre">a aparência geral, o estilo, a ideia de interface</td>
+        </tr>
+        <tr>
+          <td data-label="Instrumento">Trade dress</td>
+          <td data-label="Cobre">o conjunto visual, quando distintivo e reconhecido como origem</td>
+          <td data-label="Não cobre">sistema neutro, funcional, sem reconhecimento de mercado</td>
+        </tr>
+        <tr>
+          <td data-label="Instrumento">Marca</td>
+          <td data-label="Cobre">nome e símbolo na classe de atividade</td>
+          <td data-label="Não cobre">cor, espaçamento, tipografia, componente</td>
+        </tr>
+        <tr>
+          <td data-label="Instrumento">Licença de fonte</td>
+          <td data-label="Cobre">o direito de usar, embutir e modificar o arquivo</td>
+          <td data-label="Não cobre">impedir que alguém use a mesma fonte</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="src" style="margin-top:var(--sp-4)">Fontes consultadas: Turley Law, sobre trade dress em
+    produto digital (“copyright protects your specific code and your original graphic elements, but it does
+    not protect the overall look and feel”); Copperpod e CANDCIP, sobre proteção de UI por direito autoral e
+    trade dress; repositórios e páginas de licença de Geist, Radix Themes, Radix Colors, shadcn/ui, Carbon,
+    govuk-frontend, USWDS, Pico e Simple.css. Licenças conferidas: Geist OFL 1.1; Radix, shadcn, govuk,
+    Pico, Simple MIT; Carbon Apache 2.0; USWDS domínio público CC0.</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="section">
+  <div class="wrap">
+    <div class="shead">
+      <div class="shead__num">06</div>
+      <h2 class="shead__title">Ações</h2>
+      <p class="shead__note">Cinco itens, em ordem de custo. Nenhum exige redesenhar o sistema.</p>
+    </div>
+
+    <ul class="pend" style="list-style:none;padding:0;margin:0">
+      <li style="display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)">
+        <span class="num" style="color:var(--text-4);flex:0 0 1.5rem">1</span>
+        <span>Documentar a linhagem no <span class="tok">DESIGN.md</span>: Geist como referência de forma,
+        Radix como referência de arquitetura de token. Já está feito; manter a cada versão.</span>
+      </li>
+      <li style="display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)">
+        <span class="num" style="color:var(--text-4);flex:0 0 1.5rem">2</span>
+        <span>Manter o registro de decisões próprias: quatro usos do acento, texto-4 proibido para conteúdo,
+        contraste conferido no carregamento. São elas que sustentam “não é cópia” em conversa pública.</span>
+      </li>
+      <li style="display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)">
+        <span class="num" style="color:var(--text-4);flex:0 0 1.5rem">3</span>
+        <span>Se um dia registrar, buscar <span class="tok">fgscaglioni</span> no INPI e no USPTO. Hoje não há
+        registro, e a identidade é pessoal.</span>
+      </li>
+      <li style="display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)">
+        <span class="num" style="color:var(--text-4);flex:0 0 1.5rem">4</span>
+        <span>Se um dia colar trecho de Radix, shadcn ou Carbon, manter o aviso de copyright do MIT ou do
+        Apache no arquivo. Hoje não há nenhum.</span>
+      </li>
+      <li style="display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)">
+        <span class="num" style="color:var(--text-4);flex:0 0 1.5rem">5</span>
+        <span>Decidir depois se vale registrar. Identidade pessoal existe sem registro, e o pedido em nome de
+        pessoa física vira ativo pessoal, não de produto.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap" style="padding-block:var(--sp-6) var(--sp-8)">
+  <hr class="rule" style="margin-bottom:var(--sp-4)">
+  <div class="row-between">
+    <span class="lockup__meta">scaglioni · auditoria de semelhança · 05.12.2026</span>
+    <span class="mono">não é parecer jurídico</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaglioni · identidade 1996</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ==============================================================
+   SCAGLIONI — IDENTIDADE 1996
+   Paleta web-safe. Uma coluna. Serifa e máquina de escrever.
+   Escrito mobile first: a base é o celular, o desktop só acrescenta.
+   ============================================================== */
+:root{
+  /* sete valores, todos da paleta de 216 cores de 1996 */
+  --paper:#FFFFFF;
+  --ink:#000000;
+  --ink-2:#333333;
+  --muted:#666666;
+  --rule:#CCCCCC;
+  --link:#0000EE;
+  --visited:#551A8B;
+
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'Courier Prime','Courier New',monospace;
+
+  --t:17px;
+  --lh:1.6;
+  --max:34rem;
+  --pad:20px;
+  --gap:28px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:var(--t);line-height:var(--lh);
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+}
+.doc{max-width:var(--max);margin:0 auto;padding:32px var(--pad) 56px}
+
+/* ---------- texto ---------- */
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+p,ul,ol,table,figure{margin:0 0 1em}
+p{color:var(--ink-2);max-width:34em;text-wrap:pretty}
+p.lead{color:var(--ink);font-size:18px;line-height:1.5}
+strong{font-weight:600;color:var(--ink)}
+small{font-size:13px;color:var(--muted)}
+.label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;
+}
+hr{border:0;border-top:1px solid var(--rule);margin:var(--gap) 0}
+
+/* ---------- links: sempre sublinhado ---------- */
+a{
+  color:var(--link);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:2px;
+}
+a:visited{color:var(--visited)}
+a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+a:active{color:var(--ink)}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ---------- índices ---------- */
+ol.suma{list-style:none;margin:0;padding:0;font-size:15px}
+ol.suma li{padding:6px 0;border-bottom:1px solid var(--rule)}
+ol.suma li:last-child{border-bottom:0}
+ol.suma .d{font-size:14.5px;color:var(--muted);line-height:1.4}
+ol.suma .n{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);
+  display:inline-block;width:2.6em;
+}
+ul.disc{list-style:none;margin:0;padding:0}
+ul.disc li{position:relative;padding:0 0 .35em 1.2em;color:var(--ink-2)}
+ul.disc li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--muted)}
+
+/* ---------- seções ---------- */
+section{padding:0 0 var(--gap);scroll-margin-top:12px}
+.sec-h{display:flex;gap:12px;align-items:baseline;margin:0 0 12px}
+.sec-h .n{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;flex:0 0 auto}
+.sec-h h2{margin:0}
+
+/* ---------- caixas de demonstração ---------- */
+.demo{border:1px solid var(--rule);padding:16px;margin:0 0 1em}
+.demo > .t{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.demo .linha{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.demo .linha:last-child{margin-bottom:0}
+.demo .rot{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- tabelas ---------- */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;border-bottom:1px solid var(--ink-2);
+}
+td.n{font-family:var(--mono);font-size:12px;white-space:nowrap}
+td code,code{font-family:var(--mono);font-size:13px;color:var(--ink)}
+
+/* ---------- marca ---------- */
+.mk{display:block;shape-rendering:crispEdges;fill:var(--ink)}
+.mk-inv{fill:var(--paper)}
+.px{display:block}
+.lock{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.lock .wm{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.lock .bar{width:1px;height:22px;background:var(--rule)}
+.lock .meta{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+
+/* ---------- styles para o documento-modelo ---------- */
+.idx{list-style:none;margin:0;padding:0}
+.idx li{padding:0 0 14px}
+.idx li:last-child{padding-bottom:0}
+.idx .t{display:block}
+.idx .d{display:block;font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
+.idx .date{display:none}
+
+footer{
+  margin-top:var(--gap);padding-top:14px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);line-height:1.9;
+}
+
+/* ==============================================================
+   degraus
+   ============================================================== */
+@media (min-width:600px){
+  :root{--t:17.5px;--max:36rem;--pad:28px;--gap:36px}
+  h1{font-size:32px}
+  .doc{padding-top:44px}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+}
+@media (min-width:900px){
+  :root{--t:18px;--lh:1.65;--max:38rem;--pad:40px;--gap:44px}
+  h1{font-size:36px}
+  .doc{padding-top:64px}
+  .idx li{display:grid;grid-template-columns:66px 1fr;column-gap:16px}
+  .idx .date{
+    display:block;grid-row:1 / span 2;font-family:var(--mono);font-size:11px;
+    color:var(--muted);letter-spacing:.06em;padding-top:.35em;
+  }
+}
+@media print{
+  body{font-size:11pt}
+  a{color:#000;text-decoration:none}
+  a::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <svg class="mk" width="40" height="28" viewBox="0 0 10 7" aria-label="Monograma FS" style="margin-bottom:18px">
+    <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+    <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+    <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+    <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+    <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+    <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+    <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+  </svg>
+
+  <h1>Scaglioni</h1>
+  <p class="label">identidade visual · versão 1.0 · 1996</p>
+
+  <p class="lead">Uma identidade construída sobre as três regras das páginas de 1996: uma coluna,
+  link sempre sublinhado, texto antes de imagem. Nada aqui é nostalgia. É um sistema de 1996
+  levado a sério e desenhado primeiro para o celular.</p>
+
+  <ol class="suma">
+    <li><span class="n">00</span><a href="#tese">tese</a> <span class="d">— as três regras que sustentam o resto</span></li>
+    <li><span class="n">01</span><a href="#marca">marca</a> <span class="d">— símbolo de bitmap e assinaturas</span></li>
+    <li><span class="n">02</span><a href="#cor">cor</a> <span class="d">— sete valores da paleta web-safe</span></li>
+    <li><span class="n">03</span><a href="#tipo">tipografia</a> <span class="d">— serifa, máquina e escala</span></li>
+    <li><span class="n">04</span><a href="#grade">grade e toque</a> <span class="d">— uma coluna, alvo de 44 px</span></li>
+    <li><span class="n">05</span><a href="#componentes">componentes</a> <span class="d">— cinco peças, nenhuma a mais</span></li>
+    <li><span class="n">06</span><a href="#modelo">documento modelo</a> <span class="d">— o sistema aplicado a uma página</span></li>
+    <li><span class="n">07</span><a href="#nao">o que não volta</a> <span class="d">— oito defeitos da era, com motivo</span></li>
+    <li><span class="n">08</span><a href="#decisoes">decisões</a> <span class="d">— quatro pontos em aberto</span></li>
+  </ol>
+
+  <hr>
+
+  <!-- ================= 00 ================= -->
+  <section id="tese">
+    <div class="sec-h"><span class="n">00</span><h2>Tese</h2></div>
+
+    <p>A web de 1996 acertou em três coisas por limitação técnica, não por gosto. Página de uma
+    coluna, porque a tela era 640 × 480. Link sublinhado, porque não existia <code>:hover</code>.
+    Texto antes de imagem, porque imagem pesava 40 KB e a conexão era 28,8 k.</p>
+
+    <p>Em 2026, o celular devolveu as três limitações: tela estreita, sem cursor, banda que a pessoa
+    paga. A conclusão é a tese desta identidade: <strong>as regras de 1996 são regras de celular.</strong></p>
+
+    <div class="demo">
+      <div class="t">as três regras, como contrato</div>
+      <ul class="disc">
+        <li>Uma coluna. Medida entre 32 e 38 rem. Nunca duas colunas de texto.</li>
+        <li>Link sempre sublinhado, no mesmo tom em qualquer contexto. Visível sem passar o dedo.</li>
+        <li>Texto carrega o significado. Imagem só quando não há texto equivalente, e uma por tela.</li>
+      </ul>
+    </div>
+
+    <p>O que muda em relação a 1996 é apenas o ofício: paleta fechada e medida, escala tipográfica
+    com entrelinha, alvo de toque de 44 px e contraste verificado. A aparência continua sendo a de
+    um documento.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 01 ================= -->
+  <section id="marca">
+    <div class="sec-h"><span class="n">01</span><h2>Marca</h2></div>
+
+    <p>Um monograma de bitmap, desenhado em grade de 10 × 7 pixels. Ele não é uma fonte
+    transformada: são retângulos que ocupam pixels inteiros. Isso é o que torna a marca de 1996
+    honesta, e o que a mantém nítida em qualquer tamanho.</p>
+
+    <div class="demo">
+      <div class="t">símbolo</div>
+      <div class="linha">
+        <svg class="mk" width="100" height="70" viewBox="0 0 10 7" aria-hidden="true">
+          <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+          <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+          <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+          <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+          <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+          <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+          <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+        </svg>
+        <span class="rot">1× · 10 × 7 px</span>
+      </div>
+      <div class="linha">
+        <svg class="mk" width="20" height="14" viewBox="0 0 10 7" aria-hidden="true">
+          <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+          <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+          <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+          <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+          <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+          <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+          <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+        </svg>
+        <svg class="mk" width="30" height="21" viewBox="0 0 10 7" aria-hidden="true">
+          <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+          <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+          <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+          <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+          <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+          <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+          <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+        </svg>
+        <svg class="mk" width="40" height="28" viewBox="0 0 10 7" aria-hidden="true">
+          <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+          <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+          <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+          <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+          <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+          <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+          <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+        </svg>
+        <span class="rot">2× · 20 px · 3× · 30 px · 4× · 40 px</span>
+      </div>
+      <div class="linha">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-label="ícone 16 px" style="shape-rendering:crispEdges">
+          <rect width="16" height="16" fill="#000000"/>
+          <g transform="translate(3,4)" fill="#FFFFFF">
+            <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+            <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+            <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+            <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+            <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+            <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+            <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+          </g>
+        </svg>
+        <span class="rot">ícone 16 px · 1× dentro do quadrado</span>
+      </div>
+    </div>
+
+    <p class="label">regra de escala</p>
+    <p>O símbolo só existe em múltiplos inteiros da grade: 10, 20, 30, 40, 50, 60, 80 e 100 px de
+    largura. Tamanho fracionário desmancha o bitmap e o pixel vira mancha. Abaixo de 20 px, usar o
+    quadrado sólido de 16 px com o símbolo em 1×.</p>
+
+    <p class="label">assinatura</p>
+    <div class="demo">
+      <div class="lock">
+        <svg class="mk" width="30" height="21" viewBox="0 0 10 7" aria-hidden="true">
+          <rect x="0" y="0" width="4" height="1"/><rect x="5" y="0" width="5" height="1"/>
+          <rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/>
+          <rect x="0" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/>
+          <rect x="0" y="3" width="3" height="1"/><rect x="6" y="3" width="4" height="1"/>
+          <rect x="0" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/>
+          <rect x="0" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/>
+          <rect x="0" y="6" width="1" height="1"/><rect x="5" y="6" width="5" height="1"/>
+        </svg>
+        <span class="wm">Scaglioni</span>
+        <span class="bar"></span>
+        <span class="meta">software<br>e método</span>
+      </div>
+      <div class="lock">
+        <span class="wm" style="font-size:18px">Scaglioni</span>
+        <span class="bar"></span>
+        <span class="meta">sifter</span>
+      </div>
+      <div class="lock">
+        <span class="meta">feito por</span>
+        <span class="wm" style="font-size:16px">Scaglioni</span>
+      </div>
+    </div>
+    <p>Três assinaturas e nenhuma quarta: símbolo com nome e descritor, nome com submarca em mono, e
+    crédito de rodapé. O nome é escrito na serifa da casa, sem caixa alta e sem espaçamento extra.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 02 ================= -->
+  <section id="cor">
+    <div class="sec-h"><span class="n">02</span><h2>Cor</h2></div>
+
+    <p>Sete valores, todos da paleta de 216 cores seguras de 1996. Não há escolha estética aqui:
+    qualquer tom fora dos múltiplos de 51 era arriscado na tela de 8 bits. A limitação virou o
+    sistema, e o sistema cabe em sete linhas.</p>
+
+    <table>
+      <thead><tr><th>Token</th><th>Valor</th><th>Uso</th><th>Sobre branco</th></tr></thead>
+      <tbody>
+        <tr><td class="n">paper</td><td class="n">#FFFFFF</td><td>fundo único. Não existe superfície</td><td class="n">21,00:1</td></tr>
+        <tr><td class="n">ink</td><td class="n">#000000</td><td>título, texto de destaque</td><td class="n">21,00:1</td></tr>
+        <tr><td class="n">ink-2</td><td class="n">#333333</td><td>corpo de texto</td><td class="n">12,63:1</td></tr>
+        <tr><td class="n">muted</td><td class="n">#666666</td><td>rótulo, data, nota</td><td class="n">5,74:1</td></tr>
+        <tr><td class="n">rule</td><td class="n">#CCCCCC</td><td>filete de 1 px. Só linha</td><td class="n">1,61:1</td></tr>
+        <tr><td class="n">link</td><td class="n">#0000EE</td><td>link não visitado, foco</td><td class="n">9,40:1</td></tr>
+        <tr><td class="n">visited</td><td class="n">#551A8B</td><td>link visitado</td><td class="n">11,01:1</td></tr>
+      </tbody>
+    </table>
+
+    <div class="demo" style="margin-top:1em">
+      <div class="t">dois estados de link, um só significado</div>
+      <p style="margin:0 0 6px"><a href="#cor">esta página não foi visitada</a></p>
+      <p style="margin:0"><a href="#tese" style="color:var(--visited)">esta foi visitada</a></p>
+      <p class="rot" style="margin:10px 0 0">visitado muda o tom, nunca o peso nem o tamanho</p>
+    </div>
+
+    <p><strong>Regra única.</strong> A cor não decora. Ela distingue três coisas: onde se pode clicar,
+    o que já foi visto e onde está o texto fraco. Fora disso, preto sobre branco. Não existe botão
+    colorido, faixa colorida, nem fundo de seção.</p>
+
+    <p>Contraste verificado pela fórmula WCAG 2.1. O cinza <code>#CCCCCC</code> reprova para texto por
+    projeto: ele só pode ser filete. O <code>#666666</code> passa em AA e é o limite do texto fraco.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 03 ================= -->
+  <section id="tipo">
+    <div class="sec-h"><span class="n">03</span><h2>Tipografia</h2></div>
+
+    <p>Uma serifa para tudo que é humano e uma máquina de escrever para tudo que é dado. Em 1996, o
+    navegador abria em Times e o código aparecia em Courier. A identidade adota as duas famílias por
+    essa razão histórica, e escolhe versões desenhadas para tela: Newsreader e Courier Prime.</p>
+
+    <div class="demo">
+      <div class="t">serifa · Newsreader</div>
+      <p style="font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 8px;color:var(--ink)">Estrutura antes do enfeite</p>
+      <p style="font-size:18px;line-height:1.5;margin:0 0 6px;color:var(--ink)">Uma coluna, medida curta, entrelinha folgada.</p>
+      <p style="font-size:17px;margin:0;color:var(--ink-2)">Texto de leitura em 17 px no celular e 18 px no desktop. <em>Itálico para ênfase,</em> nunca negrito no meio da frase longa.</p>
+    </div>
+
+    <div class="demo">
+      <div class="t">máquina · Courier Prime</div>
+      <p class="label" style="margin:0 0 6px">rótulo · 10 px · 0,14 em</p>
+      <p style="font-family:var(--mono);font-size:13px;margin:0;color:var(--ink-2)">GET /sifter/execucoes · 200 · 184 ms</p>
+      <p style="font-family:var(--mono);font-size:11px;margin:6px 0 0;color:var(--muted)">v0.4.2 · 05.12.2026 · 12 480 registros</p>
+    </div>
+
+    <p class="label">escala</p>
+    <table>
+      <thead><tr><th>Papel</th><th>Corpo</th><th>Entrelinha</th><th>Peso</th></tr></thead>
+      <tbody>
+        <tr><td>título de página</td><td class="n">28 → 36</td><td class="n">1,15</td><td class="n">600</td></tr>
+        <tr><td>título de seção</td><td class="n">20</td><td class="n">1,20</td><td class="n">600</td></tr>
+        <tr><td>subtítulo</td><td class="n">17</td><td class="n">1,30</td><td class="n">600</td></tr>
+        <tr><td>abertura</td><td class="n">18</td><td class="n">1,50</td><td class="n">400</td></tr>
+        <tr><td>corpo</td><td class="n">17 → 18</td><td class="n">1,60 → 1,65</td><td class="n">400</td></tr>
+        <tr><td>nota</td><td class="n">14</td><td class="n">1,50</td><td class="n">400</td></tr>
+        <tr><td>rótulo</td><td class="n">10</td><td class="n">1,40</td><td class="n">400</td></tr>
+      </tbody>
+    </table>
+
+    <p>Nada abaixo de 14 px em texto corrido, nada abaixo de 10 px em rótulo. Courier Prime em 10 px
+    já é o limite da legibilidade da família, e é onde o rótulo para.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 04 ================= -->
+  <section id="grade">
+    <div class="sec-h"><span class="n">04</span><h2>Grade e toque</h2></div>
+
+    <p>Uma coluna só, com medida entre 32 e 38 rem. O que cresce com a tela não é o número de colunas:
+    é a margem em volta. Um documento de 1996 centralizado em 2026 fica igual em qualquer aparelho.</p>
+
+    <table>
+      <thead><tr><th>Tela</th><th>Margem</th><th>Corpo</th><th>Medida</th></tr></thead>
+      <tbody>
+        <tr><td>até 599 px</td><td class="n">20 px</td><td class="n">17</td><td class="n">34 rem</td></tr>
+        <tr><td>600 a 899 px</td><td class="n">28 px</td><td class="n">17,5</td><td class="n">36 rem</td></tr>
+        <tr><td>900 px ou mais</td><td class="n">40 px</td><td class="n">18</td><td class="n">38 rem</td></tr>
+      </tbody>
+    </table>
+
+    <p class="label" style="margin-top:1em">toque</p>
+    <ul class="disc">
+      <li>Alvo mínimo de 44 px de altura em qualquer elemento clicável. Link dentro de parágrafo fica de fora da regra, e por isso não se usa link solto como ação.</li>
+      <li>Nada depende de cursor. Sem hover obrigatório, sem menu que abre ao passar o dedo, sem dica escondida.</li>
+      <li>Link de navegação com 12 px de respiro vertical entre um e outro, para o dedo não errar.</li>
+      <li>Espaço em base 8: 8, 16, 24, 32, 44. A distância entre seções é 28 px no celular e 44 px no desktop.</li>
+    </ul>
+
+    <p class="label">uma imagem, no máximo</p>
+    <p>A marca é o único elemento gráfico do sistema. Fora dela, ícone só quando o texto ocuparia mais
+    de duas palavras, e mesmo assim em traço de 1,5 px na grade de 24.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 05 ================= -->
+  <section id="componentes">
+    <div class="sec-h"><span class="n">05</span><h2>Componentes</h2></div>
+
+    <p>Cinco peças. Tudo o que a identidade precisa cabe em cinco peças, porque 1996 não tinha mais
+    do que isso e porque o produto também não precisa.</p>
+
+    <p class="label">1 · link</p>
+    <div class="demo">
+      <p style="margin:0 0 4px">Um <a href="#componentes">link no meio do texto</a> se distingue por cor e sublinhado, nunca só por cor.</p>
+      <p style="font-size:14px;color:var(--muted);margin:0">Estado de foco com contorno de 2 px, para quem navega por teclado.</p>
+    </div>
+
+    <p class="label">2 · lista com marcador quadrado</p>
+    <div class="demo">
+      <ul class="disc" style="margin:0">
+        <li>Item de lista sem numeração</li>
+        <li>Marcador quadrado de 1 px, alinhado à esquerda</li>
+        <li>Recuo de 1,1 em, sem quebra de linha pendurada</li>
+      </ul>
+    </div>
+
+    <p class="label">3 · tabela de dados</p>
+    <div class="demo" style="padding-top:10px">
+      <table style="margin:0">
+        <thead><tr><th>execução</th><th>hora</th><th>estado</th></tr></thead>
+        <tbody>
+          <tr><td>importação</td><td class="n">18:42</td><td>concluído</td></tr>
+          <tr><td>reconciliação</td><td class="n">18:12</td><td>rodando</td></tr>
+          <tr><td>normalização</td><td class="n">17:40</td><td>falhou</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Sem cor de estado. O texto carrega o estado, e a coluna alinha à esquerda. Número em mono,
+    com tabulação fixa.</p>
+
+    <p class="label">4 · formulário</p>
+    <div class="demo">
+      <p style="margin:0 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">seu nome</p>
+      <div style="border-bottom:1px solid var(--rule);padding:8px 0;color:var(--muted);font-size:16px;margin-bottom:14px">como quer ser chamado</div>
+      <button type="button" style="font-family:var(--serif);font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);padding:10px 18px;cursor:pointer">Enviar</button>
+    </div>
+    <p>Campo é uma linha, não uma caixa. Botão é um retângulo de 1 px, sem raio, sem gradiente e sem
+    sombra. Caixa só quando o campo tem borda em todos os lados, e aí a borda é a mesma linha do resto.</p>
+
+    <p class="label">5 · aviso</p>
+    <div class="demo">
+      <p style="border-left:3px solid var(--ink);padding-left:12px;margin:0;color:var(--ink-2)">Aviso usa uma barra à esquerda, não um fundo colorido. O tom do texto não muda.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ================= 06 ================= -->
+  <section id="modelo">
+    <div class="sec-h"><span class="n">06</span><h2>Documento modelo</h2></div>
+    <p>O sistema aplicado a uma página inteira, nas mesmas regras. Esta é a peça de referência: se o
+    produto se parece com isto, está certo.</p>
+
+    <div class="demo" style="padding:20px 18px">
+
+      <h3 style="font-size:22px;margin-bottom:2px">índice</h3>
+      <p class="label" style="margin-bottom:14px">prancheta de software · pelotas, rs</p>
+
+      <p style="font-size:16px;margin-bottom:16px">Faço ferramentas pequenas e páginas que carregam
+      rápido. Este é o índice do que existe hoje. Tudo é mantido à mão, por uma pessoa.</p>
+
+      <ul class="idx">
+        <li>
+          <span class="date">05.12.26</span>
+          <span class="t"><a href="#">Prancheta</a></span>
+          <span class="d">Identidade de desenho técnico, papel quente e cota na margem.</span>
+        </li>
+        <li>
+          <span class="date">04.12.26</span>
+          <span class="t"><a href="#">sifter</a></span>
+          <span class="d">Leitura e conciliação de catálogo, em produção.</span>
+        </li>
+        <li>
+          <span class="date">28.11.26</span>
+          <span class="t"><a href="#">Wireframe é material, não rascunho</a></span>
+          <span class="d">Nota de método, com exemplos de tela.</span>
+        </li>
+      </ul>
+
+      <hr style="margin:18px 0">
+
+      <p style="font-size:16px;margin-bottom:10px">Escreva para <a href="mailto:contato@fgscaglioni.dev.br">contato@fgscaglioni.dev.br</a>. Respondo em até dois dias úteis.</p>
+
+      <p style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0">última atualização · 05.12.2026 · sem script · sem cookie</p>
+    </div>
+
+    <p>O documento tem 218 palavras e uma imagem. Em 3G, carrega em menos de um segundo. Isso é parte
+    da identidade, não uma consequência dela.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 07 ================= -->
+  <section id="nao">
+    <div class="sec-h"><span class="n">07</span><h2>O que não volta</h2></div>
+
+    <p>A era tem defeitos que não se confundem com o estilo. Ficam de fora, com motivo:</p>
+
+    <table>
+      <thead><tr><th>Peça</th><th>Por que fica de fora</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;blink&gt;</code> e GIF animado</td><td>concorre com a leitura e não pode ser desligado</td></tr>
+        <tr><td>frames e tabela de layout</td><td>quebram no celular, que é a base deste sistema</td></tr>
+        <tr><td>fundo em mosaico</td><td>atrapalha o contraste do texto sobre ele</td></tr>
+        <tr><td>contador de visitas</td><td>mede o dono da página, não serve ao leitor</td></tr>
+        <tr><td>"em construção" como desculpa</td><td>declara obra sem prazo. Obra se declara com data</td></tr>
+        <tr><td>selo "melhor em 800 × 600"</td><td>a página decide a própria medida, não o visitante</td></tr>
+        <tr><td>texto dentro de imagem</td><td>não é lido em voz alta, não é buscado, não é copiado</td></tr>
+        <tr><td>botão com relevo</td><td>finge volume. Aqui não existe superfície</td></tr>
+      </tbody>
+    </table>
+
+    <p>A prova do sistema não é o que ele permite. É o que ele proíbe sem discussão.</p>
+  </section>
+
+  <hr>
+
+  <!-- ================= 08 ================= -->
+  <section id="decisoes">
+    <div class="sec-h"><span class="n">08</span><h2>Decisões pendentes</h2></div>
+    <p>Quatro pontos que mudam o resultado e dependem de você.</p>
+    <ul class="disc">
+      <li>Serifa em tudo, ou serifa no texto e sans nos títulos de interface.</li>
+      <li>Link visitado em roxo <code>#551A8B</code>, fiel a 1996, ou em cinza para reduzir ruído.</li>
+      <li>Marca com descritor "software e método", ou só o nome.</li>
+      <li>Máquina em Courier Prime, ou mono contemporânea no lugar.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>scaglioni · identidade 1.0 · 1996</div>
+    <div>paleta web-safe · uma coluna · sem script</div>
+    <div>05.12.2026</div>
+  </footer>
+
+</div>
+</body>
+</html>

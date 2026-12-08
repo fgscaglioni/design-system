@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaglioni · Referências e linhagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFCFB;--surface:#fff;--sunken:#F5F4F1;--line:#E3E2DD;--line-s:#C6C4BD;
+  --ink:#16161A;--ink-2:#4B4B53;--ink-3:#75757E;--ink-4:#A2A2AA;
+  --accent:#1B44D6;
+  --sans:'Inter',system-ui,sans-serif;--disp:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{font-family:var(--disp);font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:14px}
+h2{font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:-.025em;margin-bottom:6px}
+h3{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+p{color:var(--ink-2);max-width:66ch}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.shead{margin-bottom:26px}
+.shead .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-4);letter-spacing:.08em}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500;border-bottom:1px solid var(--line-s)}
+td code{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:var(--sunken);padding:1px 4px;border:1px solid var(--line)}
+.verdict{border:1px solid var(--line-s);border-left:3px solid var(--ink);background:var(--surface);padding:20px 22px;margin:22px 0}
+.verdict p{color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-4)}
+.card b{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:-.01em}
+.card p{font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+.lever{border-top:1px solid var(--line-s);padding:16px 0;display:grid;grid-template-columns:150px 1fr;gap:24px}
+.lever .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);line-height:1.6}
+.lever .k b{display:block;color:var(--ink);font-weight:500}
+.lever p{font-size:13.5px}
+.src{font-family:var(--mono);font-size:10.5px;color:var(--ink-4);letter-spacing:.02em}
+.specimen{font-family:var(--disp);font-size:26px;font-weight:600;letter-spacing:-.03em;margin:2px 0 0}
+.specimen.alt{font-family:'Newsreader',serif;font-weight:500;letter-spacing:-.01em}
+.specimen.mono2{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}.lever{grid-template-columns:1fr;gap:8px}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section style="padding-top:56px">
+  <div class="mono" style="margin-bottom:14px">scaglioni · referências do deck 0.1</div>
+  <h1>De onde veio cada decisão</h1>
+  <p>Você reconheceu o desenho porque ele vem de quatro sistemas que dominam ferramenta de
+  desenvolvimento desde 2023. Abaixo: o que eu copiei, com o valor exato da fonte, e o que é decisão
+  própria.</p>
+
+  <div class="verdict">
+    <p><b>Veredito.</b> A forma do deck é 85% linhagem. Identidade acromática, borda de 1 px, zero sombra,
+    tracking negativo no título, uma cor só, mono em rótulo: isso é o vocabulário comum de Vercel, Linear,
+    Resend e xAI. O que é meu no deck são três coisas: o wireframe tratado como material final, o
+    monograma FS dentro da moldura e a regra de quatro usos para o acento. Três decisões em vinte não
+    sustentam uma marca.</p>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><div class="n">01</div><h2>Linhagem, valor por valor</h2>
+    <p class="src">Fontes: ~/.hermes/skills/creative/popular-web-designs/templates/{vercel,linear.app,resend,x.ai}.md</p></div>
+  <table>
+    <thead><tr><th>Traço no deck</th><th>Valor no deck</th><th>De onde veio</th><th>Valor na fonte</th></tr></thead>
+    <tbody>
+      <tr><td>Borda como estrutura, zero sombra</td><td><code>1px var(--line)</code>, nenhum <code>box-shadow</code></td><td>Vercel</td><td><code>0 0 0 1px rgba(0,0,0,.08)</code> no lugar de <code>border</code></td></tr>
+      <tr><td>Escuro sem sombra, por degrau de tom</td><td><code>#0C0C0E</code> → <code>#131316</code></td><td>Linear</td><td><code>rgba(255,255,255,.02)</code> a <code>.05</code></td></tr>
+      <tr><td>Tracking negativo no display</td><td><code>-.045em</code> a 76 px</td><td>Vercel / Resend</td><td><code>-2,4px</code> a 48 px · <code>-2,8px</code> a 56 px</td></tr>
+      <tr><td>Três pesos, sem bold</td><td>400 / 500 / 600</td><td>Vercel</td><td>400 / 500 / 600, sem 700</td></tr>
+      <tr><td>Uma cor cromática no sistema inteiro</td><td>1 acento, 4 usos</td><td>Linear</td><td>índigo único <code>#5e6ad2</code></td></tr>
+      <tr><td>Texto quase preto, nunca <code>#000</code></td><td><code>#16161A</code></td><td>Vercel / Linear</td><td><code>#171717</code> · <code>#f7f8f8</code></td></tr>
+      <tr><td>Mono só em rótulo técnico</td><td>10,5 px, caixa alta, <code>.08em</code></td><td>Vercel / xAI</td><td>mono 12 px caixa alta · botão mono <code>1,4px</code></td></tr>
+      <tr><td>Raio mínimo</td><td>2 px</td><td>xAI</td><td><code>0px</code> em botão, cartão e campo</td></tr>
+      <tr><td>Família sans + mono</td><td>Inter / Inter Tight + JetBrains Mono</td><td>Vercel / Resend / xAI</td><td>Geist + Geist Mono · Inter + Commit Mono</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:18px"><b>Provável culpado da memória:</b> Vercel. Preto e branco cirúrgico, Geist, borda
+  hairline, título comprimido, rodapé com mono. Se a lembrança veio de dashboard, é Linear. Se veio de página
+  de produto escura com um acento, é Resend.</p>
+</section>
+
+<section>
+  <div class="shead"><div class="n">02</div><h2>O que sobrevive como decisão própria</h2></div>
+  <div class="grid3">
+    <div class="card"><span class="tag">01</span><b>Wireframe é material</b><p>O estado vazio e o rascunho usam o mesmo vocabulário do produto cheio. Nenhum sistema da lista faz isso como linguagem declarada.</p></div>
+    <div class="card"><span class="tag">02</span><b>Monograma na moldura</b><p>FS tipográfico em caixa de 1 px, com área de respiro e redução até 16 px. Não é copiado de nenhum dos quatro.</p></div>
+    <div class="card"><span class="tag">03</span><b>Regra de quatro usos</b><p>O acento só existe em foco, link, item ativo e ação primária. É regra executável, não recomendação.</p></div>
+  </div>
+  <p style="margin-top:18px">Três decisões boas não bastam. O resto era default, e é exatamente o que você sentiu.</p>
+</section>
+
+<section>
+  <div class="shead"><div class="n">03</div><h2>Quatro alavancas para sair da linhagem</h2>
+  <p>Cada uma mantém o seu pedido: limpo, minimalista, poucas cores, perto do wireframe, leitura confortável.</p></div>
+
+  <div class="lever">
+    <div class="k"><b>Alavanca 1</b>papel, não tela</div>
+    <div>
+      <p>Trocar o cinza-frio de ferramenta por papel quente. Fundo <code style="font-family:var(--mono);font-size:11px">#F7F4EE</code>,
+      tinta <code style="font-family:var(--mono);font-size:11px">#14120F</code>, linha <code style="font-family:var(--mono);font-size:11px">#DED8CB</code>.
+      Isso desloca a marca de "dev tool" para "impresso técnico". Nenhum dos quatro usa papel quente.</p>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:8px">Custo: baixo. Só troca de token. Contraste de <code>#14120F</code> sobre <code>#F7F4EE</code>: 17,03:1.</p>
+    </div>
+  </div>
+
+  <div class="lever">
+    <div class="k"><b>Alavanca 2</b>sair da tríade Inter</div>
+    <div>
+      <p>Inter, Geist e JetBrains Mono são as fontes mais usadas de 2023 a 2026 em produto de software. Trocar por
+      par com caráter e leitura boa: <b>Instrument Sans</b> ou <b>Hanken Grotesk</b> para texto, <b>Martian Mono</b>
+      ou <b>IBM Plex Mono</b> para rótulo. Todas abertas.</p>
+      <p class="specimen alt" style="margin-top:10px">Scaglioni · leitura longa</p>
+      <p class="specimen mono2" style="font-size:15px;margin-top:4px">SCAGLIONI · RÓTULO</p>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:8px">Custo: baixo. Já há seletor de fonte no deck para comparar.</p>
+    </div>
+  </div>
+
+  <div class="lever">
+    <div class="k"><b>Alavanca 3</b>marca de cota</div>
+    <div>
+      <p>Um dispositivo gráfico repetido: marcas de cota na margem, como desenho de arquiteto, com numeração de
+      seção em mono. Vira assinatura reconhecível em qualquer produto, custa uma borda e um número. Hoje o deck
+      tem os números, mas sem o desenho técnico em volta.</p>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:8px">Custo: médio. Precisa de componente de layout, não só de token.</p>
+    </div>
+  </div>
+
+  <div class="lever">
+    <div class="k"><b>Alavanca 4</b>botão sem preenchimento</div>
+    <div>
+      <p>Ação primária em contorno de 1 px, não em bloco preto. Vercel, Linear e xAI usam bloco cheio. Inverter
+      essa convenção mantém o minimalismo e cria um gesto de marca visível em toda tela.</p>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:8px">Custo: baixo. Custa hierarquia: exige peso de texto e posição para o botão principal não sumir.</p>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="shead"><div class="n">04</div><h2>Três direções, mesma base</h2></div>
+  <table>
+    <thead><tr><th>Direção</th><th>Fundo / tinta</th><th>Fontes</th><th>Assinatura</th></tr></thead>
+    <tbody>
+      <tr><td><b>Prancheta</b><br><span style="font-size:12px;color:var(--ink-3)">desenho técnico, papel</span></td><td><code>#F7F4EE</code> / <code>#14120F</code></td><td>Instrument Sans + Martian Mono</td><td>marcas de cota na margem, botão em contorno</td></tr>
+      <tr><td><b>Instrumento</b><br><span style="font-size:12px;color:var(--ink-3)">painel, precisão</span></td><td><code>#FFFFFF</code> / <code>#111114</code></td><td>Hanken Grotesk + IBM Plex Mono</td><td>cantos 0 px, numeração de seção, réguas de 8 px visíveis</td></tr>
+      <tr><td><b>Editorial</b><br><span style="font-size:12px;color:var(--ink-3)">leitura, ensaio</span></td><td><code>#FAF8F4</code> / <code>#1A1815</code></td><td>Newsreader nos títulos + Inter no texto + mono no rótulo</td><td>título em serifa, filete duplo, capitular</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:18px">A <b>Prancheta</b> é a que mais se afasta da linhagem mantendo tudo que você pediu.
+  A <b>Editorial</b> é a mais bonita e a mais distante de "quase wireframe". A <b>Instrumento</b> é a mais segura e
+  a mais parecida com o que você já viu.</p>
+</section>
+
+<div style="padding:34px 0 60px" class="mono">scaglioni · referências · 05/12/2026</div>
+</div>
+</body>
+</html>

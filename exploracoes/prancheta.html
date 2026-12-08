@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-cotas="on">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaglioni · Prancheta 0.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   PRANCHETA — identidade de desenho técnico
+   papel quente · cota na margem · botão por contorno
+   ========================================================== */
+:root{
+  --paper:#F7F4EE;
+  --surface:#FFFDF8;
+  --sunken:#EFEAE0;
+  --line:#DED8CB;
+  --line-s:#C3BCAC;
+  --ink:#14120F;
+  --ink-2:#4A453B;
+  --ink-3:#736D60;
+  --ink-4:#A39C8B;
+  --accent:#17456B;
+  --accent-soft:rgba(23,69,107,.07);
+  --font:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Martian Mono','JetBrains Mono',ui-monospace,monospace;
+  --r:2px;
+  --max:1040px;
+}
+html[data-theme="dark"]{
+  --paper:#14120F;
+  --surface:#1B1814;
+  --sunken:#0F0D0A;
+  --line:#332E25;
+  --line-s:#4A4335;
+  --ink:#F3EFE5;
+  --ink-2:#B9B2A2;
+  --ink-3:#8C8577;
+  --ink-4:#5E574A;
+  --accent:#8FB6DC;
+  --accent-soft:rgba(143,182,220,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{
+  font-family:var(--font);font-size:16px;line-height:1.6;
+  color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  transition:background .18s ease,color .18s ease;
+}
+.mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:400;line-height:1.6}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent-soft)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+h2{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+h3{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+p{color:var(--ink-2);max-width:64ch}
+.lead{font-size:17px;line-height:1.65;color:var(--ink-2)}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:9px 40px;display:flex;align-items:center;gap:18px}
+.bar .brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.bar .ctl{display:flex;align-items:center;gap:5px;margin-left:auto}
+.seg{display:flex;border:1px solid var(--line-s);border-radius:var(--r);overflow:hidden}
+.seg button{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:0;color:var(--ink-3);padding:5px 8px;cursor:pointer;border-right:1px solid var(--line-s)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:hover{color:var(--ink)}
+
+/* régua de seção: linha + ticks */
+.sec{border-top:1px solid var(--line);position:relative;padding:0 0 64px}
+.sec .ticks{height:7px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 24px);opacity:.9}
+html[data-cotas="off"] .ticks{visibility:hidden}
+.sec-in{padding-top:34px}
+.sec-head{display:flex;gap:20px;align-items:flex-start}
+.sec-num{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-4);padding-top:8px;flex:0 0 82px;white-space:nowrap}
+.sec-head .txt{flex:1}
+.sec-head .txt p{font-size:13.5px;color:var(--ink-3);margin-top:8px;max-width:58ch}
+
+/* linha de cota */
+.cota{display:flex;align-items:center;gap:0;color:var(--line-s);margin:46px 0 34px}
+.cota i{width:1px;height:10px;background:currentColor;display:block;flex:0 0 1px}
+.cota b{flex:1;height:1px;background:currentColor;position:relative}
+.cota b::after{content:attr(data-l);position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--ink-4);background:var(--paper);padding:0 8px;white-space:nowrap}
+html[data-cotas="off"] .cota{visibility:hidden}
+
+/* capa */
+.capa{padding:70px 0 56px;position:relative;overflow:hidden}
+.capa .grade{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.5;mask-image:radial-gradient(110% 80% at 30% 0%,#000,transparent 70%);-webkit-mask-image:radial-gradient(110% 80% at 30% 0%,#000,transparent 70%)}
+.capa .in{position:relative;display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:clamp(42px,6.4vw,72px);font-weight:600;letter-spacing:-.045em;line-height:.95}
+.capa .sub{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.capa .sub .sep{width:24px;height:1px;background:var(--line-s)}
+.capa p{margin-top:26px;max-width:56ch;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-s);border-radius:999px;padding:5px 10px;color:var(--ink-3)}
+
+/* marca */
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.mbox{border:1px solid var(--line);background:var(--surface);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;padding:26px}
+.mbox .cap{position:absolute;top:9px;left:10px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--ink-4)}
+.mbox.rec{border-color:var(--accent)}
+.mbox.rec .cap{color:var(--accent)}
+.mbox .note{font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.45}
+
+.lock{display:flex;align-items:center;gap:12px}
+.lock .wm{font-size:23px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.lock .barra{width:1px;height:18px;background:var(--line-s)}
+.lock .meta{font-family:var(--mono);font-size:8px;letter-spacing:.14em;line-height:1.7;color:var(--ink-3)}
+
+.panel{border:1px solid var(--line);background:var(--surface);padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* cor */
+.sw{border:1px solid var(--line);background:var(--surface)}
+.sw .c{height:76px}
+.sw .i{padding:8px 9px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.sw .i b{font-family:var(--mono);font-size:9px;letter-spacing:.08em;font-weight:400;color:var(--ink)}
+.sw .i span{font-family:var(--mono);font-size:8.5px;color:var(--ink-3);letter-spacing:.04em}
+.sw .u{padding:0 9px 8px;font-size:11px;color:var(--ink-3)}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--line-s)}
+td.n{font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.bdg{font-family:var(--mono);font-size:8px;letter-spacing:.08em;padding:2px 6px;border:1px solid var(--line-s);color:var(--ink-2)}
+.bdg.aaa{color:#17456B;border-color:color-mix(in srgb,#17456B 40%,transparent)}
+.bdg.aa{color:#7A5A15;border-color:color-mix(in srgb,#7A5A15 40%,transparent)}
+.bdg.fail{color:#7A2E22;border-color:color-mix(in srgb,#7A2E22 40%,transparent)}
+html[data-theme="dark"] .bdg.aaa{color:#8FB6DC;border-color:color-mix(in srgb,#8FB6DC 40%,transparent)}
+html[data-theme="dark"] .bdg.aa{color:#D6B76A}
+html[data-theme="dark"] .bdg.fail{color:#D98A78}
+
+/* tipografia */
+.spec{display:grid;grid-template-columns:108px 1fr;gap:20px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
+.spec .m{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-4);line-height:1.7}
+.spec .m b{display:block;color:var(--ink-2);font-weight:400}
+.read{max-width:62ch;font-size:17px;line-height:1.68;color:var(--ink-2)}
+.read p+p{margin-top:12px}
+.read .cap{float:left;font-size:50px;line-height:.84;font-weight:600;letter-spacing:-.04em;margin:6px 10px 0 0;color:var(--ink)}
+
+/* botões: contorno, não bloco */
+.btn{font-family:var(--font);font-size:13.5px;font-weight:500;letter-spacing:-.005em;padding:9px 15px;border-radius:var(--r);border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .14s}
+.btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.btn.pri::before{content:"";width:5px;height:5px;background:var(--accent);display:block}
+.btn.sec{border-color:var(--line-s);color:var(--ink-2)}
+.btn.sec:hover{border-color:var(--ink-3);background:var(--sunken)}
+.btn.q{border-color:transparent;color:var(--ink-3);padding:9px 6px}
+.btn.q:hover{color:var(--ink);background:transparent;border-bottom:1px solid var(--ink)}
+.btn:disabled{border-color:var(--line);color:var(--ink-4);cursor:not-allowed;background:transparent}
+.btn:disabled::before{display:none}
+.stack{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.field input,.field select{font-family:var(--font);font-size:14px;padding:9px 11px;border:1px solid var(--line-s);border-radius:var(--r);background:var(--surface);color:var(--ink);width:100%}
+.field input::placeholder{color:var(--ink-4)}
+.field input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.field .hint{font-size:11px;color:var(--ink-3)}
+
+.tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--line-s);color:var(--ink-3)}
+.tag.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.dot{width:5px;height:5px;background:var(--accent);display:inline-block;border-radius:50%}
+.card{border:1px solid var(--line);background:var(--surface);padding:16px}
+.card .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.card .v{font-size:29px;font-weight:600;letter-spacing:-.04em;line-height:1.1;margin-top:7px;font-variant-numeric:tabular-nums}
+.card .d{font-size:11.5px;color:var(--ink-3);margin-top:5px}
+
+/* wireframe */
+.wf{border:1px dashed var(--line-s);padding:20px;position:relative}
+.wf .tagwf{position:absolute;top:-8px;left:10px;background:var(--surface);padding:0 5px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--ink-4)}
+.skel{background:var(--sunken);border:1px solid var(--line);height:9px}
+.skel.l{height:7px}
+.skel.b{height:54px}
+
+/* mock */
+.mock{border:1px solid var(--line-s);background:var(--surface);font-size:12.5px}
+.mock-top{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunken)}
+.mock-top .path{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-3)}
+.mock-body{display:grid;grid-template-columns:158px 1fr}
+.mock-side{border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px;background:var(--paper)}
+.mock-side a{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:12.5px;color:var(--ink-2);border:0;text-decoration:none;border-radius:var(--r)}
+.mock-side a.act{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.mock-side a.act::before{content:"";width:4px;height:4px;background:var(--accent);display:block;flex:0 0 4px}
+.mock-main{padding:14px}
+.mock-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.mock-h b{font-size:14.5px;font-weight:600;letter-spacing:-.02em}
+.mock-rows .r{display:grid;grid-template-columns:1fr 88px 78px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center;font-size:12.5px}
+.mock-rows .r:last-child{border-bottom:0}
+.mock-rows .r .s{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink-3)}
+
+/* regras de bom */
+.regras{border-top:1px solid var(--line-s)}
+.regra{display:grid;grid-template-columns:22px 1fr 170px;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;align-items:baseline}
+.regra .i{font-family:var(--mono);font-size:9px;color:var(--ink-4)}
+.regra .no{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+footer{padding:36px 0 60px}
+.pend{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.pend div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.pend div span:first-child{font-family:var(--mono);font-size:9px;color:var(--ink-4);flex:0 0 20px;padding-top:3px}
+
+@media(max-width:820px){
+  .wrap,.bar-in{padding-left:20px;padding-right:20px}
+  .marks,.grid2,.grid3,.grid4,.pend{grid-template-columns:1fr}
+  .sec-num{flex-basis:58px}
+  .regra{grid-template-columns:20px 1fr}
+  .regra .no{display:none}
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}
+  h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M8 20V8h12M56 20V8H44M8 44v12h12M56 44v12H44" stroke="currentColor" stroke-width="2"/>
+        <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="24" letter-spacing="-1.2" fill="currentColor">FS</text>
+      </svg>
+      <span>Scaglioni</span>
+    </div>
+    <div class="ctl">
+      <span class="mono">tema</span>
+      <div class="seg" id="segTheme">
+        <button data-v="light" aria-pressed="true">claro</button>
+        <button data-v="dark" aria-pressed="false">escuro</button>
+      </div>
+      <div class="seg" id="segCota">
+        <button data-v="on" aria-pressed="true">cotas</button>
+        <button data-v="off" aria-pressed="false">sem</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPA -->
+<header class="capa">
+  <div class="grade"></div>
+  <div class="wrap">
+    <div class="in">
+      <svg width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="color:var(--ink)">
+        <path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="12.5" y="12.5" width="39" height="39" stroke="currentColor" stroke-width="1" opacity=".35"/>
+        <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="22" letter-spacing="-1.1" fill="currentColor">FS</text>
+      </svg>
+      <div>
+        <h1>Scaglioni</h1>
+        <div class="sub">
+          <span class="mono">desenho técnico de software</span>
+          <span class="sep"></span>
+          <span class="mono">prancheta 0.2</span>
+        </div>
+      </div>
+    </div>
+    <p>Papel, não tela. A marca vem do desenho de arquiteto: linha que mede, cota que localiza, margem que
+    alinha. Cor única em azul de prumo, usada onde o olho precisa de um ponto. Tipografia de leitura ampla,
+    mono de rótulo curto. Nenhum preenchimento preto, nenhuma sombra.</p>
+    <div class="chips">
+      <span class="chip">papel quente</span>
+      <span class="chip">cota na margem</span>
+      <span class="chip">um acento</span>
+      <span class="chip">botão por contorno</span>
+    </div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">01 / POSIÇÃO</div>
+      <div class="txt">
+        <h2>A marca mede, não decora</h2>
+        <p>Uma pessoa construindo software com régua na mão. O produto mostra estrutura e medida, e reserva
+        o azul para o ponto em que o usuário age.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="MEDIDA DE LEITURA · 64 CARACTERES"></b><i></i></div>
+
+    <p class="lead" style="margin-bottom:34px">Defendemos que ferramenta boa parece instrumento de medição,
+    não campanha. Cada tela deixa claro onde está, quanto mede e o que muda quando o usuário age. O
+    wireframe não é etapa: é a linguagem final, com a cota no lugar do enfeite.</p>
+
+    <div class="grid3" style="margin-bottom:30px">
+      <div class="panel"><div class="mono" style="margin-bottom:10px">adjetivos</div><div style="font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.5">medida<br>papel<br>franqueza</div></div>
+      <div class="panel"><div class="mono" style="margin-bottom:10px">anti-objetivos</div><div style="font-size:14px;line-height:1.7;color:var(--ink-2)">não é ferramenta escura<br>não é vitrine de startup<br>não é template com sombra</div></div>
+      <div class="panel"><div class="mono" style="margin-bottom:10px">entrega</div><div style="font-size:14px;line-height:1.7;color:var(--ink-2)">mesma prancheta em qualquer produto. Consistência na moldura, liberdade no desenho.</div></div>
+    </div>
+
+    <div class="regras">
+      <div class="regra"><span class="i">1</span><span>Corpo de 17 px, entrelinha 1,68, medida até 64 caracteres.</span><span class="no">nunca 14 px</span></div>
+      <div class="regra"><span class="i">2</span><span>Superfície separada por linha de 1 px e por tom de papel. Nunca sombra.</span><span class="no">nunca elevação</span></div>
+      <div class="regra"><span class="i">3</span><span>Raio 2 px. Um valor, não seis.</span><span class="no">nunca pílula em botão</span></div>
+      <div class="regra"><span class="i">4</span><span>Ação primária em contorno de 1 px, marcada por um quadrado de 5 px no azul.</span><span class="no">nunca bloco preto</span></div>
+      <div class="regra"><span class="i">5</span><span>Rótulo em mono 9,5 px, caixa alta, tracking 0,14 em. Mono nunca em parágrafo.</span><span class="no">nunca mono em texto</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">02 / MARCA</div>
+      <div class="txt">
+        <h2>Monograma com cota</h2>
+        <p>O FS sai da moldura fechada e ganha marcas de corte nas pontas. A marca passa a ser uma peça
+        medida, não um selo.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="64 × 64 · TRAÇO 1,5 · FS INSTRUMENT SANS 600"></b><i></i></div>
+
+    <div class="marks">
+      <div class="mbox rec">
+        <span class="cap">A · cota aberta</span>
+        <svg width="104" height="104" viewBox="0 0 64 64" fill="none">
+          <path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="1.5"/>
+          <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="22" letter-spacing="-1.1" fill="currentColor">FS</text>
+        </svg>
+        <span class="note">recomendado<br>escala até 20 px</span>
+      </div>
+      <div class="mbox">
+        <span class="cap">B · cota fechada</span>
+        <svg width="104" height="104" viewBox="0 0 64 64" fill="none">
+          <rect x="6.5" y="6.5" width="51" height="51" stroke="currentColor" stroke-width="1"/>
+          <path d="M32 2v8M32 54v8M2 32h8M54 32h8" stroke="currentColor" stroke-width="1"/>
+          <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="20" letter-spacing="-1" fill="currentColor">FS</text>
+        </svg>
+        <span class="note">versão de documento<br>e contrato</span>
+      </div>
+      <div class="mbox">
+        <span class="cap">C · carimbo</span>
+        <svg width="104" height="104" viewBox="0 0 64 64">
+          <rect x="6" y="6" width="52" height="52" fill="currentColor"/>
+          <rect x="9.5" y="9.5" width="45" height="45" stroke="var(--paper)" stroke-width="1" fill="none"/>
+          <text x="32" y="34" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="21" letter-spacing="-1" fill="var(--paper)">FS</text>
+        </svg>
+        <span class="note">ícone e favicon<br>sólido</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>Assinatura</h3>
+        <div class="panel" style="display:flex;flex-direction:column;gap:22px;align-items:flex-start;margin-bottom:12px">
+          <div class="lock">
+            <svg width="30" height="30" viewBox="0 0 64 64" fill="none" style="color:var(--ink)"><path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="2.2"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="22" letter-spacing="-1.1" fill="currentColor">FS</text></svg>
+            <span class="wm">Scaglioni</span>
+            <span class="barra"></span>
+            <span class="meta">PRODUTO<br>E SOFTWARE</span>
+          </div>
+          <div class="lock">
+            <span class="wm" style="font-size:17px;color:var(--ink-2);font-weight:500">Scaglioni</span>
+            <span class="mono" style="color:var(--ink-4)">/</span>
+            <span class="mono">sifter</span>
+          </div>
+          <div class="lock">
+            <span class="mono" style="color:var(--ink-4)">prancheta de</span>
+            <span class="wm" style="font-size:15px">Scaglioni</span>
+          </div>
+          <div class="lock"><span class="meta">FABRÍCIO&nbsp;SCAGLIONI&nbsp;·&nbsp;PELOTAS&nbsp;RS</span></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-3)">Quatro usos: ícone e nome, nome e submarca em mono,
+        crédito de prancheta, linha em mono para assinatura discreta.</p>
+      </div>
+      <div>
+        <h3>Construção</h3>
+        <div class="panel" style="margin-bottom:12px">
+          <svg viewBox="0 0 300 170" width="100%" fill="none" style="color:var(--ink)">
+            <rect x="0.5" y="0.5" width="299" height="169" fill="none" stroke="var(--line)"/>
+            <g stroke="var(--accent)" stroke-width="1" opacity=".45">
+              <line x1="66" y1="16" x2="66" y2="60"/><line x1="234" y1="16" x2="234" y2="60"/>
+              <line x1="66" y1="44" x2="234" y2="44"/>
+              <line x1="60" y1="44" x2="66" y2="38"/><line x1="240" y1="44" x2="234" y2="38"/>
+            </g>
+            <text x="150" y="36" text-anchor="middle" font-family="Martian Mono" font-size="7" letter-spacing="1" fill="var(--accent)">64</text>
+            <g transform="translate(118,58)">
+              <path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="1.5"/>
+              <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="22" letter-spacing="-1.1" fill="currentColor">FS</text>
+            </g>
+            <line x1="30" y1="138" x2="270" y2="138" stroke="var(--line-s)" stroke-dasharray="2 3"/>
+            <text x="30" y="152" font-family="Martian Mono" font-size="6.5" letter-spacing=".8" fill="var(--ink-3)">RESPIRO = 1/4 DO LADO · GRADE 8</text>
+          </svg>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-end;margin-bottom:10px">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" style="color:var(--ink)"><path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="2"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="22" letter-spacing="-1.1" fill="currentColor">FS</text></svg>
+          <svg width="20" height="20" viewBox="0 0 64 64"><rect width="64" height="64" fill="currentColor"/><text x="32" y="34" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="22" letter-spacing="-1" fill="var(--paper)">FS</text></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64"><rect width="64" height="64" fill="currentColor"/><text x="32" y="36" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="40" letter-spacing="-2" fill="var(--paper)">S</text></svg>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-3)">Abaixo de 24 px perde as cotas: usar o carimbo sólido.
+        Abaixo de 16 px, só o S em negativo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">03 / COR</div>
+      <div class="txt">
+        <h2>Papel quente e azul de prumo</h2>
+        <p>Dez tons de papel e uma cor de desenho. A razão de contraste é medida no navegador, no tema em uso.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="UM ACENTO · QUATRO USOS"></b><i></i></div>
+
+    <div class="grid4" style="margin-bottom:22px" id="swatches"></div>
+
+    <div class="grid2">
+      <div>
+        <h3>Contraste medido</h3>
+        <table id="ctable"><thead><tr><th>Token</th><th>Uso</th><th>Fundo</th><th>Razão</th><th>Norma</th></tr></thead><tbody></tbody></table>
+        <p style="font-size:11.5px;color:var(--ink-3);margin-top:10px">WCAG 2.1: (L1 + 0,05) / (L2 + 0,05). AAA ≥ 7, AA ≥ 4,5.</p>
+      </div>
+      <div>
+        <h3>O azul de prumo</h3>
+        <div class="panel" style="margin-bottom:12px">
+          <div class="stack" style="margin-bottom:14px">
+            <button class="btn pri">Salvar</button>
+            <button class="btn sec">Cancelar</button>
+            <span class="tag on">ativo</span>
+            <span class="dot"></span>
+          </div>
+          <div class="field" style="max-width:270px">
+            <label for="fx">campo em foco</label>
+            <input id="fx" value="dados em foco">
+            <span class="hint">Anel de 2 px no azul.</span>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-3)">Quatro usos: anel de foco, link, item ativo, quadrado
+        da ação primária. Fora disso é erro de sistema. No escuro muda o tom, não o papel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">04 / TIPO</div>
+      <div class="txt">
+        <h2>Instrument Sans e Martian Mono</h2>
+        <p>Sans de leitura ampla, com abertura larga e pouca modulação. Mono geométrica para rótulo curto,
+        não para texto.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="DUAS FAMÍLIAS · TRÊS PESOS"></b><i></i></div>
+
+    <div class="grid2">
+      <div>
+        <div style="font-size:clamp(34px,4vw,50px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-bottom:6px">Aa 0123</div>
+        <div class="mono" style="margin-bottom:20px">Instrument Sans 400 / 500 / 600 · Martian Mono 400 / 500</div>
+
+        <div class="spec"><div class="m"><b>display</b>56 / 1,0<br>−0,045 em</div><div style="font-size:32px;font-weight:600;letter-spacing:-.04em;line-height:1.05">Medir antes de desenhar</div></div>
+        <div class="spec"><div class="m"><b>h2</b>26 / 1,15<br>−0,03 em</div><div style="font-size:26px;font-weight:600;letter-spacing:-.03em">Uma escala, seis degraus</div></div>
+        <div class="spec"><div class="m"><b>h3</b>14 / 1,3<br>600</div><div style="font-size:14px;font-weight:600">Rótulo de seção</div></div>
+        <div class="spec"><div class="m"><b>corpo</b>16 / 1,6<br>400</div><div style="font-size:16px">Texto de interface e leitura padrão.</div></div>
+        <div class="spec"><div class="m"><b>leitura</b>17 / 1,68<br>400</div><div style="font-size:17px;line-height:1.68">Parágrafo longo, medida de até 64 caracteres.</div></div>
+        <div class="spec"><div class="m"><b>nota</b>12,5 / 1,5<br>400</div><div style="font-size:12.5px;color:var(--ink-3)">Metadado, legenda de figura, rodapé.</div></div>
+        <div class="spec"><div class="m"><b>rótulo</b>9,5 mono<br>0,14 em</div><div class="mono">RÓTULO TÉCNICO · 04</div></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">Leitura em bloco</h3>
+        <div class="read">
+          <p><span class="cap">A</span> prancheta resolve um problema de quem constrói sozinho: o mesmo
+          esqueleto serve para a tela vazia de segunda e para a tela cheia de sexta. Nada precisa ser
+          refeito quando o produto cresce, porque a moldura já era a definitiva.</p>
+          <p>O papel quente tira a marca do cinza de ferramenta. A cota na margem é assinatura: aparece em
+          toda tela e desaparece quando o usuário precisa do conteúdo. A mono entra só onde há máquina,
+          identificador, caminho, versão, comando.</p>
+          <p>A leitura confortável vem de três números: 17 px de corpo, 1,68 de entrelinha, 64 caracteres por
+          linha. Fora dessa faixa o texto cansa, e a marca perde o argumento principal.</p>
+        </div>
+        <div class="panel" style="margin-top:20px">
+          <div class="mono" style="margin-bottom:8px">por que estas duas</div>
+          <p style="font-size:12.5px;color:var(--ink-3)">Instrument Sans tem abertura de letra larga e
+          terminações retas, o que sustenta corpo de 17 px sem aperto. Martian Mono tem avanço generoso e
+          desenho técnico, reconhecível em rótulo de 9,5 px, onde JetBrains Mono vira mancha.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">05 / COMPONENTES</div>
+      <div class="txt">
+        <h2>Contorno no lugar do bloco</h2>
+        <p>Ação primária é moldura, não preenchimento. A hierarquia vem do quadrado no azul e da posição.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="RAIO 2 · TRAÇO 1 · ZERO SOMBRA"></b><i></i></div>
+
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:12px">ações</div>
+        <div class="stack" style="margin-bottom:10px"><button class="btn pri">Primária</button><button class="btn sec">Secundária</button></div>
+        <div class="stack"><button class="btn q">Discreta</button><button class="btn" disabled>Desativada</button></div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:12px">formulário</div>
+        <div class="field"><label for="f2">nome do recurso</label><input id="f2" placeholder="ex.: leitura de dados"><span class="hint">Identificador estável, sem espaço.</span></div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:12px">estados</div>
+        <div class="stack" style="margin-bottom:8px"><span class="tag">rascunho</span><span class="tag on">em execução</span></div>
+        <div class="stack"><span class="tag">concluído</span><span class="tag">falhou</span></div>
+        <p style="font-size:11.5px;color:var(--ink-3);margin-top:10px">O texto carrega o estado. O azul marca
+        só o que está ativo agora.</p>
+      </div>
+    </div>
+
+    <div class="grid4" style="margin-bottom:16px">
+      <div class="card"><div class="k">registros</div><div class="v">12 480</div><div class="d">+3,2% no período</div></div>
+      <div class="card"><div class="k">latência p95</div><div class="v">184<span style="font-size:13px;color:var(--ink-3);margin-left:3px">ms</span></div><div class="d">últimas 24 h</div></div>
+      <div class="card"><div class="k">erros</div><div class="v">0,04<span style="font-size:13px;color:var(--ink-3);margin-left:3px">%</span></div><div class="d">janela de 7 dias</div></div>
+      <div class="card"><div class="k">custo</div><div class="v">R$ 38</div><div class="d">mês corrente</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="wf">
+        <span class="tagwf">estado vazio</span>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+          <div class="skel l" style="width:50%"></div><div class="skel l" style="width:76%"></div>
+          <div class="skel l" style="width:62%"></div><div class="skel b"></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-3)">Nenhum registro ainda. O primeiro envio aparece aqui.</p>
+        <button class="btn sec" style="margin-top:12px">Enviar agora</button>
+      </div>
+      <div class="wf">
+        <span class="tagwf">wireframe como material</span>
+        <div style="border:1px solid var(--line-s);padding:12px;background:var(--surface)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div class="skel l" style="width:38%"></div><div class="skel" style="width:14px;height:14px"></div>
+          </div>
+          <div class="skel b" style="margin-bottom:7px"></div>
+          <div class="skel l" style="width:88%;margin-bottom:5px"></div>
+          <div class="skel l" style="width:68%;margin-bottom:12px"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><div class="skel b" style="height:36px"></div><div class="skel b" style="height:36px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">06 / TELA</div>
+      <div class="txt">
+        <h2>Produto na prancheta</h2>
+        <p>Navegação, tabela, métrica e hierarquia. O azul aparece em dois pontos e nada mais.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="CONTEÚDO 1040 · COLUNA LATERAL 158"></b><i></i></div>
+
+    <div class="mock">
+      <div class="mock-top"><span class="path">scaglioni / sifter / execuções</span><span class="path" style="margin-left:auto">v0.4.2</span></div>
+      <div class="mock-body">
+        <div class="mock-side">
+          <a href="#" class="act">Execuções</a><a href="#">Conjuntos</a><a href="#">Conectores</a><a href="#">Registro</a><a href="#">Configuração</a>
+        </div>
+        <div class="mock-main">
+          <div class="mock-h"><b>Execuções</b><div class="stack"><span class="tag on">rodando</span><span class="tag">7 dias</span></div></div>
+          <div class="mock-rows">
+            <div class="r"><span>Importação de catálogo</span><span class="s">18:42:03</span><span class="tag" style="justify-self:end">concluído</span></div>
+            <div class="r"><span>Reconciliação de títulos</span><span class="s">18:12:51</span><span class="tag on" style="justify-self:end">rodando</span></div>
+            <div class="r"><span>Carga de fornecedores</span><span class="s">17:58:20</span><span class="tag" style="justify-self:end">concluído</span></div>
+            <div class="r"><span>Normalização de endereços</span><span class="s">17:40:09</span><span class="tag" style="justify-self:end">falhou</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">Nenhuma sombra. A separação é a linha de
+    1 px sobre papel. O azul em um item de navegação e um estado.</p>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">07 / GRADE</div>
+      <div class="txt">
+        <h2>Cota, espaço e movimento</h2>
+        <p>Base 8. Conteúdo 1040. A cota é o dispositivo que se repete em todo produto.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="BASE 8 · MARGEM 40 · COLUNA 1040"></b><i></i></div>
+
+    <div class="grid3">
+      <div class="panel">
+        <div class="mono" style="margin-bottom:10px">espaço</div>
+        <div style="display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3)">
+          <div style="display:flex;align-items:center;gap:9px"><i style="width:4px;height:9px;background:var(--ink);display:block"></i>4 MICRO</div>
+          <div style="display:flex;align-items:center;gap:9px"><i style="width:8px;height:9px;background:var(--ink);display:block"></i>8 BASE</div>
+          <div style="display:flex;align-items:center;gap:9px"><i style="width:16px;height:9px;background:var(--ink);display:block"></i>16 GRUPO</div>
+          <div style="display:flex;align-items:center;gap:9px"><i style="width:24px;height:9px;background:var(--ink);display:block"></i>24 BLOCO</div>
+          <div style="display:flex;align-items:center;gap:9px"><i style="width:32px;height:9px;background:var(--ink);display:block"></i>32 SEÇÃO</div>
+          <div style="display:flex;align-items:center;gap:9px"><i style="width:48px;height:9px;background:var(--ink);display:block"></i>48 PÁGINA</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:10px">cota</div>
+        <div style="border:1px solid var(--line-s);padding:10px">
+          <div class="cota" style="margin:6px 0 14px"><i></i><b data-l="1 PX"></b><i></i></div>
+          <div style="font-size:12px;color:var(--ink-3)">Toda seção abre com régua e ticks de 24 px. Toda
+          medida de layout ganha cota com rótulo em mono 8,5 px.</div>
+        </div>
+        <div class="mono" style="margin:14px 0 8px">movimento</div>
+        <div style="font-size:12px;color:var(--ink-3)">120 ms no hover, 180 ms na troca de estado, ease-out.
+        Nada entra voando.</div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="margin-bottom:10px">desenho</div>
+        <div style="font-size:12px;color:var(--ink-3);margin-bottom:12px">Traço 1,5, grade 24, sem
+        preenchimento, canto reto. Isso vale para ícone e para diagrama.</div>
+        <div style="display:flex;gap:13px;color:var(--ink-2)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17"/><path d="M3.5 9h17M9 3.5v17"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 2"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v16M4 12h16"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l5 5L19 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">08 / VOZ</div>
+      <div class="txt">
+        <h2>Nome e frase</h2>
+        <p>Produto é nome próprio, minúsculo, uma palavra. A prancheta assina embaixo.</p>
+      </div>
+    </div>
+    <div class="cota"><i></i><b data-l="UMA PALAVRA + ASSINATURA"></b><i></i></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="lock" style="margin-bottom:10px"><span class="wm" style="font-size:16px">sifter</span><span class="barra"></span><span class="mono">scaglioni</span></div>
+        <div class="lock" style="margin-bottom:12px"><span class="wm" style="font-size:16px">atlas</span><span class="barra"></span><span class="mono">scaglioni</span></div>
+        <p style="font-size:12.5px;color:var(--ink-3)">Sem sufixo de tecnologia: nada de "app", "ai", "hub".</p>
+      </div>
+      <div class="panel">
+        <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:12px">Frase curta, voz ativa, presente. O
+        produto diz o que fez e o que falta.</p>
+        <div style="font-size:12.5px;display:flex;flex-direction:column;gap:7px">
+          <div><span class="mono" style="color:#17456B">SIM</span> &nbsp;Carga concluída em 42 s.</div>
+          <div><span class="mono" style="color:#7A2E22">NÃO</span> &nbsp;Oba! Tudo pronto, vamos nessa 🚀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="sec">
+  <div class="ticks"></div>
+  <div class="wrap sec-in">
+    <div class="sec-head">
+      <div class="sec-num">09 / PENDENTE</div>
+      <div class="txt"><h2>O que falta decidir</h2></div>
+    </div>
+    <div class="pend">
+      <div><span>01</span><span>Monograma: A cota aberta, B cota fechada, C carimbo.</span></div>
+      <div><span>02</span><span>Azul de prumo fixo ou variação por produto.</span></div>
+      <div><span>03</span><span>Cota em todo produto ou só no site institucional.</span></div>
+      <div><span>04</span><span>Nome de estúdio, se houver, além do nome pessoal.</span></div>
+      <div><span>05</span><span>Wordmark com a moldura de cotas em volta do nome.</span></div>
+      <div><span>06</span><span>Teste do carimbo a 16 px no favicon.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+      <div class="lock">
+        <svg width="16" height="16" viewBox="0 0 64 64"><rect width="64" height="64" fill="currentColor"/><text x="32" y="36" text-anchor="middle" dominant-baseline="central" font-family="inherit" font-weight="600" font-size="40" letter-spacing="-2" fill="var(--paper)">S</text></svg>
+        <span style="font-size:13px;font-weight:600;letter-spacing:-.02em">Scaglioni</span>
+        <span class="barra" style="height:12px"></span>
+        <span class="mono">prancheta 0.2</span>
+      </div>
+      <span class="mono">para comparar com o deck 0.1</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function bindSeg(id, fn){
+  const el=document.getElementById(id);
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    [...el.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    fn(b.dataset.v); drawAll();
+  });
+}
+bindSeg('segTheme', v=>document.documentElement.setAttribute('data-theme',v));
+bindSeg('segCota',  v=>document.documentElement.setAttribute('data-cotas',v));
+
+function cssvar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function toRGB(c){
+  c=c.trim();
+  if(c.startsWith('#')){ let h=c.slice(1); if(h.length===3) h=h.split('').map(x=>x+x).join('');
+    return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+  const m=c.match(/rgba?\(([^)]+)\)/); if(m){ const p=m[1].split(',').map(Number); return [p[0],p[1],p[2]]; }
+  return [0,0,0];
+}
+function lum(rgb){ const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+  return 0.2126*f(rgb[0])+0.7152*f(rgb[1])+0.0722*f(rgb[2]); }
+function ratio(a,b){ const l1=lum(toRGB(a)), l2=lum(toRGB(b));
+  const hi=Math.max(l1,l2), lo=Math.min(l1,l2);
+  return Math.round(((hi+0.05)/(lo+0.05))*100)/100; }
+
+const SW=[['paper','Papel','fundo'],['surface','Superfície','cartão, campo'],['sunken','Rebaixado','cabeçalho'],
+  ['line','Linha','separador 1 px'],['line-s','Linha forte','borda de controle'],['ink','Tinta','texto principal'],
+  ['ink-2','Tinta 2','texto secundário'],['ink-3','Tinta 3','metadado'],['ink-4','Tinta 4','placeholder'],
+  ['accent','Prumo','foco, link, ativo']];
+
+function drawAll(){
+  const host=document.getElementById('swatches'); host.innerHTML='';
+  SW.forEach(([tok,name,use])=>{
+    const c=cssvar('--'+tok);
+    const el=document.createElement('div'); el.className='sw';
+    el.innerHTML=`<div class="c" style="background:var(--${tok})"></div>
+      <div class="i"><b>${tok}</b><span>${/^#/.test(c)?c.toUpperCase():c}</span></div>
+      <div class="u">${use}</div>`;
+    host.appendChild(el);
+  });
+  const tb=document.querySelector('#ctable tbody'); tb.innerHTML='';
+  [['ink','texto principal','paper'],['ink-2','texto secundário','paper'],['ink-3','metadado','paper'],
+   ['ink-4','placeholder','paper'],['accent','link, foco, ativo','paper'],
+   ['paper','texto sobre carimbo','ink'],['ink','texto sobre cartão','surface']].forEach(([fg,use,bg])=>{
+    const r=ratio(cssvar('--'+fg),cssvar('--'+bg));
+    let cls='fail',txt='reprova';
+    if(r>=7){cls='aaa';txt='AAA'} else if(r>=4.5){cls='aa';txt='AA'} else if(r>=3){cls='aa';txt='AA grande'}
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.06em">${fg}</span></td>
+      <td style="color:var(--ink-3)">${use}</td>
+      <td><span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.06em">${bg}</span></td>
+      <td class="n">${r.toFixed(2)}:1</td>
+      <td><span class="bdg ${cls}">${txt}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+drawAll();
+</script>
+</body>
+</html>

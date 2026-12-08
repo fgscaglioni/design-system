@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaglioni · 0.1 contra a Prancheta 0.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* coluna A = deck 0.1 (Vercel/Linear) · coluna B = Prancheta 0.2 */
+:root{
+  --a-paper:#FCFCFB;--a-surface:#fff;--a-line:#E3E2DD;--a-ink:#16161A;--a-ink2:#4B4B53;--a-ink3:#75757E;--a-accent:#1B44D6;
+  --b-paper:#F7F4EE;--b-surface:#FFFDF8;--b-line:#DED8CB;--b-ink:#14120F;--b-ink2:#4A453B;--b-ink3:#736D60;--b-accent:#17456B;
+  --a-font:'Inter',system-ui,sans-serif;--a-disp:'Inter Tight',system-ui,sans-serif;--a-mono:'JetBrains Mono',monospace;
+  --b-font:'Instrument Sans',system-ui,sans-serif;--b-mono:'Martian Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--b-font);background:#F2EFE9;color:#14120F;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:44px 32px 70px}
+h1{font-family:var(--b-font);font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-bottom:10px}
+.sub{font-family:var(--b-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#736D60;margin-bottom:26px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th{position:sticky;top:0;background:#F2EFE9;z-index:5;text-align:left;padding:10px 14px;border-bottom:1px solid #C3BCAC;font-family:var(--b-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#4A453B;font-weight:400}
+thead th:first-child{width:150px}
+tbody th{text-align:left;padding:14px;font-family:var(--b-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#736D60;font-weight:400;vertical-align:top;border-bottom:1px solid #DDD6C7}
+tbody td{padding:14px;vertical-align:top;border-bottom:1px solid #DDD6C7;border-left:1px solid #DDD6C7;font-size:13px}
+td.a{background:var(--a-paper);color:var(--a-ink);font-family:var(--a-font)}
+td.b{background:var(--b-paper);color:var(--b-ink);font-family:var(--b-font)}
+.sw{display:flex;gap:6px;align-items:center;margin-bottom:7px}
+.sw i{width:26px;height:18px;border:1px solid rgba(0,0,0,.12);display:block}
+code{font-family:var(--b-mono);font-size:9.5px;letter-spacing:.02em}
+td.a code{font-family:var(--a-mono);font-size:10px}
+.label{font-size:10px;opacity:.65;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:7px 12px;border-radius:2px;cursor:default}
+td.a .btn{background:var(--a-ink);color:var(--a-paper);border:1px solid var(--a-ink)}
+td.b .btn{background:transparent;color:var(--b-ink);border:1px solid var(--b-ink)}
+td.b .btn::before{content:"";width:5px;height:5px;background:var(--b-accent)}
+.mk{display:block;margin-bottom:8px}
+.tagm{display:inline-block;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border:1px solid currentColor;margin-right:4px}
+.ring{display:inline-block;width:100px;height:26px;border:1px solid currentColor;font-size:11px;line-height:24px;padding:0 6px}
+.ring:focus{outline:2px solid currentColor;outline-offset:1px}
+.tk{font-size:24px;font-weight:600;letter-spacing:-.045em;line-height:1}
+td.a .tk{font-family:var(--a-disp)}
+td.b .tk{font-family:var(--b-font);letter-spacing:-.045em}
+.read{max-width:200px;font-size:13px;line-height:1.65}
+.regua{margin:5px 0 6px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.vc{padding:16px 18px;border:1px solid #C3BCAC;background:#fff}
+.vc h3{font-size:14px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.vc p{font-size:12.5px;color:#4A453B}
+@media(max-width:760px){thead th:first-child,tbody th{display:none}tbody td{display:block;border-left:0}tbody tr{display:block;border-bottom:1px solid #C3BCAC}thead tr{display:flex}thead th{flex:1}thead th:first-child{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>0.1 contra a Prancheta 0.2</h1>
+  <div class="sub">mesma estrutura, mesma copy · dois vocabulários</div>
+
+  <table>
+    <thead><tr><th>Decisão</th><th>Deck 0.1 · linhagem Vercel/Linear</th><th>Prancheta 0.2</th></tr></thead>
+    <tbody>
+      <tr>
+        <th>Fundo e tinta</th>
+        <td class="a"><div class="sw"><i style="background:#FCFCFB"></i><i style="background:#16161A"></i></div><code>#FCFCFB / #16161A</code><div class="label">branco frio, quase preto neutro</div></td>
+        <td class="b"><div class="sw"><i style="background:#F7F4EE"></i><i style="background:#14120F"></i></div><code>#F7F4EE / #14120F</code><div class="label">papel quente, tinta levemente quente</div></td>
+      </tr>
+      <tr>
+        <th>Acento</th>
+        <td class="a"><div class="sw"><i style="background:#1B44D6"></i></div><code>#1B44D6</code><div class="label">azul de interface · 7,19:1</div></td>
+        <td class="b"><div class="sw"><i style="background:#17456B"></i></div><code>#17456B</code><div class="label">azul de prumo · 9,11:1</div></td>
+      </tr>
+      <tr>
+        <th>Família</th>
+        <td class="a" style="font-family:var(--a-disp);font-size:20px;font-weight:600;letter-spacing:-.03em">Inter Tight · JetBrains Mono</td>
+        <td class="b" style="font-size:20px;font-weight:600;letter-spacing:-.03em">Instrument Sans · Martian Mono</td>
+      </tr>
+      <tr>
+        <th>Rótulo</th>
+        <td class="a"><span style="font-family:var(--a-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase">RÓTULO TÉCNICO · 10,5 PX</span></td>
+        <td class="b"><span style="font-family:var(--b-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase">RÓTULO TÉCNICO · 9,5 PX</span></td>
+      </tr>
+      <tr>
+        <th>Título</th>
+        <td class="a"><div class="tk">Estrutura antes de enfeite</div><div class="label" style="font-family:var(--a-mono);font-size:9px">-0,045 em · 600</div></td>
+        <td class="b"><div class="tk">Estrutura antes de enfeite</div><div class="label" style="font-family:var(--b-mono);font-size:9px">-0,045 em · 600</div></td>
+      </tr>
+      <tr>
+        <th>Ação primária</th>
+        <td class="a"><span class="btn">Salvar</span><div class="label" style="margin-top:8px">bloco preto, convenção do setor</div></td>
+        <td class="b"><span class="btn">Salvar</span><div class="label" style="margin-top:8px">contorno 1 px + quadrado de 5 px no azul</div></td>
+      </tr>
+      <tr>
+        <th>Estado ativo</th>
+        <td class="a"><span class="tagm" style="border-color:#1B44D6;color:#1B44D6;background:rgba(27,68,214,.08)">rodando</span><span class="tagm" style="border-color:#C6C4BD;color:#4B4B53">concluído</span></td>
+        <td class="b"><span class="tagm" style="border-color:#17456B;color:#17456B;background:rgba(23,69,107,.07)">rodando</span><span class="tagm" style="border-color:#C3BCAC;color:#736D60">concluído</span></td>
+      </tr>
+      <tr>
+        <th>Marca</th>
+        <td class="a">
+          <svg class="mk" width="52" height="52" viewBox="0 0 64 64" fill="none" style="color:#16161A"><rect x="0.5" y="0.5" width="63" height="63" stroke="currentColor" stroke-width="1"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Inter Tight" font-weight="600" font-size="27" letter-spacing="-1.4" fill="currentColor">FS</text></svg>
+          <div class="label">moldura fechada, selo</div>
+        </td>
+        <td class="b">
+          <svg class="mk" width="52" height="52" viewBox="0 0 64 64" fill="none" style="color:#14120F"><path d="M6 22V6h16M58 22V6H42M6 42v16h16M58 42v16H42" stroke="currentColor" stroke-width="1.5"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Instrument Sans" font-weight="600" font-size="22" letter-spacing="-1.1" fill="currentColor">FS</text></svg>
+          <div class="label">cota aberta, peça medida</div>
+        </td>
+      </tr>
+      <tr>
+        <th>Dispositivo repetido</th>
+        <td class="a"><div class="label" style="margin:0">nenhum. A hierarquia vem de peso e espaço.</div></td>
+        <td class="b">
+          <div class="regua" style="border-top:1px solid #DED8CB;height:7px;background:repeating-linear-gradient(to right,#C3BCAC 0 1px,transparent 1px 14px)"></div>
+          <div class="label" style="font-family:var(--b-mono);font-size:8px;letter-spacing:.12em">RÉGUA + TICKS DE 24 PX + COTA COM MEDIDA</div>
+        </td>
+      </tr>
+      <tr>
+        <th>Leitura</th>
+        <td class="a"><div class="read">A leitura confortável vem de três números: corpo de 17 px, entrelinha 1,68 e medida de até 70 caracteres.</div></td>
+        <td class="b"><div class="read" style="font-size:13.5px">A leitura confortável vem de três números: corpo de 17 px, entrelinha 1,68 e medida de até 64 caracteres.</div></td>
+      </tr>
+      <tr>
+        <th>Escuro</th>
+        <td class="a" style="background:#0C0C0E;color:#F3F2EE"><div class="sw"><i style="background:#0C0C0E;border-color:#444"></i><i style="background:#131316;border-color:#444"></i><i style="background:#7E97FF;border-color:#444"></i></div><code>frio, degrau de cinza</code></td>
+        <td class="b" style="background:#14120F;color:#F3EFE5"><div class="sw"><i style="background:#14120F;border-color:#4A4335"></i><i style="background:#1B1814;border-color:#4A4335"></i><i style="background:#8FB6DC;border-color:#4A4335"></i></div><code>quente, mesmo papel à noite</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="verdict">
+    <div class="vc"><h3>O que a 0.1 ganha</h3><p>é familiar de imediato. Parece ferramenta profissional consolidada, e o risco de errar é baixo. Para produto dev, o público reconhece o código.</p></div>
+    <div class="vc"><h3>O que a Prancheta ganha</h3><p>não parece nenhum dos quatro sistemas. A cota e a régua viram assinatura repetível, o papel quente afasta do cinza de ferramenta, e o botão de contorno é um gesto que ninguém no setor usa.</p></div>
+  </div>
+</div>
+</body>
+</html>
